@@ -1,0 +1,29 @@
+[
+  {
+    "id": "12-23_1947_transistor", "date": "12-23", "year": 1947, "category": "Inventions", "scene": "transistor",
+    "title": "Two physicists show off the first transistor",
+    "lead": "The phone you’re holding runs on billions of a part first shown off today.",
+    "story": ["John Bardeen and Walter Brattain showed their managers at Bell Labs a sliver of germanium with two strips of gold foil pressed against it. A microphone was wired to one side and a loudspeaker to the other.", "Each man whispered “Hello”, and the loudspeaker shouted it back. The device had first worked a week earlier. The public didn’t hear about it until June 1948."],
+    "figure": "19 billion", "caption": "transistors on the main chip of an iPhone 15 Pro",
+    "impact": "A transistor makes a weak signal stronger, or switches it on and off. Do that billions of times on one chip and you have a phone, a laptop or a hearing aid.",
+    "sources": [["Computer History Museum: 23 December", "https://www.computerhistory.org/tdih/december/23/"], ["Computer History Museum: the invention", "https://www.computerhistory.org/siliconengine/invention-of-the-point-contact-transistor/"], ["Tom’s Hardware: iPhone 15 Pro chip", "https://tomshardware.com/news/apple-a17-pro-3nm-iphone-15-pro"]]
+  },
+  {
+    "id": "12-23_1954_kidney", "date": "12-23", "year": 1954, "category": "Science & medicine", "scene": "kidney",
+    "title": "A man gives his twin a kidney, and it works",
+    "lead": "Around 110,000 people a year get a new kidney. It started with twins.",
+    "story": ["Surgeons at Peter Bent Brigham Hospital in Boston moved a healthy kidney from Ronald Herrick into his identical twin, Richard. Because the brothers were identical, Richard’s body accepted it.", "Richard lived for eight more years. His surgeon, Joseph Murray, shared a Nobel Prize in 1990."],
+    "figure": "110,467", "caption": "kidney transplants reported worldwide in 2024",
+    "impact": "The operation proved that an organ could be moved from one person to another and keep working. Of the kidneys transplanted in 2024, 37% came from living donors, as Ronald’s did.",
+    "sources": [["Harvard Gazette: a transplant makes history", "https://news.harvard.edu/gazette/story/2011/09/a-transplant-makes-history/"], ["Global transplant report, 2024 (PDF)", "https://graphics.tts.org/2024-data-global-report.pdf"]]
+  },
+  {
+    "id": "12-23_1986_voyager", "date": "12-23", "year": 1986, "category": "Exploration", "scene": "voyager",
+    "title": "A plane circles the world without refuelling",
+    "lead": "Airliners burn less fuel today by using what kept one odd plane light.",
+    "story": ["Dick Rutan and Jeana Yeager landed Voyager at Edwards Air Force Base in California after 9 days in the air. They had flown 40,212 km without stopping or refuelling.", "The airframe was carbon fibre over paper honeycomb and weighed about 426 kg. Voyager took off with more than seven times that weight in fuel, and landed with about 2% of it left."],
+    "figure": "50%", "caption": "of a Boeing 787’s airframe, by weight, is composite material",
+    "impact": "Voyager didn’t lead directly to the 787, but both rest on the same idea: a lighter plane needs less fuel. Boeing says the 787 uses 25% less than the planes it typically replaces.",
+    "sources": [["Guinness World Records: the flight", "https://www.guinnessworldrecords.com/world-records/first-circumnavigation-by-aircraft-without-refuelling"], ["EAA Museum: how Voyager was built", "https://www.eaa.org/eaa-museum/museum-collection/aircraft-collection-folder/scaled-composites-rutan-voyager-partial-replica"], ["Boeing: the 787", "https://www.boeing.com/Commercial/787/by-design"]]
+  }
+]
