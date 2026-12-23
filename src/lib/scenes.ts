@@ -38,6 +38,11 @@ const helix = range(17).map((i) => {
 
 const nodes: [number, number][] = [[195, 340], [90, 240], [300, 226], [60, 380], [330, 370], [130, 470], [270, 480], [195, 215], [20, 300], [372, 290]];
 
+// Rough coastlines as [longitude, latitude].
+const SOUTH_AMERICA = [[-77, 8], [-72, 12], [-62, 10], [-52, 5], [-50, 0], [-44, -3], [-35, -6], [-37, -12], [-39, -17], [-41, -22], [-48, -26], [-49, -29], [-54, -34], [-57, -38], [-62, -39], [-65, -43], [-66, -47], [-69, -51], [-68, -55], [-73, -52], [-75, -46], [-73, -38], [-71, -30], [-70, -19], [-76, -14], [-81, -5], [-80, 1]];
+const AFRICA = [[-6, 35], [10, 37], [11, 33], [20, 31], [32, 31], [36, 23], [39, 16], [43, 12], [51, 11], [47, 4], [40, -3], [40, -11], [35, -20], [33, -26], [27, -33], [19, -34], [15, -27], [12, -17], [13, -8], [9, -1], [9, 4], [4, 6], [-8, 4], [-13, 8], [-17, 14], [-17, 21], [-10, 30]];
+const land = (coast: number[][], x: number, y: number) => `M${coast.map(([lon, lat]) => `${(x + lon * 2.55).toFixed(1)} ${(y - lat * 2.55).toFixed(1)}`).join('L')}Z`;
+
 export const SCENES = {
   transistor: make('#2c4143', '#101a1b', '#101a1b', '#34494b', '#e6c27c',
     `${defs(lin('tr2', '#6f8b89', '#2f4545', DIAG), lin('tr3', '#8ea3a1', '#4d6261', 'x1="0" y1="0" x2="1" y2="0"'))}
@@ -131,6 +136,50 @@ export const SCENES = {
     `<g stroke="#ffe0b8" stroke-width="5" stroke-linecap="round" opacity=".55">${range(13).map((i) => `<path d="M195 222V286" transform="rotate(${-90 + i * 15} 195 470)"/>`).join('')}</g><circle cx="195" cy="470" r="150" fill="#ffd9a8" opacity=".35"/><circle cx="195" cy="470" r="104" fill="#ffe8c4"/><path d="M0 470Q195 440 390 470V844H0Z" fill="#7a4f68"/><path d="M0 510Q195 484 390 510V844H0Z" fill="#4f334c"/>`),
   candle: make('#1c1a2b', '#3d2a35', '#191521', '#41374a', '#ffd79a',
     `<circle cx="195" cy="268" r="170" fill="#ffc873" opacity=".1"/><circle cx="195" cy="268" r="100" fill="#ffd590" opacity=".15"/><path d="M195 196Q232 250 218 282 208 302 195 302 182 302 172 282 158 250 195 196Z" fill="#ffcf73"/><path d="M195 238Q212 266 206 284 202 294 195 294 188 294 184 284 178 266 195 238Z" fill="#fff6dc"/>${line('M195 290V322', '#2a2026', 4)}<path d="M156 326Q195 310 234 326V560H156Z" fill="#f1e3d2"/><path d="M200 318Q220 318 234 326V560H200Z" fill="#c5b0a8"/><path d="M156 326Q164 356 170 326 178 390 186 322Z" fill="#fff8ee"/>`),
+
+  // Drawn for one event each.
+  imf: make('#1f3d4c', '#13242e', '#11202a', '#31505f', '#f2d089',
+    `${defs(lin('im2', '#5fa3a6', '#1f5561', DIAG))}<circle cx="195" cy="352" r="196" fill="#f2d089" opacity=".07"/><circle cx="195" cy="352" r="96" fill="url(#im2)"/>
+    <g fill="none" stroke="#d6efe9" stroke-width="2" opacity=".5"><circle cx="195" cy="352" r="96"/><ellipse cx="195" cy="352" rx="42" ry="96"/><path d="M195 256V448M99 352H291M112 304H278M112 400H278"/></g>
+    ${range(29).map((i) => `<g transform="rotate(${((360 / 29) * i).toFixed(2)} 195 352)"><path d="M195 236V194" stroke="#f7ecd9" stroke-width="2.5"/><path d="M196 194L216 201 196 208Z" fill="${['#f2d089', '#e58f6f', '#9fd4e8'][i % 3]}"/></g>`).join('')}`),
+  repaid: make('#3b3350', '#1c1829', '#1a1626', '#4a4163', '#f2d6a2',
+    `<g transform="rotate(-4 195 350)"><rect x="64" y="196" width="262" height="322" rx="6" fill="#120f1c" opacity=".45"/><rect x="58" y="186" width="262" height="322" rx="6" fill="#f3e8d2"/>
+    <path d="M58 192Q58 186 64 186H314Q320 186 320 192V240H58Z" fill="#a9483f"/>${line('M206 203Q200 195 190 197 180 200 182 211L184 222Q184 229 177 231H206M175 214H198', '#f3e8d2', 5)}
+    ${range(50).map((i) => { const x = 76 + (i % 10) * 23; const y = 262 + Math.floor(i / 10) * 47; return i === 49 ? '' : `<rect x="${x}" y="${y}" width="17" height="32" rx="2" fill="#dccdb0"/>${line(`M${x + 4} ${y + 17}L${x + 7.5} ${y + 21} ${x + 13} ${y + 11}`, '#7c6a58', 2)}`; }).join('')}
+    <circle cx="291" cy="464" r="25" fill="#2f8a6d"/>${line('M280 465L288 474 303 455', '#fff', 6)}</g>`),
+  derby: make('#7f95a6', '#dfd3c8', '#1c2a33', '#40535f', '#f5d0a4',
+    `<path d="M0 420L70 372 150 404 240 356 320 396 390 366V844H0Z" fill="#8ba0a8"/><path d="M0 448Q195 420 390 448V844H0Z" fill="#eef0ee"/><path d="M0 500Q195 478 390 506V844H0Z" fill="#cbd5d8"/>
+    <path d="M66 214H71V500H66Z" fill="#3a2c28"/><path d="M71 218Q104 206 132 222T182 220V282Q154 294 126 280T71 280Z" fill="#a8332f"/><path d="M71 249Q104 237 132 253T182 251V282Q154 294 126 280T71 280Z" fill="#1f1a20"/>
+    <path d="M319 214H324V500H319Z" fill="#3a2c28"/><path d="M319 218Q286 206 258 222T208 220V282Q236 294 264 280T319 280Z" fill="#f6f5f0"/><path d="M319 249Q286 237 258 253T208 251V282Q236 294 264 280T319 280Z" fill="#3f6fa8"/>
+    <ellipse cx="195" cy="512" rx="78" ry="12" fill="#8d9ba1" opacity=".6"/><circle cx="195" cy="446" r="66" fill="#9a5f3a"/><path d="M195 380Q150 446 195 512M195 380Q240 446 195 512M133 424Q195 400 257 424M133 468Q195 492 257 468" fill="none" stroke="#5d3520" stroke-width="3"/>${line('M184 438H206M184 446H206M184 454H206M195 432V460', '#f3dfc0', 3)}`),
+  buoy: make('#14304a', '#4f7f8c', '#0c2230', '#2a4a5c', '#ffd27f',
+    `${stars(30, 260)}<g fill="none" stroke="#ffd27f" stroke-width="3" stroke-linecap="round">${[34, 62, 90].map((r, i) => `<path d="M${(195 - r * 0.8).toFixed(1)} ${(232 - r * 0.6).toFixed(1)}A${r} ${r} 0 0 0 ${(195 - r * 0.8).toFixed(1)} ${(232 + r * 0.6).toFixed(1)}M${(195 + r * 0.8).toFixed(1)} ${(232 - r * 0.6).toFixed(1)}A${r} ${r} 0 0 1 ${(195 + r * 0.8).toFixed(1)} ${(232 + r * 0.6).toFixed(1)}" opacity="${0.9 - i * 0.25}"/>`).join('')}</g>
+    <circle cx="195" cy="232" r="26" fill="#ffd27f" opacity=".25"/><circle cx="195" cy="232" r="10" fill="#fff0c8"/><path d="M0 440Q60 396 130 424T270 420 390 396V844H0Z" fill="#2f6779"/>
+    <g transform="rotate(5 195 430)"><path d="M191 240H199V300H191Z" fill="#e9eef0"/>${line('M195 296L160 400M195 296L230 400M178 346H212M168 376H222M178 346L222 376M212 346L168 376', '#e9eef0', 5)}<path d="M128 398H262L246 446H144Z" fill="#f0a02e"/><path d="M128 398H262L257 414H133Z" fill="#ffc65c"/></g>
+    <path d="M0 462Q70 424 140 446T280 446 390 424V844H0Z" fill="#1c4b5f"/><path d="M0 506Q90 474 180 496T390 480V844H0Z" fill="#123749"/>`),
+  switchover: make('#10283c', '#1a4a55', '#0e1f2b', '#2b4c5c', '#9fe0d6',
+    `<g stroke="#7cc9c1" stroke-width="3" fill="none" opacity=".75">${[[30, 220], [14, 330], [40, 450]].map(([x, y]) => `<path d="M${x} ${y}Q90 ${y} 124 356"/><path d="M${390 - x} ${y}Q300 ${y} 266 356"/>`).join('')}</g>
+    <g fill="#9fe0d6">${[[30, 220], [14, 330], [40, 450]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="11"/><circle cx="${390 - x}" cy="${y}" r="11"/>`).join('')}</g>
+    <rect x="116" y="216" width="158" height="280" rx="18" fill="#dfe9e6"/><rect x="116" y="216" width="158" height="280" rx="18" fill="none" stroke="#8fb3b0" stroke-width="4"/><g fill="#8fb3b0"><circle cx="195" cy="236" r="5"/><circle cx="195" cy="476" r="5"/></g>
+    <rect x="164" y="270" width="62" height="172" rx="31" fill="#21404c"/><path d="M180 372L172 292Q172 270 195 270T218 292L210 372Z" fill="#ff9d6b"/><ellipse cx="195" cy="288" rx="23" ry="19" fill="#ffbf98"/><circle cx="195" cy="406" r="20" fill="#0f2430"/><circle cx="250" cy="248" r="9" fill="#5fe0a0"/><circle cx="250" cy="248" r="18" fill="#5fe0a0" opacity=".25"/>`),
+  euro: make('#1d3a78', '#10204a', '#0f1a38', '#33497f', '#ffd97a',
+    `${defs(lin('eu2', '#f7e3a4', '#b98a3a', DIAG), lin('eu3', '#eef0f2', '#8e99a6', DIAG))}${range(12).map((i) => { const a = (i * Math.PI) / 6; const x = 195 + 164 * Math.sin(a); const y = 352 - 164 * Math.cos(a); return `<polygon points="${range(10).map((k) => { const r = k % 2 ? 6 : 15; const t = (k * Math.PI) / 5; return `${(x + r * Math.sin(t)).toFixed(1)},${(y - r * Math.cos(t)).toFixed(1)}`; }).join(' ')}" fill="#ffd97a"/>`; }).join('')}
+    <circle cx="195" cy="352" r="122" fill="url(#eu2)"/><circle cx="195" cy="352" r="90" fill="url(#eu3)"/>${line('M236 308A54 54 0 1 0 236 396', '#33415c', 15, 'stroke-linecap="butt"')}${line('M128 338H212M128 364H206', '#33415c', 10)}`),
+  luna: make('#070b1a', '#1a2140', '#0f1426', '#363f63', '#ffd9a0',
+    `${defs(lin('lu2', '#e4e2db', '#5d6277', DIAG), lin('lu3', '#ffffff', '#79839c', DIAG))}${stars(70)}<circle cx="352" cy="452" r="150" fill="url(#lu2)"/><g fill="#6d7185" opacity=".45"><circle cx="300" cy="392" r="24"/><circle cx="340" cy="470" r="34"/><circle cx="262" cy="466" r="13"/><circle cx="366" cy="372" r="14"/></g>
+    ${line('M-10 520Q70 420 128 330T236 172 330 60', '#ffd9a0', 2.5, 'stroke-dasharray="2 10"')}<g transform="translate(138 314) rotate(32)">${line('M0-40V-104M-18-36L-50-92M18-36L50-92M-30 28L-54 62M30 28L54 62', '#dfe4ee', 4)}<circle r="44" fill="url(#lu3)"/><path d="M-43-8Q0 10 43-8V6Q0 24-43 6Z" fill="#4c566f" opacity=".6"/><circle cx="-14" cy="-20" r="6" fill="#4c566f" opacity=".7"/></g>`),
+  blocks: make('#2b2036', '#4d2f33', '#1c1522', '#4a3a4e', '#ffc16b',
+    `${[[195, 270, 86], [96, 436, 46], [195, 478, 46], [294, 436, 46]].map(([x, y, r], i) => { const h = r * 0.5; const w = r * 0.87; return `${i ? '' : line('M150 330L104 400M240 330L286 400M195 350V440M120 452L172 470M270 452L218 470', '#d9a05a', 6, 'stroke-dasharray="1 12"')}<path d="M${x} ${y - r}L${x + w} ${y - h} ${x} ${y} ${x - w} ${y - h}Z" fill="${i ? '#7a6078' : '#ffd08a'}"/><path d="M${x - w} ${y - h}L${x} ${y}V${y + r}L${x - w} ${y + h}Z" fill="${i ? '#5b4660' : '#f09a3c'}"/><path d="M${x + w} ${y - h}L${x} ${y}V${y + r}L${x + w} ${y + h}Z" fill="${i ? '#443449' : '#c06f22'}"/>`; }).join('')}
+    <g transform="translate(158 292) skewY(30)">${line('M-14-26H4Q18-26 18-14T4 0H-14M4 0Q22 0 22 14T4 27H-14M-10-26V27M-6-36V-26M5-36V-26M-6 27V37M5 27V37', '#fff3dc', 6)}</g>`),
+  reentry: make('#080b1c', '#33244a', '#171226', '#41365a', '#ffbd80',
+    `${defs(lin('re2', '#fff7e6', '#c98a68', DIAG), lin('re3', '#ffb35c', '#e0503a', 'x1="0" y1="1" x2="1" y2="0"'))}${stars(60, 420)}<path d="M-60 560Q195 430 450 560V844H-60Z" fill="#2b5f8c"/><path d="M-60 560Q195 430 450 560" fill="none" stroke="#9fd8ff" stroke-width="5" opacity=".6"/>
+    <path d="M94 392Q80 350 128 330L372 128Q300 260 176 400 140 436 94 392Z" fill="url(#re3)" opacity=".55"/><path d="M104 390Q96 360 134 342L318 186Q262 280 168 392 134 424 104 390Z" fill="#ffd98a" opacity=".7"/>
+    ${line('M150 340L262 214M158 350L292 238M140 332L226 208M166 362L300 272', '#e8edf5', 3.5)}<circle cx="132" cy="366" r="40" fill="url(#re2)"/><path d="M104 338Q142 350 160 394" fill="none" stroke="#8a5a50" stroke-width="3"/><g fill="#ffdf9a"><circle cx="250" cy="330" r="4"/><circle cx="286" cy="300" r="3"/><circle cx="214" cy="372" r="3"/><circle cx="188" cy="232" r="3"/></g>`),
+  drift: make('#2f6f86', '#17404f', '#10272f', '#305260', '#f4d79a',
+    `<g fill="none" stroke="#a7d8df" stroke-width="1.5" opacity=".25">${range(7).map((i) => `<path d="M0 ${190 + i * 56}Q195 ${170 + i * 56} 390 ${190 + i * 56}"/>`).join('')}</g>
+    ${[['#d9b678', 0, 6], ['#f0d79c', 0, 0]].map(([c, x, y]) => `<g transform="translate(${x} ${y})" fill="${c}" stroke="${c}" stroke-width="6" stroke-linejoin="round"><path d="${land(SOUTH_AMERICA, 244, 318)}"/><path d="${land(AFRICA, 206, 342)}"/></g>`).join('')}
+    ${line('M132 352L150 344M130 366L148 360M132 380L142 378', '#9a5b3c', 6)}${line('M196 318L216 310M212 334L232 328M218 350L236 346', '#9a5b3c', 6)}
+    ${line('M52 470H18M18 470L30 460M18 470L30 480M330 470H366M366 470L354 460M366 470L354 480', '#fff3d6', 4)}`),
 } satisfies Record<string, Scene>;
 
 export type SceneName = keyof typeof SCENES;

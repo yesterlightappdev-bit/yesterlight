@@ -5,7 +5,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Button } from '../components/Button';
 import { EVENTS } from '../lib/events';
 import { sendTest } from '../lib/notifications';
-import { sceneFor } from '../lib/scenes';
+import { lookFor } from '../lib/look';
 import { currentIndex, PACES, slotsFor } from '../lib/schedule';
 import { useSettings } from '../lib/settings';
 import { FONT, INK, SOFT } from '../lib/theme';
@@ -17,13 +17,13 @@ export default function PaceScreen() {
   const [sent, setSent] = useState(false);
   const slots = slotsFor(now, pace, EVENTS);
   const event = slots[currentIndex(slots, now)].event;
-  const scene = sceneFor(event);
+  const look = lookFor(event);
 
   return (
-    <ScrollView style={{ backgroundColor: scene.ground }} contentContainerStyle={[styles.page, { paddingBottom: insets.bottom + 24 }]}>
+    <ScrollView style={{ backgroundColor: look.ground }} contentContainerStyle={[styles.page, { paddingBottom: insets.bottom + 24 }]}>
       <Text style={styles.heading} accessibilityRole="header">On your lock screen</Text>
 
-      <View style={[styles.row, { backgroundColor: scene.chip }]}>
+      <View style={[styles.row, { backgroundColor: look.chip }]}>
         <View style={{ flex: 1 }}>
           <Text style={styles.name}>Show events there</Text>
           <Text style={styles.note}>They arrive as quiet notifications</Text>
@@ -32,7 +32,7 @@ export default function PaceScreen() {
           value={lockScreen}
           accessibilityLabel="Show events on the lock screen"
           onValueChange={async (on) => setBlocked(!(await setLockScreen(on)))}
-          trackColor={{ true: scene.tint, false: '#8a8792' }}
+          trackColor={{ true: look.tint, false: '#8a8792' }}
         />
       </View>
       {blocked ? (
@@ -50,9 +50,9 @@ export default function PaceScreen() {
       <Text style={[styles.heading, { marginTop: 18 }]} accessibilityRole="header">How often?</Text>
       {PACES.map((p) => {
         const on = p.id === pace;
-        const ink = on ? scene.ground : INK;
+        const ink = on ? look.ground : INK;
         return (
-          <Button key={p.id} selected={on} onPress={() => setPace(p.id)} style={[styles.row, { backgroundColor: on ? scene.tint : scene.chip }]}>
+          <Button key={p.id} selected={on} onPress={() => setPace(p.id)} style={[styles.row, { backgroundColor: on ? look.tint : look.chip }]}>
             <View style={{ flex: 1 }}>
               <Text style={[styles.name, { color: ink }]}>{p.name}</Text>
               <Text style={[styles.note, { color: ink }]}>{p.note}</Text>
