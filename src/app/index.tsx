@@ -105,7 +105,8 @@ function Card({ slot, width, height, bottom }: { slot: Slot; width: number; heig
 }
 
 const styles = StyleSheet.create({
-  top: { position: 'absolute', left: 24, right: 16, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' },
+  // Kept to the left: Expo Go's own tools button covers the top right corner while testing.
+  top: { position: 'absolute', left: 24, right: 24, alignItems: 'flex-start', gap: 12 },
   weekday: { color: INK, fontFamily: FONT.medium, fontSize: 16, lineHeight: 22 },
   date: { color: INK, fontFamily: FONT.display, fontSize: 38, lineHeight: 46 },
   pill: { borderRadius: 24, paddingHorizontal: 20, justifyContent: 'center' },
