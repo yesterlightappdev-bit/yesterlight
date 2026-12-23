@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
+import { SCENES } from '../src/lib/scenes.ts';
 import { cardLines, clock, currentIndex, dayKey, slotsFor, upcoming, whatHappened, yearText, type EventsByDay } from '../src/lib/schedule.ts';
 
 const events: EventsByDay = JSON.parse(readFileSync(new URL('../src/data/events.json', import.meta.url), 'utf8'));
@@ -69,5 +70,16 @@ test('a link to today is only shown when it has a headline of its own', () => {
   for (const event of Object.values(events).flat()) {
     if (event.today) assert.ok(event.lead, event.id);
     if (event.lead) assert.ok(event.lead.length <= 90, event.id);
+  }
+});
+
+test('every front screen in the first two weeks has a drawing made for its own event', () => {
+  const used = new Set<string>();
+  for (let n = 0; n < 15; n++) {
+    for (const { event } of slotsFor(new Date(2026, 11, 23 + n), 'three', events)) {
+      assert.ok(event.scene && event.scene in SCENES, event.id);
+      assert.ok(!used.has(event.scene), `${event.scene} is used twice`);
+      used.add(event.scene);
+    }
   }
 });

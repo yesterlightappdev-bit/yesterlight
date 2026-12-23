@@ -1,11 +1,12 @@
 import { router, useLocalSearchParams } from 'expo-router';
-import { Linking, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { Image, Linking, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Path } from 'react-native-svg';
 import { Backdrop } from '../../components/Backdrop';
 import { Button } from '../../components/Button';
+import { PICTURES } from '../../data/pictures';
 import { EVENTS, findEvent } from '../../lib/events';
-import { lookFor, pictureFor } from '../../lib/look';
+import { sceneFor } from '../../lib/scenes';
 import { cardLines, slotsFor, whatHappened, yearText, type HistoryEvent } from '../../lib/schedule';
 import { useSettings } from '../../lib/settings';
 import { FONT, INK, SOFT } from '../../lib/theme';
@@ -35,33 +36,48 @@ export default function Story() {
     );
   }
 
-  const look = lookFor(event);
-  const picture = pictureFor(event);
+  const scene = sceneFor(event);
+  const photo = PICTURES[event.id];
   const { headline, support } = cardLines(event);
   const others = slotsFor(now, 'three', EVENTS).map((s) => s.event).filter((e) => e.id !== event.id && e.date === event.date);
 
   return (
-    <View style={{ flex: 1, backgroundColor: look.ground }}>
+    <View style={{ flex: 1, backgroundColor: scene.ground }}>
       <Backdrop event={event} fadeFrom={0.34} fadeTo={0.52} lift={height * 0.13} />
       <ScrollView contentContainerStyle={{ paddingTop: height * 0.49 }} showsVerticalScrollIndicator={false}>
         <View style={styles.block}>
           <Text style={[styles.headline, event.lead || event.title ? null : styles.plain]} accessibilityRole="header">{headline}</Text>
         </View>
-        <View style={{ backgroundColor: look.ground, paddingBottom: insets.bottom + 32 }}>
+        <View style={{ backgroundColor: scene.ground, paddingBottom: insets.bottom + 32 }}>
           <View style={[styles.block, { paddingTop: 20, gap: 14 }]}>
             <View>
-              <Text style={[styles.when, { color: look.tint }]}>{dateText(event)}{event.place ? `, ${event.place}` : ''}</Text>
+              <Text style={[styles.when, { color: scene.tint }]}>{dateText(event)}{event.place ? `, ${event.place}` : ''}</Text>
               {event.lead ? <Text style={styles.title}>{support}</Text> : null}
             </View>
             {event.story.map((text) => <Text key={text} style={styles.body}>{text}</Text>)}
           </View>
 
+          {photo ? (
+            <View style={[styles.block, { paddingTop: 24 }]}>
+              <View style={[styles.photo, { aspectRatio: photo.width / photo.height }]}>
+                <Image source={photo.image} accessibilityLabel={photo.caption} style={{ width: '100%', height: '100%' }} />
+              </View>
+              <Text style={styles.photoCaption}>{photo.caption}</Text>
+              <Text style={styles.credit}>
+                Photo: {photo.credit}{' '}
+                <Text style={styles.creditLink} accessibilityRole="link" onPress={() => Linking.openURL(photo.source).catch(() => {})}>Source</Text>
+                {'  '}
+                <Text style={styles.creditLink} accessibilityRole="link" onPress={() => Linking.openURL(photo.licenceUrl).catch(() => {})}>Licence</Text>
+              </Text>
+            </View>
+          ) : null}
+
           {event.figure || event.today ? (
-            <View style={[styles.panel, { backgroundColor: look.tint }]}>
-              <Text style={[styles.sectionTitle, { color: look.ground }]}>How it shaped today</Text>
-              {event.figure ? <Text style={[styles.figure, { color: look.ground }]}>{event.figure}</Text> : null}
-              {event.caption ? <Text style={[styles.caption, { color: look.ground }]}>{event.caption}</Text> : null}
-              <Text style={[styles.body, { color: look.ground }]}>{event.impact ?? event.today}</Text>
+            <View style={[styles.panel, { backgroundColor: scene.tint }]}>
+              <Text style={[styles.sectionTitle, { color: scene.ground }]}>How it shaped today</Text>
+              {event.figure ? <Text style={[styles.figure, { color: scene.ground }]}>{event.figure}</Text> : null}
+              {event.caption ? <Text style={[styles.caption, { color: scene.ground }]}>{event.caption}</Text> : null}
+              <Text style={[styles.body, { color: scene.ground }]}>{event.impact ?? event.today}</Text>
             </View>
           ) : null}
 
@@ -72,11 +88,6 @@ export default function Story() {
                 <Text style={styles.link}>{name}</Text>
               </Button>
             ))}
-            {picture ? (
-              <Button onPress={() => Linking.openURL(picture.source).catch(() => {})} style={{ justifyContent: 'center' }}>
-                <Text style={styles.credit}>Picture: {picture.credit}</Text>
-              </Button>
-            ) : null}
             {event.credit?.startsWith('CC BY-SA') ? (
               <Text style={styles.credit}>Text from Wikipedia, shared under CC BY-SA 4.0.</Text>
             ) : null}
@@ -86,8 +97,8 @@ export default function Story() {
             <View style={[styles.block, { paddingTop: 24, gap: 10 }]}>
               <Text style={styles.sectionTitle}>Also on this day</Text>
               {others.map((other) => (
-                <Button key={other.id} onPress={() => router.replace({ pathname: '/story/[id]', params: { id: other.id } })} style={[styles.other, { backgroundColor: look.chip }]}>
-                  <Text style={[styles.otherYear, { color: look.tint }]}>{yearText(other.year)}</Text>
+                <Button key={other.id} onPress={() => router.replace({ pathname: '/story/[id]', params: { id: other.id } })} style={[styles.other, { backgroundColor: scene.chip }]}>
+                  <Text style={[styles.otherYear, { color: scene.tint }]}>{yearText(other.year)}</Text>
                   <Text style={styles.otherTitle}>{whatHappened(other, 80)}</Text>
                 </Button>
               ))}
@@ -95,7 +106,7 @@ export default function Story() {
           ) : null}
         </View>
       </ScrollView>
-      <Button onPress={goBack} label="Back to today" style={[styles.back, { backgroundColor: look.chip, position: 'absolute', left: 16, top: insets.top + 12 }]}>
+      <Button onPress={goBack} label="Back to today" style={[styles.back, { backgroundColor: scene.chip, position: 'absolute', left: 16, top: insets.top + 12 }]}>
         <Svg width={22} height={22} viewBox="0 0 24 24"><Path d="M15 5l-7 7 7 7" fill="none" stroke={INK} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" /></Svg>
       </Button>
     </View>
@@ -114,6 +125,9 @@ const styles = StyleSheet.create({
   caption: { fontFamily: FONT.bold, fontSize: 16, lineHeight: 22 },
   sectionTitle: { color: INK, fontFamily: FONT.bold, fontSize: 17, lineHeight: 24 },
   link: { color: INK, fontFamily: FONT.body, fontSize: 16, textDecorationLine: 'underline' },
+  photo: { borderRadius: 14, overflow: 'hidden' },
+  photoCaption: { color: INK, fontFamily: FONT.medium, fontSize: 15, lineHeight: 21, marginTop: 10, marginBottom: 4 },
+  creditLink: { textDecorationLine: 'underline' },
   credit: { color: SOFT, fontFamily: FONT.body, fontSize: 14, lineHeight: 20 },
   other: { flexDirection: 'row', alignItems: 'center', gap: 16, borderRadius: 18, paddingHorizontal: 16, paddingVertical: 14 },
   otherYear: { fontFamily: FONT.display, fontSize: 26, lineHeight: 32 },

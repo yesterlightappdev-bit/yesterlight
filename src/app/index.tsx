@@ -5,7 +5,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Backdrop } from '../components/Backdrop';
 import { Button } from '../components/Button';
 import { useOpenFromNotification } from '../lib/notifications';
-import { lookFor } from '../lib/look';
+import { sceneFor } from '../lib/scenes';
 import { cardLines, clock, currentIndex, dayKey, PACES, slotsFor, yearText, type Slot } from '../lib/schedule';
 import { EVENTS } from '../lib/events';
 import { useSettings } from '../lib/settings';
@@ -32,13 +32,13 @@ export default function Today() {
 
   const shown = Math.min(index, slots.length - 1);
   const slot = slots[shown];
-  const look = lookFor(slot.event);
+  const scene = sceneFor(slot.event);
   const next = slots[current + 1];
   const status =
     shown > current ? `Shows at ${clock(slot.at)}` : shown < current ? `From ${clock(slot.at)}` : next ? `Next at ${clock(next.at)}` : 'More tomorrow';
 
   return (
-    <View style={{ flex: 1, backgroundColor: look.ground }}>
+    <View style={{ flex: 1, backgroundColor: scene.ground }}>
       <FlatList
         key={`${dayKey(now)} ${pace}`} // A new list starts on the right event by itself.
         ref={list}
@@ -64,7 +64,7 @@ export default function Today() {
           <Text style={styles.weekday}>{now.toLocaleDateString('en-GB', { weekday: 'long' })}</Text>
           <Text style={styles.date}>{now.toLocaleDateString('en-GB', { day: 'numeric', month: 'long' })}</Text>
         </View>
-        <Button onPress={() => router.push('/pace')} label={`Change pace. Now: ${PACES.find((p) => p.id === pace)!.name}`} style={[styles.pill, { backgroundColor: look.chip }]}>
+        <Button onPress={() => router.push('/pace')} label={`Change pace. Now: ${PACES.find((p) => p.id === pace)!.name}`} style={[styles.pill, { backgroundColor: scene.chip }]}>
           <Text style={styles.pillText}>{lockScreen ? PACES.find((p) => p.id === pace)!.name : 'Lock screen'}</Text>
         </Button>
       </View>
@@ -87,7 +87,7 @@ export default function Today() {
 
 function Card({ slot, width, height, bottom }: { slot: Slot; width: number; height: number; bottom: number }) {
   const { event } = slot;
-  const look = lookFor(event);
+  const scene = sceneFor(event);
   const { headline, support } = cardLines(event);
   const small = height < 740;
   return (
@@ -96,7 +96,7 @@ function Card({ slot, width, height, bottom }: { slot: Slot; width: number; heig
       <Button onPress={() => router.push({ pathname: '/story/[id]', params: { id: event.id } })} style={{ flex: 1, justifyContent: 'flex-end', paddingHorizontal: 24, paddingBottom: bottom }}>
         <Text style={[styles.headline, event.lead || event.title ? small && styles.small : styles.plain]}>{headline}</Text>
         <View style={styles.support}>
-          <Text style={[styles.year, { color: look.tint }]}>{yearText(event.year)}</Text>
+          <Text style={[styles.year, { color: scene.tint }]}>{yearText(event.year)}</Text>
           <Text style={styles.supportText}>{support ?? 'Read the story'}</Text>
         </View>
       </Button>

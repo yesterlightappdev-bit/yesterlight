@@ -48,32 +48,50 @@ ROWS = [
  ("01-06", 1907, "Books & art", "Child-sized chairs and learning by doing owe a lot to one classroom in Rome.", "Maria Montessori opens her first school", "It was for young children in a poor district. She watched what they chose to do and built her teaching around it. Thousands of schools now use her method.", "Montessori_education"),
 ]
 
-# Events with a picture of their own (src/lib/scenes.ts). The rest use the one for their category.
+# The drawing made for each event (src/lib/scenes.ts), by its Wikipedia article.
 SCENES = {
     'Earthrise': 'earthrise',
-    'Ariane_1': 'rocket',
+    'Silent_Night': 'silentnight',
+    'Ariane_1': 'ariane',
     'Christmas_truce': 'truce',
+    'Dissolution_of_the_Soviet_Union': 'flagdown',
     'James_Webb_Space_Telescope': 'telescope',
-    'Second_voyage_of_HMS_Beagle': 'ship',
+    'Radium': 'radium',
+    '2004_Indian_Ocean_earthquake_and_tsunami': 'buoy',
+    'Rules_derby': 'derby',
+    'Second_voyage_of_HMS_Beagle': 'finch',
+    'Crawford_Long': 'ether',
+    'International_Monetary_Fund': 'imf',
+    'Endangered_Species_Act_of_1973': 'eagle',
+    'Anglo-American_loan': 'repaid',
     'Second_Great_Fire_of_London': 'dome',
+    'Velvet_Revolution': 'havel',
     'Tokyo_Metro_Ginza_Line': 'subway',
+    'Soviet_Union': 'union',
     'Incandescent_light_bulb': 'bulb',
+    'Times_Square_Ball': 'timesball',
+    'Boris_Yeltsin': 'broadcast',
     'ARPANET': 'switchover',
+    'Haiti_Independence_Debt': 'haiti',
+    'Euro': 'euro',
+    '1971_Ibrox_disaster': 'stairway',
     'Luna_1': 'luna',
-    'Stardust_(spacecraft)': 'comet',
-    "Chang'e_4": 'moon',
+    'Stardust_(spacecraft)': 'stardust',
+    'Apple_Inc.': 'garage',
     'Bitcoin': 'blocks',
+    "Chang'e_4": 'farside',
     'Spirit_(rover)': 'mars',
     'Sputnik_1': 'reentry',
     'Burj_Khalifa': 'tower',
+    'Ford_Motor_Company': 'modelt',
     'Golden_Gate_Bridge': 'bridge',
-    'Alfred_Vail': 'network',
+    'Dreyfus_affair': 'brokensword',
     'Alfred_Wegener': 'drift',
-    'International_Monetary_Fund': 'imf',
-    'Anglo-American_loan': 'repaid',
-    'Rules_derby': 'derby',
-    '2004_Indian_Ocean_earthquake_and_tsunami': 'buoy',
-    'Euro': 'euro',
+    'Alfred_Vail': 'telegraph',
+    'Auguste_and_Louis_Lumière': 'cinema',
+    'Wilhelm_Röntgen': 'xray',
+    'José_Rizal': 'novels',
+    'Montessori_education': 'montessori',
 }
 
 
@@ -82,5 +100,5 @@ def events():
     for n, (date, year, category, lead, title, story, article) in enumerate(ROWS):
         out.append({"id": f"{date}_{year}_w{n}", "date": date, "year": year, "category": category, "lead": lead,
                     "title": title, "story": [story], "sources": [["Wikipedia", W + article]],
-                    **({"scene": SCENES[article]} if article in SCENES else {})})
+                    "scene": SCENES[article]})
     return out
