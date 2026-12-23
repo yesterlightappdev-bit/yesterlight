@@ -64,6 +64,8 @@ export default function PaceScreen() {
       <Button onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))} style={[styles.outline, { marginTop: 10 }]}>
         <Text style={styles.name}>Done</Text>
       </Button>
+
+      <Text style={styles.brand}>Pastember</Text>
     </ScrollView>
   );
 }
@@ -74,5 +76,6 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: 12, borderRadius: 18, paddingHorizontal: 18, paddingVertical: 14 },
   name: { color: INK, fontFamily: FONT.bold, fontSize: 17, lineHeight: 24 },
   note: { color: SOFT, fontFamily: FONT.body, fontSize: 15, lineHeight: 21 },
+  brand: { color: SOFT, fontFamily: FONT.display, fontSize: 22, lineHeight: 30, textAlign: 'center', marginTop: 14 },
   outline: { minHeight: 52, borderRadius: 26, borderWidth: 2, borderColor: INK, alignItems: 'center', justifyContent: 'center' },
 });

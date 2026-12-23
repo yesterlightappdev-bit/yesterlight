@@ -1,4 +1,4 @@
-# History app
+# Pastember
 
 A phone app that shows how the past shaped today: one event for the date, the line that links it to now, and a picture to match. Built with Expo, so the same code runs on iPhone and Android.
 
@@ -20,7 +20,7 @@ A phone app that shows how the past shaped today: one event for the date, the li
 
 ## Where things are
 
-- `app.json`: the app's name (`name`, `slug`, `scheme`). The name is provisional. `package.json` has its own copy, which users never see.
+- `app.json`: the app's name (`name`, `slug`, `scheme`). `package.json` has its own copy, which users never see.
 - `src/app`: the three screens. `src/lib/schedule.ts` decides which event shows when.
 - `src/lib/scenes.ts`: every background picture.
 - `src/lib/notifications.ts`: iOS allows 64 waiting notifications, so the app queues 60 and tops them up each time it's opened. That lasts 60 days at one a day, 20 days at three a day and about 4 days at every hour.
@@ -34,4 +34,4 @@ A phone app that shows how the past shaped today: one event for the date, the li
 
 - Check the wording and facts of every event with a `lead` or `today` line.
 - Events without a `lead` are plain Wikipedia text under CC BY-SA 4.0. Keep the credit on the story page.
-- Pick the final name, then set the iOS bundle identifier and the Android package.
+- Set the iOS bundle identifier and the Android package.

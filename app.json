@@ -1,8 +1,8 @@
 {
   "expo": {
-    "name": "Yesterlight",
-    "slug": "yesterlight",
-    "scheme": "yesterlight",
+    "name": "Pastember",
+    "slug": "pastember",
+    "scheme": "pastember",
     "version": "0.1.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
