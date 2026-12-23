@@ -7,6 +7,8 @@ A phone app that shows how the past shaped today: one event for the date, the li
 1. Make a free account at https://expo.dev/signup.
 2. Install **Expo Go** from the App Store and sign in with that account.
 3. On the PC, double-click `start-on-iphone.bat` and sign in with the same account when it asks.
+
+If the iPhone says "The request timed out", it can't reach the PC over the Wi-Fi. Close that window and use `start-on-iphone-any-network.bat` instead. It goes through an Expo tunnel, which gives the test app a public web address while it runs.
 4. Point the iPhone's camera at the square code. The phone and PC must be on the same Wi-Fi.
 
 ## What works where
