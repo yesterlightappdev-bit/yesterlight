@@ -9,7 +9,7 @@ Order within a day decides what the app shows first:
                            the rest show only what happened
   4. ARCHIVE_SHORTLIST     plain Wikipedia text (CC BY-SA 4.0), no link to today yet
 """
-import json, pathlib, sys
+import json, pathlib, re, sys
 
 import written
 
@@ -36,8 +36,16 @@ for e in sorted(starter, key=lambda e: not e["today_checked"]):
 taken = {(e["date"], e["year"]) for e in events}
 
 UNSURE = ("differ", "conflict", "needs checking")
+# Andy asked for nothing offensive. The archive text is unedited and has no context around it, so graphic, sexual and
+# slur-prone entries are left out by keyword. Wars, massacres and other hard history stay.
+UNSUITABLE = re.compile(
+    r"\brap(e[ds]?|ists?|ing)\b|sexual|molest|child abuse|pornograph|prostitut|sodomy|suicid|lynch|castrat|behead|decapitat"
+    r"|dismember|mutilat|eviscerat|cannibal|tortur|serial kill|school shooting|stabbed|\bhanged\b|by hanging"
+    r"|(?<!\bFree )\bnegro(es)?\b(?! (National )?leagues?\b)|savages?\b|gyps(y|ies)|\bJaps?\b|\bThe Jazz Singer\b", re.I)
 for e in archive:
     if e["kind"] != "event" or any(w in e["check"] for w in UNSURE) or (e["date"], e["year"]) in taken:
+        continue
+    if UNSUITABLE.search(e["text"]):
         continue
     events.append({"id": e["id"], "date": e["date"], "year": e["year"], "category": e["category"],
                    "story": [" ".join(e["text"].split())], "credit": e["licence"],
