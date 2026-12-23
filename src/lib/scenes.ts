@@ -147,7 +147,7 @@ export const SCENES = {
     <path d="M58 192Q58 186 64 186H314Q320 186 320 192V240H58Z" fill="#a9483f"/>${line('M206 203Q200 195 190 197 180 200 182 211L184 222Q184 229 177 231H206M175 214H198', '#f3e8d2', 5)}
     ${range(50).map((i) => { const x = 76 + (i % 10) * 23; const y = 262 + Math.floor(i / 10) * 47; return i === 49 ? '' : `<rect x="${x}" y="${y}" width="17" height="32" rx="2" fill="#dccdb0"/>${line(`M${x + 4} ${y + 17}L${x + 7.5} ${y + 21} ${x + 13} ${y + 11}`, '#7c6a58', 2)}`; }).join('')}
     <circle cx="291" cy="464" r="25" fill="#2f8a6d"/>${line('M280 465L288 474 303 455', '#fff', 6)}</g>`),
-  derby: make('#7f95a6', '#dfd3c8', '#1c2a33', '#40535f', '#f5d0a4',
+  derby: make('#4d6679', '#c9c3c0', '#1c2a33', '#40535f', '#f5d0a4',
     `<path d="M0 420L70 372 150 404 240 356 320 396 390 366V844H0Z" fill="#8ba0a8"/><path d="M0 448Q195 420 390 448V844H0Z" fill="#eef0ee"/><path d="M0 500Q195 478 390 506V844H0Z" fill="#cbd5d8"/>
     <path d="M66 214H71V500H66Z" fill="#3a2c28"/><path d="M71 218Q104 206 132 222T182 220V282Q154 294 126 280T71 280Z" fill="#a8332f"/><path d="M71 249Q104 237 132 253T182 251V282Q154 294 126 280T71 280Z" fill="#1f1a20"/>
     <path d="M319 214H324V500H319Z" fill="#3a2c28"/><path d="M319 218Q286 206 258 222T208 220V282Q236 294 264 280T319 280Z" fill="#f6f5f0"/><path d="M319 249Q286 237 258 253T208 251V282Q236 294 264 280T319 280Z" fill="#3f6fa8"/>
