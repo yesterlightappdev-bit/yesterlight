@@ -5,7 +5,8 @@
 Order within a day decides what the app shows first:
   1. tools/featured.json   full stories with a figure and named sources
   2. tools/written.py      short stories led by how the past shaped today
-  3. STARTER_EVENTS        short stories whose "today" line can't stand alone, so it sits under the event
+  3. STARTER_EVENTS        short stories. Those whose link to today has a source come first and lead with it;
+                           the rest show only what happened
   4. ARCHIVE_SHORTLIST     plain Wikipedia text (CC BY-SA 4.0), no link to today yet
 """
 import json, pathlib, sys
@@ -17,14 +18,20 @@ starter, archive = (json.load(open(p, encoding="utf-8")) for p in sys.argv[1:3])
 events = json.load(open(root / "tools/featured.json", encoding="utf-8")) + written.events()
 taken = {(e["date"], e["year"]) for e in events}
 
-for e in starter:
+for e in sorted(starter, key=lambda e: not e["today_checked"]):
     if (e["date"], e["year"]) in taken:
         continue
-    out = {k: e[k] for k in ("id", "date", "year", "category", "title", "today")}
+    out = {k: e[k] for k in ("id", "date", "year", "category", "title")}
+    if e["today_checked"]:
+        out |= {"lead": e["lead"], "today": e["today"]}
     out["story"] = [e["story"]] + ([e["date_note"]] if e.get("date_note") else [])
     if e.get("place"):
         out["place"] = e["place"]
-    out["sources"] = [["Wikipedia" if "wikipedia.org" in e["source"] else "Source", e["source"]]]
+    urls = [e["source"]] + ([e["today_source"]] if e["today_checked"] and e["today_source"] != e["source"] else [])
+    names = ["Wikipedia" if "wikipedia.org" in url else "Source" for url in urls]
+    if len(set(names)) < len(names):
+        names[1] += ", on the link to today"
+    out["sources"] = [list(pair) for pair in zip(names, urls)]
     events.append(out)
 taken = {(e["date"], e["year"]) for e in events}
 

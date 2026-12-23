@@ -58,3 +58,16 @@ test('for the first two weeks every card at three a day leads with the link to t
     }
   }
 });
+
+test('the first card of every day in January leads with the link to today', () => {
+  for (let n = 1; n <= 31; n++) {
+    assert.ok(slotsFor(new Date(2027, 0, n), 'one', events)[0].event.lead, `${n} January`);
+  }
+});
+
+test('a link to today is only shown when it has a headline of its own', () => {
+  for (const event of Object.values(events).flat()) {
+    if (event.today) assert.ok(event.lead, event.id);
+    if (event.lead) assert.ok(event.lead.length <= 90, event.id);
+  }
+});

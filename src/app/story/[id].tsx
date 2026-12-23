@@ -55,7 +55,7 @@ export default function Story() {
             {event.story.map((text) => <Text key={text} style={styles.body}>{text}</Text>)}
           </View>
 
-          {event.figure || (!event.lead && event.today) ? (
+          {event.figure || event.today ? (
             <View style={[styles.panel, { backgroundColor: scene.tint }]}>
               <Text style={[styles.sectionTitle, { color: scene.ground }]}>How it shaped today</Text>
               {event.figure ? <Text style={[styles.figure, { color: scene.ground }]}>{event.figure}</Text> : null}
