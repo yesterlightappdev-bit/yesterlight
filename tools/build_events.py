@@ -53,7 +53,7 @@ for e in sorted(starter, key=lambda e: (not e["today_checked"], e["id"] not in d
 taken = {(e["date"], e["year"]) for e in events}
 
 UNSURE = ("differ", "conflict", "needs checking")
-# Andy asked for nothing offensive. The archive text is unedited and has no context around it, so graphic, sexual and
+# Nothing offensive should get in. The archive text is unedited and has no context around it, so graphic, sexual and
 # slur-prone entries are left out by keyword. Wars, massacres and other hard history stay.
 UNSUITABLE = re.compile(
     r"\brap(e[ds]?|ists?|ing)\b|sexual|molest|child abuse|pornograph|prostitut|sodomy|suicid|lynch|castrat|behead|decapitat"
