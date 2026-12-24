@@ -8,6 +8,7 @@ import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 import { SettingsProvider } from '../lib/settings';
+import { ShelfProvider } from '../lib/shelf';
 
 export const unstable_settings = { initialRouteName: 'index' };
 
@@ -29,14 +30,13 @@ export default function Layout() {
   if (!ready) return null;
   return (
     <SettingsProvider>
-      <StatusBar style="light" />
-      <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: '#101a1b' } }}>
-        <Stack.Screen name="index" />
-        <Stack.Screen name="story/[id]" />
-        <Stack.Screen name="pace" options={{ presentation: 'modal' }} />
-        <Stack.Screen name="page/[name]" options={{ presentation: 'modal' }} />
-        <Stack.Screen name="licences" options={{ presentation: 'modal' }} />
-      </Stack>
+      <ShelfProvider>
+        <StatusBar style="light" />
+        {/* Every page comes up from the bottom and goes away with a swipe down. */}
+        <Stack screenOptions={{ headerShown: false, presentation: 'modal', contentStyle: { backgroundColor: '#201629' } }}>
+          <Stack.Screen name="index" options={{ presentation: 'card' }} />
+        </Stack>
+      </ShelfProvider>
     </SettingsProvider>
   );
 }

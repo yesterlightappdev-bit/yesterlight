@@ -1,0 +1,1057 @@
+[
+ {
+  "id": "transistor-to-phone",
+  "title": "From a lab bench to your phone",
+  "start_event": "12-23_1947_transistor",
+  "steps": [
+   {
+    "when": "1947",
+    "event_id": "12-23_1947_transistor",
+    "headline": "A tiny switch is shown off at Bell Labs",
+    "text": "The transistor could boost an electrical signal like a glass valve, but it was smaller and used less power.",
+    "link": null,
+    "sources": [
+     [
+      "Computer History Museum",
+      "https://www.computerhistory.org/siliconengine/invention-of-the-point-contact-transistor/"
+     ],
+     [
+      "Wikipedia: Transistor",
+      "https://en.wikipedia.org/wiki/Transistor"
+     ]
+    ]
+   },
+   {
+    "when": "1958",
+    "event_id": null,
+    "headline": "Jack Kilby builds a whole circuit in one piece",
+    "text": "He made the parts from the same kind of material, so they could sit together. It was an early microchip.",
+    "link": "Machines now needed thousands of transistors, and wiring them together was a struggle.",
+    "sources": [
+     [
+      "Computer History Museum",
+      "https://www.computerhistory.org/siliconengine/all-semiconductor-solid-circuit-is-demonstrated/"
+     ],
+     [
+      "Wikipedia: Tyranny of numbers",
+      "https://en.wikipedia.org/wiki/Tyranny_of_numbers"
+     ]
+    ],
+    "scene": "chain/transistor-to-phone/2"
+   },
+   {
+    "when": "1971",
+    "event_id": "11-15_1971_intel-launches-a-computer-on-a",
+    "headline": "Intel sells a processor on a single chip",
+    "text": "The 4004 was made for a desktop calculator and packed in about 2,300 transistors.",
+    "link": "As more parts fitted on each chip, engineers aimed to put a computer’s core on one.",
+    "sources": [
+     [
+      "Computer History Museum",
+      "https://www.computerhistory.org/siliconengine/microprocessor-integrates-cpu-function-onto-a-single-chip/"
+     ],
+     [
+      "Wikipedia: Intel 4004",
+      "https://en.wikipedia.org/wiki/Intel_4004"
+     ]
+    ]
+   },
+   {
+    "when": "2007",
+    "event_id": "06-29_2007_the-first-iphone-goes-on-sale",
+    "headline": "The first iPhone goes on sale",
+    "text": "It put a small computer behind a touchscreen, and other phone makers soon followed the pattern.",
+    "link": "Chips kept shrinking and improving until a capable computer could fit in a pocket.",
+    "sources": [
+     [
+      "Wikipedia: Integrated circuit",
+      "https://en.wikipedia.org/wiki/Integrated_circuit"
+     ],
+     [
+      "Wikipedia: Smartphone",
+      "https://en.wikipedia.org/wiki/Smartphone"
+     ],
+     [
+      "Wikipedia: IPhone (1st generation)",
+      "https://en.wikipedia.org/wiki/IPhone_(1st_generation)"
+     ]
+    ]
+   },
+   {
+    "when": "Today",
+    "event_id": null,
+    "headline": "Billions of transistors in your hand",
+    "text": "One iPhone chip from 2023 holds 19 billion of them. They do the same basic job as that first one.",
+    "link": "Phones still run on chips made of transistors, only far smaller ones.",
+    "sources": [
+     [
+      "Wikipedia: Apple A17",
+      "https://en.wikipedia.org/wiki/Apple_A17"
+     ],
+     [
+      "Wikipedia: Smartphone",
+      "https://en.wikipedia.org/wiki/Smartphone"
+     ]
+    ],
+    "scene": "chain/transistor-to-phone/5"
+   }
+  ]
+ },
+ {
+  "id": "sputnik-to-phone-map",
+  "title": "From Sputnik to the map on your phone",
+  "start_event": "10-04_1957_sputnik-beeps-its-way-into-orb",
+  "steps": [
+   {
+    "when": "1957",
+    "event_id": "10-04_1957_sputnik-beeps-its-way-into-orb",
+    "headline": "Sputnik beeps its way round the Earth",
+    "text": "Two American physicists listened in. The shift in its radio signal told them where the satellite was.",
+    "link": null,
+    "sources": [
+     [
+      "American Institute of Physics",
+      "https://www.aip.org/history/kaiser-gps-gr"
+     ],
+     [
+      "Wikipedia: Sputnik 1",
+      "https://en.wikipedia.org/wiki/Sputnik_1"
+     ]
+    ]
+   },
+   {
+    "when": "1964",
+    "event_id": null,
+    "headline": "The US Navy steers by satellite",
+    "text": "A system called Transit helped submarines and ships work out their position at sea.",
+    "link": "Their boss asked if it worked backwards: could a satellite tell you where you are?",
+    "sources": [
+     [
+      "American Institute of Physics",
+      "https://www.aip.org/history/kaiser-gps-gr"
+     ],
+     [
+      "Smithsonian: Time and Navigation",
+      "https://timeandnavigation.si.edu/satellite-navigation/reliable-global-navigation/first-satellite-navigation-system"
+     ],
+     [
+      "Wikipedia: Transit (satellite)",
+      "https://en.wikipedia.org/wiki/Transit_(satellite)"
+     ]
+    ],
+    "scene": "chain/sputnik-to-phone-map/2"
+   },
+   {
+    "when": "1978",
+    "event_id": "02-22_1978_the-first-gps-satellite-is-lau",
+    "headline": "The first GPS satellite goes up",
+    "text": "GPS was built for the US military. It would use many more satellites, so a position was always on hand.",
+    "link": "Transit gave a fix only about once an hour. GPS drew on it and on other projects.",
+    "sources": [
+     [
+      "Wikipedia: Global Positioning System",
+      "https://en.wikipedia.org/wiki/Global_Positioning_System"
+     ],
+     [
+      "Wikipedia: GPS satellite blocks",
+      "https://en.wikipedia.org/wiki/GPS_satellite_blocks"
+     ],
+     [
+      "Wikipedia: Transit (satellite)",
+      "https://en.wikipedia.org/wiki/Transit_(satellite)"
+     ]
+    ]
+   },
+   {
+    "when": "2000",
+    "event_id": "05-02_2000_america-stops-blurring-gps-for",
+    "headline": "America stops blurring GPS for everyone else",
+    "text": "The public signal had been made less accurate on purpose. Overnight, that ended.",
+    "link": "People outside the military were using GPS too, but with a weaker version.",
+    "sources": [
+     [
+      "American Institute of Physics",
+      "https://www.aip.org/history/kaiser-gps-gr"
+     ],
+     [
+      "Wikipedia: Global Positioning System",
+      "https://en.wikipedia.org/wiki/Global_Positioning_System"
+     ]
+    ]
+   },
+   {
+    "when": "Today",
+    "event_id": null,
+    "headline": "The blue dot that shows where you are",
+    "text": "Almost every smartphone now picks up signals from satellites to find itself on the map.",
+    "link": "With a sharp signal and ever smaller chips, GPS became a normal part of a phone.",
+    "sources": [
+     [
+      "American Institute of Physics",
+      "https://www.aip.org/history/kaiser-gps-gr"
+     ],
+     [
+      "Wikipedia: GPS navigation device",
+      "https://en.wikipedia.org/wiki/GPS_navigation_device"
+     ]
+    ],
+    "scene": "chain/sputnik-to-phone-map/5"
+   }
+  ]
+ },
+ {
+  "id": "radar-to-microwave",
+  "title": "From radar to your microwave",
+  "start_event": "02-26_1935_radio-waves-are-used-to-detect",
+  "steps": [
+   {
+    "when": "1935",
+    "event_id": "02-26_1935_radio-waves-are-used-to-detect",
+    "headline": "Radio waves are used to spot a plane",
+    "text": "A test in an English field picked up a bomber flying past. Britain built its first radar network from the idea.",
+    "link": null,
+    "sources": [
+     [
+      "Wikipedia: Robert Watson-Watt",
+      "https://en.wikipedia.org/wiki/Robert_Watson-Watt"
+     ]
+    ]
+   },
+   {
+    "when": "1940",
+    "event_id": null,
+    "headline": "A small device makes radar far sharper",
+    "text": "The cavity magnetron made powerful, very short radio waves. Britain shared it with the United States that year.",
+    "link": "Shorter waves meant better radar, but nothing could yet make them strongly enough.",
+    "sources": [
+     [
+      "Wikipedia: Radar in World War II",
+      "https://en.wikipedia.org/wiki/Radar_in_World_War_II"
+     ],
+     [
+      "Wikipedia: Tizard Mission",
+      "https://en.wikipedia.org/wiki/Tizard_Mission"
+     ]
+    ],
+    "scene": "chain/radar-to-microwave/2"
+   },
+   {
+    "when": "1945",
+    "event_id": "10-08_1945_a-patent-is-filed-for-the-micr",
+    "headline": "An engineer plans to cook with radar parts",
+    "text": "The story goes that Percy Spencer noticed a sweet melting in his pocket near a radar set. He went on to test popcorn.",
+    "link": "Spencer worked at Raytheon, which made magnetrons for wartime radar.",
+    "sources": [
+     [
+      "IEEE Spectrum",
+      "https://spectrum.ieee.org/a-brief-history-of-the-microwave-oven"
+     ],
+     [
+      "Wikipedia: Percy Spencer",
+      "https://en.wikipedia.org/wiki/Percy_Spencer"
+     ]
+    ]
+   },
+   {
+    "when": "1946",
+    "event_id": null,
+    "headline": "The first microwave ovens are unveiled",
+    "text": "They were huge, costly and cooled by water, and meant for places like restaurants.",
+    "link": "With the war over, magnetron makers were looking for new uses for them.",
+    "sources": [
+     [
+      "IEEE Spectrum",
+      "https://spectrum.ieee.org/a-brief-history-of-the-microwave-oven"
+     ],
+     [
+      "Wikipedia: Microwave oven",
+      "https://en.wikipedia.org/wiki/Microwave_oven"
+     ]
+    ],
+    "scene": "chain/radar-to-microwave/4"
+   },
+   {
+    "when": "1967",
+    "event_id": null,
+    "headline": "The microwave reaches the kitchen worktop",
+    "text": "A smaller countertop model went on sale in America for $495.",
+    "link": "The ovens became smaller and cheaper over the next 20 years.",
+    "sources": [
+     [
+      "IEEE Spectrum",
+      "https://spectrum.ieee.org/a-brief-history-of-the-microwave-oven"
+     ],
+     [
+      "Wikipedia: Microwave oven",
+      "https://en.wikipedia.org/wiki/Microwave_oven"
+     ]
+    ],
+    "scene": "chain/radar-to-microwave/5"
+   },
+   {
+    "when": "Today",
+    "event_id": null,
+    "headline": "Leftovers, hot in two minutes",
+    "text": "Inside most microwave ovens is a magnetron, a close relative of the one from wartime radar.",
+    "link": "Prices fell fast in the 1980s, and microwaves spread to homes around the world.",
+    "sources": [
+     [
+      "Wikipedia: Cavity magnetron",
+      "https://en.wikipedia.org/wiki/Cavity_magnetron"
+     ],
+     [
+      "Wikipedia: Microwave oven",
+      "https://en.wikipedia.org/wiki/Microwave_oven"
+     ]
+    ],
+    "scene": "chain/radar-to-microwave/6"
+   }
+  ]
+ },
+ {
+  "id": "railway-to-clock",
+  "title": "From steam trains to your phone’s clock",
+  "start_event": "09-27_1825_the-first-public-steam-railway",
+  "steps": [
+   {
+    "when": "1825",
+    "event_id": "09-27_1825_the-first-public-steam-railway",
+    "headline": "The first public steam railway opens",
+    "text": "Trains would soon rush people from town to town, and each town still kept its own time by the Sun.",
+    "link": null,
+    "sources": [
+     [
+      "Wikipedia: Stockton and Darlington Railway",
+      "https://en.wikipedia.org/wiki/Stockton_and_Darlington_Railway"
+     ],
+     [
+      "Network Rail",
+      "https://www.networkrail.co.uk/stories/180-years-of-railway-time/"
+     ]
+    ]
+   },
+   {
+    "when": "1840",
+    "event_id": null,
+    "headline": "A railway puts every station on London time",
+    "text": "The Great Western Railway made its stations keep one time, whatever the town clock said.",
+    "link": "Trains linked towns whose clocks disagreed, which made timetables a muddle.",
+    "sources": [
+     [
+      "Network Rail",
+      "https://www.networkrail.co.uk/stories/180-years-of-railway-time/"
+     ],
+     [
+      "Wikipedia: Railway time",
+      "https://en.wikipedia.org/wiki/Railway_time"
+     ]
+    ],
+    "scene": "chain/railway-to-clock/2"
+   },
+   {
+    "when": "1883",
+    "event_id": "11-18_1883_american-railways-bring-in-tim",
+    "headline": "American railways bring in time zones",
+    "text": "The country was too wide for one time, so the railways split it into zones counted from Greenwich.",
+    "link": "North American railways had the same muddle on a far bigger scale.",
+    "sources": [
+     [
+      "Wikipedia: Standard time in the United States",
+      "https://en.wikipedia.org/wiki/Standard_time_in_the_United_States"
+     ]
+    ]
+   },
+   {
+    "when": "1884",
+    "event_id": "10-13_1884_greenwich-is-chosen-as-the-pri",
+    "headline": "Greenwich becomes the world’s starting line",
+    "text": "A conference in Washington recommended it as the line that longitude is measured from.",
+    "link": "One argument for Greenwich was that America’s time zones already used it.",
+    "sources": [
+     [
+      "Royal Museums Greenwich",
+      "https://www.rmg.co.uk/stories/time/greenwich-mean-time-gmt"
+     ],
+     [
+      "Wikipedia: International Meridian Conference",
+      "https://en.wikipedia.org/wiki/International_Meridian_Conference"
+     ]
+    ]
+   },
+   {
+    "when": "1960s",
+    "event_id": null,
+    "headline": "Atomic clocks take over",
+    "text": "Countries began sharing one very exact world time, called UTC. It follows Greenwich time closely.",
+    "link": "The world already counted from Greenwich, so the new time took over from there.",
+    "sources": [
+     [
+      "Wikipedia: Coordinated Universal Time",
+      "https://en.wikipedia.org/wiki/Coordinated_Universal_Time"
+     ],
+     [
+      "Royal Museums Greenwich",
+      "https://www.rmg.co.uk/stories/time/greenwich-mean-time-gmt"
+     ]
+    ],
+    "scene": "chain/railway-to-clock/5"
+   },
+   {
+    "when": "Today",
+    "event_id": null,
+    "headline": "Your phone sets its own clock",
+    "text": "Phones and computers check UTC over a network, then add or take away hours for your time zone.",
+    "link": "The internet’s clocks are kept in step with UTC.",
+    "sources": [
+     [
+      "Wikipedia: Network Time Protocol",
+      "https://en.wikipedia.org/wiki/Network_Time_Protocol"
+     ],
+     [
+      "Wikipedia: Time zone",
+      "https://en.wikipedia.org/wiki/Time_zone"
+     ]
+    ],
+    "scene": "chain/railway-to-clock/6"
+   }
+  ]
+ },
+ {
+  "id": "aztec-market-to-pizza",
+  "title": "From an Aztec market to your pizza",
+  "start_event": "11-08_1519_cortés-meets-the-aztec-ruler-m",
+  "steps": [
+   {
+    "when": "1519",
+    "event_id": "11-08_1519_cortés-meets-the-aztec-ruler-m",
+    "headline": "Cortés enters a city that eats tomatoes",
+    "text": "The markets of the Aztec capital sold tomatoes of many kinds, and cooks made them into sauces.",
+    "link": null,
+    "sources": [
+     [
+      "TheCollector",
+      "https://www.thecollector.com/history-of-tomato/"
+     ],
+     [
+      "Wikipedia: Tomato",
+      "https://en.wikipedia.org/wiki/Tomato"
+     ]
+    ]
+   },
+   {
+    "when": "1521",
+    "event_id": "08-13_1521_the-aztec-capital-falls-to-spa",
+    "headline": "Spain and its allies take the city",
+    "text": "The conquest cost a huge number of lives. Afterwards, Spanish ships carried the region’s crops to Europe.",
+    "link": "Cortés came back with an army and local allies.",
+    "sources": [
+     [
+      "Wikipedia: Fall of Tenochtitlan",
+      "https://en.wikipedia.org/wiki/Fall_of_Tenochtitlan"
+     ],
+     [
+      "Wikipedia: Tomato",
+      "https://en.wikipedia.org/wiki/Tomato"
+     ],
+     [
+      "Wikipedia: Columbian exchange",
+      "https://en.wikipedia.org/wiki/Columbian_exchange"
+     ]
+    ]
+   },
+   {
+    "when": "1692",
+    "event_id": null,
+    "headline": "A cookbook in Naples prints a tomato sauce",
+    "text": "Antonio Latini called his recipe “in the Spanish style”. It is the earliest one known from Italy.",
+    "link": "Naples was under Spanish rule, and tomatoes had reached Italy from Spain’s empire.",
+    "sources": [
+     [
+      "Wikipedia: Tomato sauce",
+      "https://en.wikipedia.org/wiki/Tomato_sauce"
+     ],
+     [
+      "Wikipedia: Antonio Latini",
+      "https://en.wikipedia.org/wiki/Antonio_Latini"
+     ],
+     [
+      "Wikipedia: Tomato",
+      "https://en.wikipedia.org/wiki/Tomato"
+     ]
+    ],
+    "scene": "chain/aztec-market-to-pizza/3"
+   },
+   {
+    "when": "1700s to 1800s",
+    "event_id": null,
+    "headline": "Naples puts tomatoes on flatbread",
+    "text": "Pizza was quick, cheap food for the city’s poor, topped with things like tomato, cheese and garlic.",
+    "link": "Tomatoes had slowly gone from a curiosity to an everyday food.",
+    "sources": [
+     [
+      "History.com",
+      "https://www.history.com/articles/a-slice-of-history-pizza-through-the-ages"
+     ],
+     [
+      "Wikipedia: Pizza",
+      "https://en.wikipedia.org/wiki/Pizza"
+     ],
+     [
+      "Wikipedia: Tomato",
+      "https://en.wikipedia.org/wiki/Tomato"
+     ]
+    ],
+    "scene": "chain/aztec-market-to-pizza/4"
+   },
+   {
+    "when": "Around 1900",
+    "event_id": null,
+    "headline": "Pizza arrives in America",
+    "text": "People from Naples began baking it in New York and other American cities.",
+    "link": "Many Italians moved to America, and brought their cooking with them.",
+    "sources": [
+     [
+      "History.com",
+      "https://www.history.com/articles/a-slice-of-history-pizza-through-the-ages"
+     ],
+     [
+      "Wikipedia: Pizza in the United States",
+      "https://en.wikipedia.org/wiki/Pizza_in_the_United_States"
+     ]
+    ],
+    "scene": "chain/aztec-market-to-pizza/5"
+   },
+   {
+    "when": "Today",
+    "event_id": null,
+    "headline": "Pizza night, almost anywhere",
+    "text": "A fruit from the Americas, on bread from Naples, is now eaten all over the world.",
+    "link": "After the Second World War pizza boomed in America, then spread much further.",
+    "sources": [
+     [
+      "History.com",
+      "https://www.history.com/articles/a-slice-of-history-pizza-through-the-ages"
+     ],
+     [
+      "Wikipedia: Pizza",
+      "https://en.wikipedia.org/wiki/Pizza"
+     ]
+    ],
+    "scene": "chain/aztec-market-to-pizza/6"
+   }
+  ]
+ },
+ {
+  "id": "volcano-to-monster",
+  "title": "From a volcano to a movie monster",
+  "start_event": "04-10_1815_mount-tambora-erupts-and-cools",
+  "steps": [
+   {
+    "when": "1815",
+    "event_id": "04-10_1815_mount-tambora-erupts-and-cools",
+    "headline": "Mount Tambora erupts in Indonesia",
+    "text": "It killed tens of thousands of people nearby. Its dust spread round the world and dimmed the Sun.",
+    "link": null,
+    "sources": [
+     [
+      "Wikipedia: 1815 eruption of Mount Tambora",
+      "https://en.wikipedia.org/wiki/1815_eruption_of_Mount_Tambora"
+     ],
+     [
+      "National Geographic",
+      "https://www.nationalgeographic.com/history/history-magazine/article/birth_of_Frankenstein_Mary_Shelley"
+     ]
+    ]
+   },
+   {
+    "when": "1816",
+    "event_id": "08-30_1797_mary-shelley-is-born",
+    "headline": "Rain keeps Mary Shelley indoors",
+    "text": "Stuck in a villa by Lake Geneva, she and her friends held a contest to write a ghost story. She was 18.",
+    "link": "The dust brought a cold, wet summer to Europe the year after the eruption.",
+    "sources": [
+     [
+      "National Geographic",
+      "https://www.nationalgeographic.com/history/history-magazine/article/birth_of_Frankenstein_Mary_Shelley"
+     ],
+     [
+      "Wikipedia: Year Without a Summer",
+      "https://en.wikipedia.org/wiki/Year_Without_a_Summer"
+     ],
+     [
+      "Wikipedia: Frankenstein",
+      "https://en.wikipedia.org/wiki/Frankenstein"
+     ]
+    ]
+   },
+   {
+    "when": "1818",
+    "event_id": null,
+    "headline": "Frankenstein is published",
+    "text": "The tale of a scientist who makes a living creature first came out without her name on it.",
+    "link": "Her ghost story grew into a whole novel.",
+    "sources": [
+     [
+      "Wikipedia: Frankenstein",
+      "https://en.wikipedia.org/wiki/Frankenstein"
+     ]
+    ],
+    "scene": "chain/volcano-to-monster/3"
+   },
+   {
+    "when": "1931",
+    "event_id": "11-23_1887_boris-karloff-is-born",
+    "headline": "Boris Karloff plays the monster",
+    "text": "The film gave him a flat head, scars and bolts in his neck. The book describes him quite differently.",
+    "link": "Stage versions kept the story alive, and one from the 1920s led to the film.",
+    "sources": [
+     [
+      "US National Library of Medicine",
+      "https://www.nlm.nih.gov/exhibition/frankenstein/carousel6.html"
+     ],
+     [
+      "Wikipedia: Peggy Webling",
+      "https://en.wikipedia.org/wiki/Peggy_Webling"
+     ],
+     [
+      "Wikipedia: Frankenstein's monster",
+      "https://en.wikipedia.org/wiki/Frankenstein's_monster"
+     ]
+    ]
+   },
+   {
+    "when": "Today",
+    "event_id": null,
+    "headline": "The face you think of at Halloween",
+    "text": "Say “Frankenstein” and most people picture Karloff’s monster, not the one in the book.",
+    "link": "Later films copied the look, and it turned up on masks, toys and models.",
+    "sources": [
+     [
+      "Wikipedia: Frankenstein's monster",
+      "https://en.wikipedia.org/wiki/Frankenstein's_monster"
+     ],
+     [
+      "Wikipedia: Universal Monsters",
+      "https://en.wikipedia.org/wiki/Universal_Monsters"
+     ]
+    ],
+    "scene": "chain/volcano-to-monster/5"
+   }
+  ]
+ },
+ {
+  "id": "pub-to-world-cup",
+  "title": "From a London pub to the World Cup",
+  "start_event": "10-26_1863_football-gets-its-rulebook",
+  "steps": [
+   {
+    "when": "1863",
+    "event_id": "10-26_1863_football-gets-its-rulebook",
+    "headline": "Football gets its rulebook",
+    "text": "Clubs met in a London tavern to agree one set of rules. Until then, schools and clubs each had their own.",
+    "link": null,
+    "sources": [
+     [
+      "Wikipedia: The Football Association",
+      "https://en.wikipedia.org/wiki/The_Football_Association"
+     ],
+     [
+      "Wikipedia: Association football",
+      "https://en.wikipedia.org/wiki/Association_football"
+     ]
+    ]
+   },
+   {
+    "when": "1872",
+    "event_id": "11-30_1872_the-first-official-football-in",
+    "headline": "Scotland and England play a 0–0 draw",
+    "text": "It is recognised as the first official international football match.",
+    "link": "The FA’s secretary publicly challenged Scotland to a match under its rules.",
+    "sources": [
+     [
+      "Wikipedia: 1872 Scotland v England football match",
+      "https://en.wikipedia.org/wiki/1872_Scotland_v_England_football_match"
+     ]
+    ]
+   },
+   {
+    "when": "1904",
+    "event_id": "05-21_1904_fifa-is-founded",
+    "headline": "FIFA is founded in Paris",
+    "text": "A handful of European countries set it up. It now has 211 member associations.",
+    "link": "Matches between countries were catching on, and somebody had to oversee them.",
+    "sources": [
+     [
+      "Wikipedia: FIFA",
+      "https://en.wikipedia.org/wiki/FIFA"
+     ]
+    ]
+   },
+   {
+    "when": "1930",
+    "event_id": "07-13_1930_the-first-world-cup-kicks-off",
+    "headline": "The first World Cup kicks off in Uruguay",
+    "text": "Thirteen teams took part. FIFA had voted for it two years earlier.",
+    "link": "FIFA’s president, Jules Rimet, wanted a contest open to professionals too.",
+    "sources": [
+     [
+      "FIFA",
+      "https://inside.fifa.com/news/rimet-s-world-cup-vision-realised-2927423"
+     ],
+     [
+      "Wikipedia: 1930 FIFA World Cup",
+      "https://en.wikipedia.org/wiki/1930_FIFA_World_Cup"
+     ]
+    ]
+   },
+   {
+    "when": "Today",
+    "event_id": null,
+    "headline": "A tournament followed around the world",
+    "text": "The 2026 World Cup had 48 teams. The game still runs on rules that began in that tavern.",
+    "link": "It has been held every four years since, apart from a gap around the Second World War.",
+    "sources": [
+     [
+      "Wikipedia: 2026 FIFA World Cup",
+      "https://en.wikipedia.org/wiki/2026_FIFA_World_Cup"
+     ],
+     [
+      "Wikipedia: FIFA World Cup",
+      "https://en.wikipedia.org/wiki/FIFA_World_Cup"
+     ],
+     [
+      "Wikipedia: Association football",
+      "https://en.wikipedia.org/wiki/Association_football"
+     ]
+    ],
+    "scene": "chain/pub-to-world-cup/5"
+   }
+  ]
+ },
+ {
+  "id": "caesar-to-calendar",
+  "title": "From Julius Caesar to your calendar",
+  "start_event": "07-12_-100_julius-caesar-is-born",
+  "steps": [
+   {
+    "when": "46 BC",
+    "event_id": "07-12_-100_julius-caesar-is-born",
+    "headline": "Julius Caesar fixes Rome’s calendar",
+    "text": "Officials had been stretching and shrinking the year to suit their friends. He set 365 days, plus a leap day.",
+    "link": null,
+    "sources": [
+     [
+      "University of Cambridge",
+      "https://www.sites.hps.cam.ac.uk/starry/calendar.html"
+     ],
+     [
+      "Wikipedia: Julian calendar",
+      "https://en.wikipedia.org/wiki/Julian_calendar"
+     ]
+    ]
+   },
+   {
+    "when": "44 BC",
+    "event_id": "03-15_-44_julius-caesar-is-stabbed-to-de",
+    "headline": "July gets its name",
+    "text": "The month Caesar was born in was renamed after him in the year he was killed.",
+    "link": "His new calendar kept Rome’s months, and this one had been called Quintilis.",
+    "sources": [
+     [
+      "Wikipedia: July",
+      "https://en.wikipedia.org/wiki/July"
+     ],
+     [
+      "Wikipedia: Julius Caesar",
+      "https://en.wikipedia.org/wiki/Julius_Caesar"
+     ]
+    ]
+   },
+   {
+    "when": "1582",
+    "event_id": "10-15_1582_ten-days-vanish-from-the-calen",
+    "headline": "Ten days vanish from the calendar",
+    "text": "Pope Gregory XIII skipped them to put the seasons and Easter back in place. He also dropped a few leap years.",
+    "link": "Caesar’s year was about 11 minutes too long, and over the centuries that added up.",
+    "sources": [
+     [
+      "University of Cambridge",
+      "https://www.sites.hps.cam.ac.uk/starry/calendar.html"
+     ],
+     [
+      "Wikipedia: Gregorian calendar",
+      "https://en.wikipedia.org/wiki/Gregorian_calendar"
+     ]
+    ]
+   },
+   {
+    "when": "1752",
+    "event_id": "09-14_1752_britain-skips-eleven-days",
+    "headline": "Britain loses 11 days",
+    "text": "People went to bed on 2 September and woke up on the 14th. The UK tax year still ends on 5 April because of it.",
+    "link": "Protestant countries were slow to take up a change made by a pope.",
+    "sources": [
+     [
+      "University of Cambridge",
+      "https://www.sites.hps.cam.ac.uk/starry/calendar.html"
+     ],
+     [
+      "Wikipedia: Calendar (New Style) Act 1750",
+      "https://en.wikipedia.org/wiki/Calendar_(New_Style)_Act_1750"
+     ],
+     [
+      "Wikipedia: Adoption of the Gregorian calendar",
+      "https://en.wikipedia.org/wiki/Adoption_of_the_Gregorian_calendar"
+     ]
+    ]
+   },
+   {
+    "when": "Today",
+    "event_id": null,
+    "headline": "The dates on your phone",
+    "text": "It is Caesar’s calendar with a pope’s correction, and most of the world uses it every day.",
+    "link": "More countries switched over time, some as late as the 20th century.",
+    "sources": [
+     [
+      "Wikipedia: Gregorian calendar",
+      "https://en.wikipedia.org/wiki/Gregorian_calendar"
+     ],
+     [
+      "Wikipedia: Adoption of the Gregorian calendar",
+      "https://en.wikipedia.org/wiki/Adoption_of_the_Gregorian_calendar"
+     ]
+    ],
+    "scene": "chain/caesar-to-calendar/5"
+   }
+  ]
+ },
+ {
+  "id": "phonograph-to-streaming",
+  "title": "From a nursery rhyme to your playlist",
+  "start_event": "02-19_1878_thomas-edison-patents-the-phon",
+  "steps": [
+   {
+    "when": "1878",
+    "event_id": "02-19_1878_thomas-edison-patents-the-phon",
+    "headline": "Edison patents a machine that plays back sound",
+    "text": "His first recording was “Mary had a little lamb”, scratched into foil on a turning cylinder.",
+    "link": null,
+    "sources": [
+     [
+      "Wikipedia: Phonograph",
+      "https://en.wikipedia.org/wiki/Phonograph"
+     ]
+    ]
+   },
+   {
+    "when": "1887",
+    "event_id": null,
+    "headline": "Emile Berliner makes the record flat",
+    "text": "A needle followed a groove that spiralled in from the edge. He called his player the gramophone.",
+    "link": "Flat discs could be copied far more cheaply than Edison’s cylinders.",
+    "sources": [
+     [
+      "Library of Congress",
+      "https://loc.gov/loc/lcib/1106/berliner.html"
+     ],
+     [
+      "Wikipedia: Berliner Gramophone",
+      "https://en.wikipedia.org/wiki/Berliner_Gramophone"
+     ]
+    ],
+    "scene": "chain/phonograph-to-streaming/2"
+   },
+   {
+    "when": "1948",
+    "event_id": null,
+    "headline": "The LP makes room for an album",
+    "text": "Each side could play for over 20 minutes. The old discs managed less than five.",
+    "link": "Short playing times meant longer works had to be split over several discs.",
+    "sources": [
+     [
+      "Wikipedia: LP record",
+      "https://en.wikipedia.org/wiki/LP_record"
+     ],
+     [
+      "Wikipedia: Album",
+      "https://en.wikipedia.org/wiki/Album"
+     ]
+    ],
+    "scene": "chain/phonograph-to-streaming/3"
+   },
+   {
+    "when": "1979",
+    "event_id": "03-08_1979_the-compact-disc-is-shown-to-t",
+    "headline": "The compact disc is shown to the public",
+    "text": "It was still a disc, but a laser read the music as numbers instead of a needle following a groove.",
+    "link": "Recording had begun to go digital, and the disc followed.",
+    "sources": [
+     [
+      "Wikipedia: Compact disc",
+      "https://en.wikipedia.org/wiki/Compact_disc"
+     ],
+     [
+      "Wikipedia: Digital recording",
+      "https://en.wikipedia.org/wiki/Digital_recording"
+     ]
+    ]
+   },
+   {
+    "when": "1990s",
+    "event_id": null,
+    "headline": "The MP3 shrinks music down",
+    "text": "German engineers found a way to leave out sounds that people barely notice, so files became much smaller.",
+    "link": "Music on a CD was already digital, so a computer could copy it and squeeze it.",
+    "sources": [
+     [
+      "NPR",
+      "https://www.npr.org/sections/therecord/2012/10/11/162311209/taking-stock-of-the-mp3-at-mid-life"
+     ],
+     [
+      "Wikipedia: MP3",
+      "https://en.wikipedia.org/wiki/MP3"
+     ],
+     [
+      "Digital Trends",
+      "https://www.digitaltrends.com/music/the-history-of-the-cds-rise-and-fall/"
+     ]
+    ],
+    "scene": "chain/phonograph-to-streaming/5"
+   },
+   {
+    "when": "2001",
+    "event_id": "10-23_2001_apple-shows-off-the-ipod",
+    "headline": "The iPod puts 1,000 songs in a pocket",
+    "text": "It was not the first digital music player, but it was on sale for 20 years. Apple stopped making it in 2022.",
+    "link": "Small files meant a whole music collection could fit on a small device.",
+    "sources": [
+     [
+      "Wikipedia: IPod",
+      "https://en.wikipedia.org/wiki/IPod"
+     ],
+     [
+      "Wikipedia: MP3",
+      "https://en.wikipedia.org/wiki/MP3"
+     ]
+    ]
+   },
+   {
+    "when": "Today",
+    "event_id": null,
+    "headline": "Almost any song, whenever you like",
+    "text": "Streaming is now the most common way to listen to music.",
+    "link": "Services began sending songs over the internet as you listen, with nothing to store.",
+    "sources": [
+     [
+      "Wikipedia: Digital audio",
+      "https://en.wikipedia.org/wiki/Digital_audio"
+     ],
+     [
+      "Wikipedia: Music streaming service",
+      "https://en.wikipedia.org/wiki/Music_streaming_service"
+     ]
+    ],
+    "scene": "chain/phonograph-to-streaming/7"
+   }
+  ]
+ },
+ {
+  "id": "mould-to-medicine",
+  "title": "From a mouldy dish to your medicine",
+  "start_event": "09-28_1928_alexander-fleming-spots-a-moul",
+  "steps": [
+   {
+    "when": "1928",
+    "event_id": "09-28_1928_alexander-fleming-spots-a-moul",
+    "headline": "Alexander Fleming spots a mould that kills bacteria",
+    "text": "It had got into a dish in his London lab by accident. He named the substance it made penicillin.",
+    "link": null,
+    "sources": [
+     [
+      "US Department of Agriculture",
+      "https://www.ars.usda.gov/midwest-area/peoria-il/national-center-for-agricultural-utilization-research/docs/penicillin-opening-the-era-of-antibiotics/"
+     ],
+     [
+      "PBS News",
+      "https://www.pbs.org/newshour/health/the-real-story-behind-the-worlds-first-antibiotic"
+     ]
+    ]
+   },
+   {
+    "when": "1939",
+    "event_id": null,
+    "headline": "An Oxford team takes a second look",
+    "text": "Howard Florey, Ernst Chain, Norman Heatley and others worked out how to extract and purify it.",
+    "link": "Work in Fleming’s lab had stopped in 1929. In 1938 the Oxford team came across his paper.",
+    "sources": [
+     [
+      "PBS News",
+      "https://www.pbs.org/newshour/health/the-real-story-behind-the-worlds-first-antibiotic"
+     ],
+     [
+      "Wikipedia: History of penicillin",
+      "https://en.wikipedia.org/wiki/History_of_penicillin"
+     ]
+    ],
+    "scene": "chain/mould-to-medicine/2"
+   },
+   {
+    "when": "1941",
+    "event_id": null,
+    "headline": "The search moves to Illinois",
+    "text": "Scientists there learned to grow it in bulk. One of the best moulds later came from a melon at a local market.",
+    "link": "Wartime Britain could not make enough, so Florey and Heatley went to America for help.",
+    "sources": [
+     [
+      "US Department of Agriculture",
+      "https://www.ars.usda.gov/midwest-area/peoria-il/national-center-for-agricultural-utilization-research/docs/penicillin-opening-the-era-of-antibiotics/"
+     ],
+     [
+      "PBS News",
+      "https://www.pbs.org/newshour/health/the-real-story-behind-the-worlds-first-antibiotic"
+     ],
+     [
+      "Wikipedia: Norman Heatley",
+      "https://en.wikipedia.org/wiki/Norman_Heatley"
+     ]
+    ],
+    "scene": "chain/mould-to-medicine/3"
+   },
+   {
+    "when": "1944",
+    "event_id": "06-06_1944_d-day-the-largest-seaborne-inv",
+    "headline": "Penicillin is ready for D-Day",
+    "text": "American factories had made 2.3 million doses in time to treat wounded Allied troops.",
+    "link": "The new methods let factories make it on a huge scale.",
+    "sources": [
+     [
+      "US Department of Agriculture",
+      "https://www.ars.usda.gov/midwest-area/peoria-il/national-center-for-agricultural-utilization-research/docs/penicillin-opening-the-era-of-antibiotics/"
+     ],
+     [
+      "Wikipedia: Penicillin",
+      "https://en.wikipedia.org/wiki/Penicillin"
+     ]
+    ]
+   },
+   {
+    "when": "Today",
+    "event_id": null,
+    "headline": "A family of everyday medicines",
+    "text": "Relatives of penicillin, such as amoxicillin, are among the antibiotics doctors prescribe most.",
+    "link": "Its success opened the age of antibiotics, and chemists went on to make new versions.",
+    "sources": [
+     [
+      "US Department of Agriculture",
+      "https://www.ars.usda.gov/midwest-area/peoria-il/national-center-for-agricultural-utilization-research/docs/penicillin-opening-the-era-of-antibiotics/"
+     ],
+     [
+      "Wikipedia: Amoxicillin",
+      "https://en.wikipedia.org/wiki/Amoxicillin"
+     ]
+    ],
+    "scene": "chain/mould-to-medicine/5"
+   }
+  ]
+ }
+]

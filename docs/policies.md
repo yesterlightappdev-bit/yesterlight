@@ -16,13 +16,25 @@ Pastember is published by \[publisher’s name\], \[publisher’s address\]. For
 
 ### What stays on your phone
 
-The app saves two choices: how often you want events, and whether to show them on your lock screen. They are used only to run the app, and they are never sent to us.
+The app saves these things on your phone, and only to make the app work:
 
-Deleting the app removes them from your phone. If you back up your phone, a copy may be in your own backup, which we can’t see.
+- **Your choices:** how often you want events, and whether to show them on your lock screen.
+- **Your favourites:** which stories you’ve saved.
+- **Your own dates:** any day and month you add, and the name you give it, such as “Mum’s birthday”. The app doesn’t ask for a year, and you can remove a date at any time.
+
+None of this is sent to us, and we can’t see it.
+
+Deleting the app removes it all from your phone. If you back up your phone, a copy may be in your own backup, which we can’t see.
 
 ### Notifications
 
 If you turn on lock screen events, your phone asks you to allow notifications. Your phone schedules them itself, so we don’t know which ones you receive or open. You can turn them off in the app or in your phone’s settings at any time.
+
+### Sharing a card
+
+If you share an event, the app makes a picture of its drawing and headline on your phone and opens your phone’s own sharing menu. The picture only leaves your phone if you choose to send it. The app or service you send it with then handles it under its own privacy policy. We aren’t told what you share, or with whom.
+
+If you save the picture instead, your phone may ask you to let Pastember add to your photos. That doesn’t let the app see the photos you already have.
 
 ### Links to other websites
 
@@ -82,7 +94,7 @@ If something is wrong, unfair or shouldn’t be in the app, email \[support emai
 
 ### What you can reuse
 
-- **Sharing:** you’re welcome to share screenshots of Pastember, as long as they don’t suggest that we endorse something.
+- **Sharing:** you’re welcome to share cards and screenshots from Pastember, as long as they don’t suggest that we endorse something.
 - **Photos and historical pictures:** these come from other people. The licence under each one says how you can use it, and nothing in these terms limits that.
 - **Drawings, headlines and stories:** please ask before copying them into another product.
 
@@ -215,7 +227,7 @@ This section is a to-do list, not part of the four documents.
 - [x] Link the words “CC BY-SA 4.0” to the licence on story pages with Wikipedia text.
 - [x] Label the 816 Wikidata entries as Wikidata. They are marked “Wikipedia” now.
 - [x] Add the list of font and software licences.
-- [ ] Test the finished iPhone and Android apps to confirm they send nothing. The privacy policy is based on reading the code on 23 December 2026, not on a test.
+- [ ] Test the finished iPhone and Android apps to confirm they send nothing. The privacy policy is based on reading the code on 23 December 2026, not on a test. The parts on favourites, your own dates and share cards rest on a description of those features and still need checking against their code.
 
 * [ ] Take out the 4,023 unchecked extra events and the “Every hour” choice. These drafts describe the app without them.
 * [ ] Take out photos under Creative Commons “BY” and “BY-SA” licences. The credits page describes the app without them.

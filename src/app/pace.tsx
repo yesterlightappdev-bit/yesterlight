@@ -4,6 +4,7 @@ import { Linking, ScrollView, StyleSheet, Switch, Text, View } from 'react-nativ
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Button } from '../components/Button';
 import { Wordmark } from '../components/Logo';
+import { tick } from '../lib/feel';
 import { EVENTS } from '../lib/events';
 import { sendTest } from '../lib/notifications';
 import { PAGE_NAMES, PAGES } from '../lib/pages';
@@ -56,7 +57,7 @@ export default function PaceScreen() {
         const on = p.id === pace;
         const ink = on ? scene.ground : INK;
         return (
-          <Button key={p.id} selected={on} onPress={() => setPace(p.id)} style={[styles.row, { backgroundColor: on ? scene.tint : scene.chip }]}>
+          <Button key={p.id} selected={on} onPress={() => { setPace(p.id); tick(); }} style={[styles.row, { backgroundColor: on ? scene.tint : scene.chip }]}>
             <View style={{ flex: 1 }}>
               <Text style={[styles.name, { color: ink }]}>{p.name}</Text>
               <Text style={[styles.note, { color: ink }]}>{p.note}</Text>

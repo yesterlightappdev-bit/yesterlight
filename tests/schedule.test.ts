@@ -2,8 +2,11 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { SCENES, sceneSvg } from '../src/lib/scenes.ts';
+import { daysIn, daysUntil, isDate, keyFor } from '../src/lib/calendar.ts';
+import type { Chain } from '../src/lib/chains.ts';
 import { cardLines, clock, currentIndex, dayKey, slotsFor, upcoming, whatHappened, yearText, type EventsByDay } from '../src/lib/schedule.ts';
 
+const chains: Chain[] = JSON.parse(readFileSync(new URL('../src/data/chains.json', import.meta.url), 'utf8'));
 const events: EventsByDay = JSON.parse(readFileSync(new URL('../src/data/events.json', import.meta.url), 'utf8'));
 const at = (h: number, m = 0) => new Date(2026, 11, 23, h, m);
 
@@ -106,5 +109,41 @@ test('drawings are complete and keep their gradient names apart', () => {
     assert.doesNotMatch(svg, /undefined|NaN|\[object/, name);
     const ids = new Set([...svg.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]));
     for (const [, used] of svg.matchAll(/url\(#([^)]+)\)/g)) assert.ok(ids.has(used), `${name}: ${used}`);
+  }
+});
+
+test('every day that can be looked up has events', () => {
+  let count = 0;
+  for (let month = 1; month <= 12; month++) {
+    for (let day = 1; day <= daysIn(month); day++) {
+      const key = keyFor(month, day);
+      assert.ok(isDate(key) && events[key].length >= 3, key);
+      count++;
+    }
+  }
+  assert.equal(count, 366);
+  for (const wrong of ['02-30', '13-01', '00-10', '1-1', '', undefined]) assert.ok(!isDate(wrong));
+});
+
+test('countdowns to a date turn over with the year', () => {
+  assert.equal(daysUntil('12-23', at(23, 59)), 0);
+  assert.equal(daysUntil('12-28', at(9)), 5);
+  assert.equal(daysUntil('12-22', at(9)), 364);
+  assert.equal(daysUntil('02-29', new Date(2027, 1, 27)), 2); // 1 March, as 2027 has no 29th
+  assert.equal(daysUntil('02-29', new Date(2028, 1, 27)), 2);
+});
+
+test('every chain starts with an event, ends today and has a picture for each step', () => {
+  const byId = new Map(Object.values(events).flat().map((event) => [event.id, event]));
+  for (const chain of chains) {
+    assert.equal(chain.steps[0].event_id, chain.start_event, chain.id);
+    assert.equal(chain.steps.at(-1)!.when, 'Today', chain.id);
+    chain.steps.forEach((step, i) => {
+      const name = `${chain.id} ${i + 1}`;
+      const event = step.event_id ? byId.get(step.event_id) : undefined;
+      assert.ok(event ? event.scene : step.scene && step.scene in SCENES, name);
+      assert.equal(!step.link, i === 0, name);
+      for (const [, url] of step.sources) assert.match(url, /^https:\/\//);
+    });
   }
 });

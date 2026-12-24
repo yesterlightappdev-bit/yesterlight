@@ -47,7 +47,43 @@
     "kind": "text",
     "spans": [
      {
-      "text": "The app saves two choices: how often you want events, and whether to show them on your lock screen. They are used only to run the app, and they are never sent to us."
+      "text": "The app saves these things on your phone, and only to make the app work:"
+     }
+    ]
+   },
+   {
+    "kind": "bullet",
+    "spans": [
+     {
+      "text": "Your choices:",
+      "bold": true
+     },
+     {
+      "text": " how often you want events, and whether to show them on your lock screen."
+     }
+    ]
+   },
+   {
+    "kind": "bullet",
+    "spans": [
+     {
+      "text": "Your favourites:",
+      "bold": true
+     },
+     {
+      "text": " which stories you’ve saved."
+     }
+    ]
+   },
+   {
+    "kind": "bullet",
+    "spans": [
+     {
+      "text": "Your own dates:",
+      "bold": true
+     },
+     {
+      "text": " any day and month you add, and the name you give it, such as “Mum’s birthday”. The app doesn’t ask for a year, and you can remove a date at any time."
      }
     ]
    },
@@ -55,7 +91,15 @@
     "kind": "text",
     "spans": [
      {
-      "text": "Deleting the app removes them from your phone. If you back up your phone, a copy may be in your own backup, which we can’t see."
+      "text": "None of this is sent to us, and we can’t see it."
+     }
+    ]
+   },
+   {
+    "kind": "text",
+    "spans": [
+     {
+      "text": "Deleting the app removes it all from your phone. If you back up your phone, a copy may be in your own backup, which we can’t see."
      }
     ]
    },
@@ -72,6 +116,30 @@
     "spans": [
      {
       "text": "If you turn on lock screen events, your phone asks you to allow notifications. Your phone schedules them itself, so we don’t know which ones you receive or open. You can turn them off in the app or in your phone’s settings at any time."
+     }
+    ]
+   },
+   {
+    "kind": "heading",
+    "spans": [
+     {
+      "text": "Sharing a card"
+     }
+    ]
+   },
+   {
+    "kind": "text",
+    "spans": [
+     {
+      "text": "If you share an event, the app makes a picture of its drawing and headline on your phone and opens your phone’s own sharing menu. The picture only leaves your phone if you choose to send it. The app or service you send it with then handles it under its own privacy policy. We aren’t told what you share, or with whom."
+     }
+    ]
+   },
+   {
+    "kind": "text",
+    "spans": [
+     {
+      "text": "If you save the picture instead, your phone may ask you to let Pastember add to your photos. That doesn’t let the app see the photos you already have."
      }
     ]
    },
@@ -341,7 +409,7 @@
       "bold": true
      },
      {
-      "text": " you’re welcome to share screenshots of Pastember, as long as they don’t suggest that we endorse something."
+      "text": " you’re welcome to share cards and screenshots from Pastember, as long as they don’t suggest that we endorse something."
      }
     ]
    },

@@ -13,6 +13,7 @@
       "buildNumber": "1",
       "supportsTablet": false,
       "icon": { "light": "./assets/icon.png", "dark": "./assets/icon-dark.png", "tinted": "./assets/icon-tinted.png" },
+      "infoPlist": { "NSPhotoLibraryAddUsageDescription": "Lets you save a share card to your photos." },
       "config": { "usesNonExemptEncryption": false },
       "privacyManifests": {
         "NSPrivacyTracking": false,

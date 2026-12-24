@@ -1,7 +1,8 @@
 // Every background in the app, drawn as SVG on a 390 x 844 canvas.
 // The subject sits between y=190 and y=520; the card covers what's below that.
-import { make, range, type Scene } from './draw.ts';
+import { clouds, hills, make, pic, range, shield, sword, type Scene } from './draw.ts';
 import { aprilJune } from './drawings/april-june.ts';
+import { chains } from './drawings/chains.ts';
 import { februaryMarch } from './drawings/february-march.ts';
 import { january } from './drawings/january.ts';
 import { julySeptember } from './drawings/july-september.ts';
@@ -42,6 +43,7 @@ export const SCENES: Record<string, Scene> = {
   // Keyed by date and year. tools/drawn.json says which event each one belongs to.
   ...january,
   ...februaryMarch,
+  ...chains,
   ...aprilJune,
   ...julySeptember,
   ...septemberDecember,
@@ -104,6 +106,7 @@ export const SCENES: Record<string, Scene> = {
   book: make('#3a3350', '#1c1a2c', '#1b182a', '#474060', '#f0d4a8',
     `<circle cx="195" cy="330" r="175" fill="#f0d4a8" opacity=".09"/><path d="M195 402Q130 352 34 376V492Q130 468 195 512Z" fill="#f4e8d0"/><path d="M195 402Q260 352 356 376V492Q260 468 195 512Z" fill="#d9c6a4"/>${line('M56 402Q124 388 176 420M56 424Q124 410 176 442M56 446Q124 432 176 464M334 402Q266 388 214 420M334 424Q266 410 214 442M334 446Q266 432 214 464', '#8d7a63', 2.5, 'opacity=".6"')}<g fill="#f0d4a8">${[[150, 330, 8], [230, 300, 10], [190, 262, 6], [120, 278, 5], [268, 246, 6], [206, 216, 4], [158, 222, 4]].map(([x, y, s]) => `<path d="M${x} ${y - s * 2}L${x + s * 0.6} ${y - s * 0.6} ${x + s * 2} ${y} ${x + s * 0.6} ${y + s * 0.6} ${x} ${y + s * 2} ${x - s * 0.6} ${y + s * 0.6} ${x - s * 2} ${y} ${x - s * 0.6} ${y - s * 0.6}Z"/>`).join('')}</g>`),
 
+  oldwar: pic('dusk', clouds(80, 250, 1.3, '#e0b3a0', 0.4), hills(440, '#4a3a55', 40), sword(195, 350, 1.25, 40), sword(195, 350, 1.25, -40), shield(195, 350, 1.3, '#b8343c', '#8f222e')),
   war: make('#2c3338', '#a5674a', '#1c1a1a', '#474341', '#f0bd95',
     `<path d="M92 500L-40 150H40ZM230 500L330 150H420Z" fill="#fbe3b8" opacity=".2"/><path d="M150 500L170 150H236Z" fill="#fbe3b8" opacity=".15"/><path d="M0 470Q80 440 170 468T390 446V844H0Z" fill="#574039"/><path d="M0 506Q120 476 230 504T390 494V844H0Z" fill="#2a2121"/>${range(7).map((i) => `<path d="M${20 + i * 58} 512V464M${8 + i * 58} 474L${32 + i * 58} 500M${32 + i * 58} 474L${8 + i * 58} 500" stroke="#14100f" stroke-width="4"/>`).join('')}${line('M-10 480Q50 496 78 478T136 480 194 478 252 480 310 478 368 480 400 482', '#14100f', 2)}`),
   truce: make('#101c38', '#40557a', '#121a2c', '#394765', '#ffe3a8',
@@ -310,12 +313,16 @@ const BY_CATEGORY: Record<string, string> = {
   'Weird & wonderful': 'eclipse',
 };
 
-export function sceneName(event: HistoryEvent): string {
+/** Anything with a picture: an event, or a step in a chain. */
+export type Pictured = Pick<HistoryEvent, 'scene' | 'category' | 'year'>;
+
+export function sceneName(event: Pictured): string {
   if (event.scene && event.scene in SCENES) return event.scene;
+  if (event.category === 'War' && event.year < 1900) return 'oldwar'; // The other one has searchlights and barbed wire.
   return BY_CATEGORY[event.category] ?? 'eclipse';
 }
 
-export const sceneFor = (event: HistoryEvent): Scene => SCENES[sceneName(event)];
+export const sceneFor = (event: Pictured): Scene => SCENES[sceneName(event)];
 
 /** `uid` keeps gradient names apart when the same picture is on two screens at once. */
 export function sceneSvg(name: string, uid = ''): string {
