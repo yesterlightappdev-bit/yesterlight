@@ -586,6 +586,52 @@
     ]
    },
    {
+    "kind": "text",
+    "spans": [
+     {
+      "text": "Some facts come from official records:"
+     }
+    ]
+   },
+   {
+    "kind": "bullet",
+    "spans": [
+     {
+      "text": "Contains public sector information licensed under the "
+     },
+     {
+      "text": "Open Government Licence v3.0",
+      "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+     },
+     {
+      "text": "."
+     }
+    ]
+   },
+   {
+    "kind": "bullet",
+    "spans": [
+     {
+      "text": "Contains Parliamentary information licensed under the "
+     },
+     {
+      "text": "Open Parliament Licence v3.0",
+      "url": "https://www.parliament.uk/site-information/copyright-parliament/open-parliament-licence/"
+     },
+     {
+      "text": "."
+     }
+    ]
+   },
+   {
+    "kind": "bullet",
+    "spans": [
+     {
+      "text": "US government sources, such as NASA and the Library of Congress, are named where we use them."
+     }
+    ]
+   },
+   {
     "kind": "heading",
     "spans": [
      {
@@ -770,7 +816,7 @@
       "bold": true
      },
      {
-      "text": " we compared the dates with Wikipedia. About half also match a second source. The rest rely on Wikipedia alone."
+      "text": " we compared the dates with Wikipedia. Some also match a second source. The rest rely on Wikipedia alone."
      }
     ]
    },
