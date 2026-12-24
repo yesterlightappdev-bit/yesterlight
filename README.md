@@ -48,7 +48,7 @@ If the iPhone says "The request timed out", it can't reach the PC over the Wi-Fi
 
 1. `python3 tools/check_events.py prepare LAUNCH-BATCH.json BATCH.json --photos PICTURES.json --rights PHOTO-RIGHTS.json`
 2. Ask Claude Code to run the event-checker agent on `BATCH.json` and write its findings to `FINDINGS.json`
-3. `python3 tools/check_events.py validate BATCH.json FINDINGS.json`
+3. `python3 tools/check_events.py validate BATCH.json FINDINGS.json --sources SOURCES.json`, where SOURCES.json lists which websites we may cite
 4. `python3 tools/check_events.py page FINDINGS.json REVIEW.json` makes the short form for the page Andy reads
 
 It only reports. A person still reads every event and decides. It is not legal advice.

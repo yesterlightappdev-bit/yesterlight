@@ -1,11 +1,11 @@
 """Hands a batch of events to the event-checker agent (.claude/agents/event-checker.md) and checks what it sends back.
 
   python3 tools/check_events.py prepare LAUNCH-BATCH.json BATCH.json --photos PICTURES.json --rights PHOTO-RIGHTS.json
-  python3 tools/check_events.py validate BATCH.json FINDINGS.json
+  python3 tools/check_events.py validate BATCH.json FINDINGS.json --sources SOURCES.json
   python3 tools/check_events.py page FINDINGS.json REVIEW.json
 
 LAUNCH-BATCH.json is a list of events with the words Andy will read. Notes from earlier checks are left out on purpose, so
-that the agent starts fresh. REVIEW.json is the short form that Andy's reading page shows beside each event.
+that the agent starts fresh. SOURCES.json sorts websites by what their own terms allow: {"open": [], "link": [], "avoid": []}. REVIEW.json is the short form that Andy's reading page shows beside each event.
 """
 import argparse, datetime, json, pathlib, sys
 from urllib.parse import urlparse
@@ -53,6 +53,26 @@ def site(url):
     return ".".join((urlparse(url).hostname or "").split(".")[-3:]).removeprefix("www.")
 
 
+def group(url, rules):
+    """Which list a page's website is on. A listed name covers its subdomains."""
+    host = "." + (urlparse(url).hostname or "")
+    return next((name for name, sites in rules.items() if any(host.endswith("." + s) for s in sites)), None)
+
+
+def source_problems(found, rules):
+    new = {n["site"]: n["group"] for n in found.get("new_sites", [])}
+    known = {name: rules[name] + [s for s, g in new.items() if g == name] for name in ("avoid", "link", "open")}
+    for c in found["claims"]:
+        groups = {s["url"]: group(s["url"], known) for s in c["sources"]}
+        for url, name in groups.items():
+            if name == "avoid":
+                yield f"cites a site to avoid: {url}"
+            if name is None:
+                yield f"site on no list and not in new_sites: {url}"
+        if c["result"] == "confirmed" and "open" not in groups.values() and not c.get("note"):
+            yield f"confirmed without an open source, and no note saying why: {c['claim']}"
+
+
 def problems(event, found):
     claims, edits, verdict = found["claims"], found["edits"], found["verdict"]
     if verdict not in ("ready", "fix", "replace"):
@@ -98,6 +118,8 @@ def validate(args):
     if [e["id"] for e in batch] != [f["id"] for f in findings]:
         sys.exit("the findings must have the same ids as the batch, in the same order")
     bad = [f"{e['id']}: {p}" for e, f in zip(batch, findings) for p in problems(e, f)]
+    rules = load(args.sources)
+    bad += [f"{f['id']}: {p}" for f in findings for p in source_problems(f, rules)]
     if bad:
         sys.exit("\n".join(bad))
     count = {v: sum(f["verdict"] == v for f in findings) for v in ("ready", "fix", "replace")}
@@ -130,6 +152,7 @@ p.set_defaults(run=prepare)
 p = commands.add_parser("validate")
 p.add_argument("batch")
 p.add_argument("findings")
+p.add_argument("--sources", required=True)
 p.set_defaults(run=validate)
 p = commands.add_parser("page")
 p.add_argument("findings")
