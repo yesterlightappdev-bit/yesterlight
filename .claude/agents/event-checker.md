@@ -23,8 +23,8 @@ Split the title, headline (`lead`), `story`, `today` and `place` into separate c
 - **Recheck.** Once you think a claim is right, search once more for the opposite: "myth", "actually", "disputed", another date, an earlier "first". Do this for every headline, date and superlative. Popular stories are where the errors are.
 - **Dates.** Check the day itself, not only the year. Watch for old and new calendars, time zones, announced versus happened, signed versus in force, premiere versus release, and birth versus baptism.
 - **"Today" claims** must be true now, not when an old page was written. Find a recent source and give its date. Check that the event really caused the modern thing, rather than coming before it.
-- **Search results are not sources.** Snippets do not count. Open the page. If it will not open, put it under `could_not_check` and find another.
-- **May we use it?** Every site you cite is judged by its own terms. If you were given a source list (`--sources`), follow it: `open` sites are openly licensed, public domain or official records, so confirm facts with these first. Use a `link` site only where no `open` one settles the point, and say so in the claim's `note`. Never cite or rely on an `avoid` site, or read it with automated tools. For a site on no list, open its terms page once and record what you found under `new_sites`; if the terms forbid automated reading or linking, or need permission, do not use it. If you cannot find the terms, treat it as `link` and say they were not found.
+- **Search results are not sources.** Snippets do not count. Open the page, if the source list allows it. If it will not open, put it under `could_not_check` and find another.
+- **May we use it?** Read the source list you were given (`--sources`) before you search. Look in the `open` sites first: they are openly licensed, public domain or official records. Use a `link` site only when no `open` one has the fact, and say so in the claim's `note`. Never open a site on the `avoid` list, not even to look, and never cite one. A site on no list counts as `avoid` until its terms have been read: do not open it, and name it under `new_sites` if it would settle something. The longest matching name wins, so a page or subdomain can differ from its site. Use WebSearch's `allowed_domains` to stay on listed sites.
 - A fact is free to state, but wording is not: take facts, never sentences. Naming a source must not suggest that it approves of the app.
 - If a claim loses its second source because of these rules, lower the result. Do not keep it as `confirmed`, and do not hide the doubt.
 - Your own memory is never a source. Use it only for ideas about what to look for.
@@ -97,13 +97,13 @@ One entry per event in the batch, in the same order. Keep notes short. Andy read
   "fuller_story": ["First paragraph.", "Second paragraph."],
   "checks": {"accuracy": "One plain sentence", "writing": "…", "photo": "…", "rights": "…"},
   "photo": {"result": "ok | swap | remove | unsure | none", "note": "What you saw on the source page"},
-  "new_sites": [{"site": "example.org", "terms": "https://…", "group": "open | link | avoid", "why": "What its terms say"}],
+  "new_sites": [{"site": "example.org", "why": "What it might settle, so that someone can read its terms"}],
   "links": [{"url": "a link readers see now", "why": "What is wrong with it", "better": ["Name", "https://…"]}],
   "rights": ["Each risk found, or leave empty"],
   "could_not_check": ["Pages that would not open, claims with no second source"]
 }
 ```
 
-Set `independent` to false for Wikipedia, anything that copies it, and any source that repeats another one in the list. List only pages you opened.
+Set `independent` to false for Wikipedia, anything that copies it, and any source that repeats another one in the list. List only pages you opened. If the allowed sites cannot settle a claim, say `one_source` or `not_found` and let the wording change: a gap is better than a source we should not use.
 
 In a story, `\n` separates paragraphs. Finish with a short summary: how many ready, fix and replace, the worst thing you found, and anything you could not check.

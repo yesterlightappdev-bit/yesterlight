@@ -54,21 +54,21 @@ def site(url):
 
 
 def group(url, rules):
-    """Which list a page's website is on. A listed name covers its subdomains."""
-    host = "." + (urlparse(url).hostname or "")
-    return next((name for name, sites in rules.items() if any(host.endswith("." + s) for s in sites)), None)
+    """Which list a page is on. A name covers its subdomains, a name with a path covers the pages under it, and the longest
+    name wins. A site on no list is one to avoid until its terms have been read."""
+    parts = urlparse(url)
+    page = f".{parts.hostname}{parts.path}/"
+    fits = [(len(site), name) for name, sites in rules.items() for site in sites
+            if f".{site.partition('/')[0]}/" in f".{parts.hostname}/" and f".{site}/" in page]
+    return max(fits, default=(0, "avoid"))[1]
 
 
 def source_problems(found, rules):
-    new = {n["site"]: n["group"] for n in found.get("new_sites", [])}
-    known = {name: rules[name] + [s for s, g in new.items() if g == name] for name in ("avoid", "link", "open")}
     for c in found["claims"]:
-        groups = {s["url"]: group(s["url"], known) for s in c["sources"]}
+        groups = {s["url"]: group(s["url"], rules) for s in c["sources"]}
         for url, name in groups.items():
             if name == "avoid":
-                yield f"cites a site to avoid: {url}"
-            if name is None:
-                yield f"site on no list and not in new_sites: {url}"
+                yield f"cites a site we may not use: {url}"
         if c["result"] == "confirmed" and "open" not in groups.values() and not c.get("note"):
             yield f"confirmed without an open source, and no note saying why: {c['claim']}"
 
