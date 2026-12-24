@@ -1,6 +1,8 @@
 """Brings the real photos for the story pages into the app: assets/pictures/*.jpg and src/data/pictures.ts.
 
-  python3 tools/build_pictures.py PICTURES_DIR     (PICTURES_DIR holds pictures.json)
+  python3 tools/build_pictures.py PICTURES_DIR [BAD_PHOTOS.json]     (PICTURES_DIR holds pictures.json)
+
+BAD_PHOTOS says which photos failed a check, {"event id": "the photo's page"}. A new photo for the same event is let in.
 
 Photos are made smaller, so that the whole year fits inside the app and it never needs the internet.
 Needs Pillow. Only photos for events in src/data/events.json are kept. An event without one just has no photo on its story page.
@@ -16,6 +18,9 @@ root = pathlib.Path(__file__).resolve().parent.parent
 source = pathlib.Path(sys.argv[1])
 entries = json.load(open(source / "pictures.json", encoding="utf-8"))
 events = {e["id"] for day in json.load(open(root / "src/data/events.json", encoding="utf-8")).values() for e in day}
+
+bad = json.load(open(sys.argv[2], encoding="utf-8")) if len(sys.argv) > 2 else {}
+entries = [e for e in entries if bad.get(e["id"]) != e["source_page"]]
 
 out = root / "assets/pictures"
 shutil.rmtree(out, ignore_errors=True)
