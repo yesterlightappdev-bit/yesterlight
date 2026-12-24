@@ -1,6 +1,6 @@
 import { Redirect, router, useLocalSearchParams } from 'expo-router';
-import { useEffect, useRef, useState } from 'react';
-import { Animated, Linking, StyleSheet, Text, View } from 'react-native';
+import { useEffect, useRef, useState, type ComponentRef } from 'react';
+import { Animated, Linking, type ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Circle } from 'react-native-svg';
 import { Back } from '../../components/Back';
@@ -26,6 +26,9 @@ function Trail({ id }: { id: string }) {
   const [height, setHeight] = useState(0);
   const [at, setAt] = useState(0);
   const scroll = useRef(new Animated.Value(0)).current;
+  const pages = useRef<ComponentRef<typeof ScrollView>>(null);
+  // With large letters a step can be taller than the screen, so the steps become one long page that scrolls freely.
+  const long = useWindowDimensions().fontScale > 1.3;
   const chain = findChain(id);
   if (!chain) return <Redirect href="/" />;
   const last = chain.steps.length - 1;
@@ -34,13 +37,15 @@ function Trail({ id }: { id: string }) {
     <View style={{ flex: 1, backgroundColor: PAGE.ground }} onLayout={(e) => setHeight(e.nativeEvent.layout.height)}>
       {height ? (
         <Animated.ScrollView
-          pagingEnabled
+          ref={pages}
+          pagingEnabled={!long}
           showsVerticalScrollIndicator={false}
           contentInsetAdjustmentBehavior="never"
           scrollEventThrottle={16}
           onScroll={Animated.event([{ nativeEvent: { contentOffset: { y: scroll } } }], {
             useNativeDriver: NATIVE,
             listener: (e: { nativeEvent: { contentOffset: { y: number } } }) => {
+              if (long) return;
               const page = Math.max(0, Math.min(last, Math.round(e.nativeEvent.contentOffset.y / height)));
               if (page === at) return;
               setAt(page);
@@ -48,7 +53,7 @@ function Trail({ id }: { id: string }) {
             },
           })}>
           {chain.steps.map((step, i) => (
-            <StepPage key={i} step={step} index={i} height={height} scroll={scroll} bottom={insets.bottom + (i === last ? 34 : 64)} title={i === 0 ? chain.title : undefined} next={i === last ? chainAfter(chain) : undefined} />
+            <StepPage key={i} long={long} step={step} index={i} height={height} scroll={scroll} bottom={insets.bottom + (i === last ? 34 : 64)} title={i === 0 ? chain.title : undefined} next={i === last ? chainAfter(chain) : undefined} />
           ))}
         </Animated.ScrollView>
       ) : null}
@@ -56,16 +61,23 @@ function Trail({ id }: { id: string }) {
       <Back label="Close" onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))} color={PAGE.chip} style={{ position: 'absolute', left: 16, top }} />
 
       {/* The thread that runs through the steps, with an ember for where you are. */}
-      <View pointerEvents="none" accessibilityLabel={`Step ${at + 1} of ${last + 1}`} accessible style={styles.rail}>
+      {long ? null : <View
+        pointerEvents="none"
+        accessible
+        accessibilityRole="adjustable"
+        accessibilityLabel={`Step ${at + 1} of ${last + 1}`}
+        accessibilityActions={[{ name: 'increment', label: 'Next step' }, { name: 'decrement', label: 'Step before' }]}
+        onAccessibilityAction={(e) => pages.current?.scrollTo({ y: Math.max(0, Math.min(last, at + (e.nativeEvent.actionName === 'increment' ? 1 : -1))) * height, animated: true })}
+        style={styles.rail}>
         <View style={styles.thread} />
         {chain.steps.map((_, i) => <View key={i} style={[styles.bead, i <= at && { backgroundColor: PAGE.tint }]} />)}
         {height ? (
           <Animated.View style={[styles.ember, { transform: [{ translateY: scroll.interpolate({ inputRange: [0, Math.max(1, last) * height], outputRange: [0, last * STEP], extrapolate: 'clamp' }) }] }]} />
         ) : null}
-      </View>
+      </View>}
 
-      {height ? (
-        <Animated.View pointerEvents="none" style={[styles.more, { bottom: insets.bottom + 14, opacity: scroll.interpolate({ inputRange: [Math.max(0, last - 1) * height, Math.max(1, last) * height], outputRange: [1, 0], extrapolate: 'clamp' }) }]}>
+      {height && !long ? (
+        <Animated.View pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={[styles.more, { bottom: insets.bottom + 14, opacity: scroll.interpolate({ inputRange: [Math.max(0, last - 1) * height, Math.max(1, last) * height], outputRange: [1, 0], extrapolate: 'clamp' }) }]}>
           <Icon name="up" color={INK} />
           <Text style={styles.small}>{at === 0 ? 'Swipe up to follow it' : 'Keep going'}</Text>
         </Animated.View>
@@ -74,23 +86,23 @@ function Trail({ id }: { id: string }) {
   );
 }
 
-function StepPage({ step, index, height, scroll, bottom, title, next }: { step: Step; index: number; height: number; scroll: Animated.Value; bottom: number; title?: string; next?: Chain }) {
+function StepPage({ long, step, index, height, scroll, bottom, title, next }: { long: boolean; step: Step; index: number; height: number; scroll: Animated.Value; bottom: number; title?: string; next?: Chain }) {
   const still = useReducedMotion();
   const event = step.event_id ? findEvent(step.event_id) : undefined;
   const pictured = pictureOf(step);
   const scene = pictured ? sceneFor(pictured) : { ground: PAGE.ground, chip: PAGE.chip, tint: PAGE.tint };
   const near = [(index - 1) * height, index * height, (index + 1) * height];
-  const drift = still ? 0 : height * 0.3;
+  const drift = still || long ? 0 : height * 0.3;
   const lift = height * (height < 740 ? 0.15 : 0.06); // clear of the words, which take more of a small screen
   return (
-    <View style={{ height, overflow: 'hidden', backgroundColor: scene.ground }}>
+    <View style={[{ overflow: 'hidden', backgroundColor: scene.ground }, long ? { minHeight: height, paddingTop: height * 0.4 } : { height }]}>
       {/* The picture moves slower than the page, so each one is uncovered by the last. */}
-      <Animated.View style={[StyleSheet.absoluteFill, { transform: [{ translateY: scroll.interpolate({ inputRange: near, outputRange: [-drift - lift, -lift, drift - lift], extrapolate: 'clamp' }) }] }]}>
+      <Animated.View style={[StyleSheet.absoluteFill, long && { bottom: undefined, height }, { transform: [{ translateY: scroll.interpolate({ inputRange: near, outputRange: [-drift - lift, -lift, drift - lift], extrapolate: 'clamp' }) }] }]}>
         {pictured ? <Drawing event={pictured} /> : <Ember bright={!!next} />}
       </Animated.View>
-      <Animated.View style={[styles.words, { paddingBottom: bottom, opacity: scroll.interpolate({ inputRange: [near[0], near[0] + height * 0.35, near[1], near[1] + height * 0.6, near[2]], outputRange: [0, 0, 1, 0, 0], extrapolate: 'clamp' }) }]}>
-        <Fade color={scene.ground} style={{ top: -height * 0.12, height: height * 0.18 + 1 }} />
-        <View style={{ position: 'absolute', left: 0, right: 0, top: height * 0.06, bottom: -height, backgroundColor: scene.ground }} />
+      <Animated.View style={[styles.words, long && { position: 'relative' }, { paddingBottom: bottom, opacity: long ? 1 : scroll.interpolate({ inputRange: [near[0], near[0] + height * 0.35, near[1], near[1] + height * 0.6, near[2]], outputRange: [0, 0, 1, 0, 0], extrapolate: 'clamp' }) }]}>
+        <Fade color={scene.ground} style={{ top: -height * 0.15, height: height * 0.17 + 1 }} />
+        <View style={{ position: 'absolute', left: 0, right: 0, top: height * 0.02, bottom: -height, backgroundColor: scene.ground }} />
         {title ? <Text style={styles.title} accessibilityRole="header">{title}</Text> : null}
         {step.link ? <Text style={styles.link}>{step.link}</Text> : null}
         <Text style={[styles.when, { color: scene.tint }]}>{step.when}</Text>

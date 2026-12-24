@@ -13,7 +13,7 @@ export function PageFrame({ title, children }: { title: string; children: (botto
     <View style={styles.page}>
       <View style={[styles.top, { paddingTop: useSheetTop() }]}>
         <Back label="Back" onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))} color={PAGE.chip} />
-        <Text style={styles.title} accessibilityRole="header">{title}</Text>
+        <Text style={styles.title} accessibilityRole="header" maxFontSizeMultiplier={1.5}>{title}</Text>
       </View>
       {children(insets.bottom + 32)}
     </View>

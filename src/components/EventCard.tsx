@@ -101,6 +101,8 @@ export const EventCard = memo(function EventCard({ event, width, height, inset, 
   return (
     <View style={{ width, height, overflow: 'hidden', backgroundColor: scene.ground }}>
       <Animated.View style={[StyleSheet.absoluteFill, picture]}><Drawing event={event} /></Animated.View>
+      {/* Keeps the date readable over a pale sky. */}
+      <Fade down color={scene.ground} style={{ top: 0, height: Math.max(170, height * 0.22) }} />
 
       <Animated.ScrollView
         ref={scroller}
@@ -143,6 +145,8 @@ export const EventCard = memo(function EventCard({ event, width, height, inset, 
 
         <Animated.View
           pointerEvents={open ? 'auto' : 'none'}
+          accessibilityElementsHidden={!open}
+          importantForAccessibility={!open ? 'no-hide-descendants' : 'auto'}
           style={{
             opacity: pull.interpolate({ inputRange: [0, 45, rise * 0.85], outputRange: [0, 0, 1], extrapolate: 'clamp' }),
             transform: [{ translateY: pull.interpolate({ inputRange: [0, rise], outputRange: [still ? 0 : 60, 0], extrapolate: 'clamp' }) }],
