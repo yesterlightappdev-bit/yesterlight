@@ -132,6 +132,12 @@ The headlines and stories are written for Pastember. The facts come from the sou
 
 Each Wikipedia article’s “History” tab lists the people who wrote it.
 
+Some facts come from official records:
+
+- Contains public sector information licensed under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).
+- Contains Parliamentary information licensed under the [Open Parliament Licence v3.0](https://www.parliament.uk/site-information/copyright-parliament/open-parliament-licence/).
+- US government sources, such as NASA and the Library of Congress, are named where we use them.
+
 ### Photos and historical pictures
 
 The pictures inside the stories come from [Wikimedia Commons](https://commons.wikimedia.org/). Under each one you’ll find its creator, its licence and a link to the original.
@@ -174,7 +180,7 @@ Most of our facts come from Wikipedia. Every story page links to its source, so 
 
 We use AI for these checks too:
 
-- **Dates:** we compared the dates with Wikipedia. About half also match a second source. The rest rely on Wikipedia alone.
+- **Dates:** we compared the dates with Wikipedia. Some also match a second source. The rest rely on Wikipedia alone.
 - **The link to today:** we looked for a Wikipedia passage to support the main claim behind each headline. The passage may not cover every detail.
 - **People:** the AI read every story, looking for unfair or shaky claims about living people, and we reworded the ones that seemed risky.
 - **Wording:** we compared our stories and “How we got here” with the Wikipedia articles they draw on, to check that they’re in our own words.
@@ -258,7 +264,8 @@ This section is a to-do list, not part of the five documents.
 Pastember will launch with one event a day. These lines go on the “How we make Pastember” page only when the work behind them is finished.
 
 - [ ] **When you’ve read every event:** “A person read every event before launch, and chose whether to keep, change or cut it.”
-- [ ] **When every date has a good second source:** “We checked every date against at least two sources.” This replaces the lines saying about half match a second source and the rest rely on Wikipedia alone.
+- [ ] **When every date has a good second source:** “We checked every date against at least two sources.” This replaces the lines saying some match a second source and the rest rely on Wikipedia alone.
+- [ ] **When every site on the avoid list is gone:** “We take facts from openly licensed websites, public domain books and official records first. We use other websites only when their terms don’t rule it out.” Add this to “Sources and credits”.
 - [ ] **When events are replaced or reworded:** compare the new wording with its sources again.
 - [ ] **When the Corrections page is online:** link to it from the app, and add each fix as it happens.
 
