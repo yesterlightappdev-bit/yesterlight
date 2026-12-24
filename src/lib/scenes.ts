@@ -291,7 +291,7 @@ const BY_CATEGORY: Record<string, string> = {
   'Born today': 'sunrise',
   'Crime & espionage': 'keyhole',
   'Died today': 'candle',
-  Disasters: 'wave',
+  Disasters: 'candle', // a wave would be wrong for a fire or a dust storm
   Exploration: 'ship',
   'Film & TV': 'film',
   'Food & drink': 'cup',
