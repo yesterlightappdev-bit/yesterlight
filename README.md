@@ -42,6 +42,17 @@ If the iPhone says "The request timed out", it can't reach the PC over the Wi-Fi
 | Privacy, terms, credits, "How we make Pastember", corrections | `docs/policies.md`, exported from the policies document | `python3 tools/build_pages.py` |
 | List of software licences | nothing: rerun it when packages change | `node tools/build_licences.mjs`; its first lines say how |
 
+## Checking events before launch
+
+`.claude/agents/event-checker.md` is an agent that checks a batch of events: facts against independent sources, writing, photo licence and legal risk.
+
+1. `python3 tools/check_events.py prepare LAUNCH-BATCH.json BATCH.json --photos PICTURES.json --rights PHOTO-RIGHTS.json`
+2. Ask Claude Code to run the event-checker agent on `BATCH.json` and write its findings to `FINDINGS.json`
+3. `python3 tools/check_events.py validate BATCH.json FINDINGS.json`
+4. `python3 tools/check_events.py page FINDINGS.json REVIEW.json` makes the short form for the page Andy reads
+
+It only reports. A person still reads every event and decides. It is not legal advice.
+
 ## Checks
 
 `npm test` and `npm run typecheck`.
