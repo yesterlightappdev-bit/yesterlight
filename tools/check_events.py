@@ -3,6 +3,7 @@
   python3 tools/check_events.py prepare LAUNCH-BATCH.json BATCH.json --photos PICTURES.json --rights PHOTO-RIGHTS.json
   python3 tools/check_events.py validate BATCH.json FINDINGS.json --sources SOURCES.json
   python3 tools/check_events.py page FINDINGS.json REVIEW.json
+  python3 tools/check_events.py may-open SOURCES.json URL...
 
 LAUNCH-BATCH.json is a list of events with the words Andy will read. Notes from earlier checks are left out on purpose, so
 that the agent starts fresh. SOURCES.json sorts websites by what their own terms allow: {"open": [], "link": [], "avoid": []}. REVIEW.json is the short form that Andy's reading page shows beside each event.
@@ -142,6 +143,13 @@ def page(args):
     save(args.review, review)
 
 
+def may_open(args):
+    rules = load(args.sources)
+    for url in args.urls:
+        name = group(url, rules)
+        print("NO" if name == "avoid" else "yes", name, url)
+
+
 parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 commands = parser.add_subparsers(required=True)
 p = commands.add_parser("prepare")
@@ -159,5 +167,9 @@ p = commands.add_parser("page")
 p.add_argument("findings")
 p.add_argument("review")
 p.set_defaults(run=page)
+p = commands.add_parser("may-open")
+p.add_argument("sources")
+p.add_argument("urls", nargs="+")
+p.set_defaults(run=may_open)
 args = parser.parse_args()
 args.run(args)
