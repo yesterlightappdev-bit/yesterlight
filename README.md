@@ -53,5 +53,6 @@ If the iPhone says "The request timed out", it can't reach the PC over the Wi-Fi
 - `eas.json` is ready for `eas build --profile production --platform ios`. That needs the paid Apple membership and an Expo account. Raise `buildNumber` (iPhone) and `versionCode` (Android) in `app.json` for every upload.
 - The privacy answers in `app.json` (`privacyManifests`) are copied from the packages' own files. Check them again when packages change.
 - The licence list covers the npm packages and the iPhone libraries inside React Native. The extra Android libraries (such as OkHttp and Fresco) still need adding before an Android release.
+- The Machu Picchu photo (24 July) is in UK copyright until 31 December 2026. Leave it out of any public release before 1 January 2027.
 - Test the finished builds to confirm they send nothing.
 - Most event dates rest on Wikipedia alone.
