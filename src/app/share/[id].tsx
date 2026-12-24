@@ -79,7 +79,11 @@ function ShareCard({ event, width }: { event: HistoryEvent; width: number }) {
           <Text allowFontScaling={false} style={{ color: scene.tint, fontFamily: FONT.display, fontSize: 22 * u, lineHeight: 28 * u }}>{yearText(event.year)}</Text>
           <Text allowFontScaling={false} style={{ flex: 1, color: SOFT, fontFamily: FONT.medium, fontSize: 14 * u, lineHeight: 19 * u }}>{support}</Text>
         </View>
-        <Wordmark width={104 * u} />
+        <View style={{ flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between' }}>
+          <Wordmark width={104 * u} />
+          {/* The card travels without the app's credits, so it carries this itself. */}
+          <Text allowFontScaling={false} style={{ color: SOFT, fontFamily: FONT.body, fontSize: 10.5 * u, lineHeight: 15 * u }}>AI-assisted drawing</Text>
+        </View>
       </View>
     </View>
   );
