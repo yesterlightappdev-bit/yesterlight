@@ -4,6 +4,7 @@ import { FlatList, StyleSheet, Text, useWindowDimensions, View } from 'react-nat
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Backdrop } from '../components/Backdrop';
 import { Button } from '../components/Button';
+import { Mark } from '../components/Logo';
 import { useOpenFromNotification } from '../lib/notifications';
 import { sceneFor } from '../lib/scenes';
 import { cardLines, clock, currentIndex, dayKey, PACES, slotsFor, yearText, type Slot } from '../lib/schedule';
@@ -60,9 +61,12 @@ export default function Today() {
       />
 
       <View pointerEvents="box-none" style={[styles.top, { top: insets.top + 12 }]}>
-        <View>
-          <Text style={styles.weekday}>{now.toLocaleDateString('en-GB', { weekday: 'long' })}</Text>
-          <Text style={styles.date}>{now.toLocaleDateString('en-GB', { day: 'numeric', month: 'long' })}</Text>
+        <View style={styles.today}>
+          <Mark height={58} />
+          <View>
+            <Text style={styles.weekday}>{now.toLocaleDateString('en-GB', { weekday: 'long' })}</Text>
+            <Text style={styles.date}>{now.toLocaleDateString('en-GB', { day: 'numeric', month: 'long' })}</Text>
+          </View>
         </View>
         <Button onPress={() => router.push('/pace')} label={`Change pace. Now: ${PACES.find((p) => p.id === pace)!.name}`} style={[styles.pill, { backgroundColor: scene.chip }]}>
           <Text style={styles.pillText}>{lockScreen ? PACES.find((p) => p.id === pace)!.name : 'Lock screen'}</Text>
@@ -107,6 +111,7 @@ function Card({ slot, width, height, bottom }: { slot: Slot; width: number; heig
 const styles = StyleSheet.create({
   // Kept to the left: Expo Go's own tools button covers the top right corner while testing.
   top: { position: 'absolute', left: 24, right: 24, alignItems: 'flex-start', gap: 12 },
+  today: { flexDirection: 'row', alignItems: 'center', gap: 14 },
   weekday: { color: INK, fontFamily: FONT.medium, fontSize: 16, lineHeight: 22 },
   date: { color: INK, fontFamily: FONT.display, fontSize: 38, lineHeight: 46 },
   pill: { borderRadius: 24, paddingHorizontal: 20, justifyContent: 'center' },

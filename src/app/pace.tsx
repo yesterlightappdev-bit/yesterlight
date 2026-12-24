@@ -3,8 +3,10 @@ import { useState } from 'react';
 import { Linking, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Button } from '../components/Button';
+import { Wordmark } from '../components/Logo';
 import { EVENTS } from '../lib/events';
 import { sendTest } from '../lib/notifications';
+import { PAGE_NAMES, PAGES } from '../lib/pages';
 import { sceneFor } from '../lib/scenes';
 import { currentIndex, PACES, slotsFor } from '../lib/schedule';
 import { useSettings } from '../lib/settings';
@@ -21,6 +23,8 @@ export default function PaceScreen() {
 
   return (
     <ScrollView style={{ backgroundColor: scene.ground }} contentContainerStyle={[styles.page, { paddingBottom: insets.bottom + 24 }]}>
+      <View style={styles.brand}><Wordmark width={190} /></View>
+
       <Text style={styles.heading} accessibilityRole="header">On your lock screen</Text>
 
       <View style={[styles.row, { backgroundColor: scene.chip }]}>
@@ -65,7 +69,13 @@ export default function PaceScreen() {
         <Text style={styles.name}>Done</Text>
       </Button>
 
-      <Text style={styles.brand}>Pastember</Text>
+      <View style={styles.pages}>
+        {PAGE_NAMES.map((name) => (
+          <Button key={name} onPress={() => router.push({ pathname: '/page/[name]', params: { name } })} style={{ justifyContent: 'center' }}>
+            <Text style={styles.link}>{PAGES[name].title}</Text>
+          </Button>
+        ))}
+      </View>
     </ScrollView>
   );
 }
@@ -76,6 +86,8 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: 12, borderRadius: 18, paddingHorizontal: 18, paddingVertical: 14 },
   name: { color: INK, fontFamily: FONT.bold, fontSize: 17, lineHeight: 24 },
   note: { color: SOFT, fontFamily: FONT.body, fontSize: 15, lineHeight: 21 },
-  brand: { color: SOFT, fontFamily: FONT.display, fontSize: 22, lineHeight: 30, textAlign: 'center', marginTop: 14 },
+  brand: { marginBottom: 10 },
+  pages: { marginTop: 14 },
+  link: { color: INK, fontFamily: FONT.body, fontSize: 16, lineHeight: 22, textDecorationLine: 'underline' },
   outline: { minHeight: 52, borderRadius: 26, borderWidth: 2, borderColor: INK, alignItems: 'center', justifyContent: 'center' },
 });

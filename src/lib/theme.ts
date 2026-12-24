@@ -6,3 +6,5 @@ export const FONT = {
 };
 export const INK = '#ffffff';
 export const SOFT = '#f0eeec';
+/** The reading pages have no picture to take their colours from, so they use the logo's. */
+export const PAGE = { ground: '#201629', chip: '#3b2a45', tint: '#ffd98f' };

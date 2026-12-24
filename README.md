@@ -23,11 +23,19 @@ If the iPhone says "The request timed out", it can't reach the PC over the Wi-Fi
 ## Where things are
 
 - `app.json`: the app's name (`name`, `slug`, `scheme`). `package.json` has its own copy, which users never see.
-- `src/app`: the three screens. `src/lib/schedule.ts` decides which event shows when.
-- `src/lib/scenes.ts`: every drawing. Each event from 23 December to 6 January has its own; the others use one for their category for now.
+- `src/app`: the screens. `src/lib/schedule.ts` decides which event shows when.
+- `src/lib/drawings`: the drawings made for one event each, named by date and year. `src/lib/draw.ts` has the parts and colour schemes they share. `src/lib/scenes.ts` adds the ones for 23 December to 6 January and one for each category, which is what an event without its own drawing gets.
 - `src/lib/notifications.ts`: iOS allows 64 waiting notifications, so the app queues 60 and tops them up each time it's opened. That lasts 60 days at one a day, 20 days at three a day and about 4 days at every hour.
-- `src/data/events.json`: made by `tools/build_events.py`; don't edit it by hand. Its header says where each kind of event comes from.
-- `assets/pictures` and `src/data/pictures.ts`: the real photos on the story pages, with their credits. Made by `tools/build_pictures.py`.
+- `src/data`, `assets/pictures`: all built by the scripts below, so don't edit them by hand.
+
+## Changing the content
+
+| What | Change this | Then run |
+|---|---|---|
+| Events | the events file; `tools/featured.json` and `tools/written.py` for 23 December to 6 January; `tools/drawn.json` when an event gets its own drawing | `python3 tools/build_events.py STARTER_EVENTS.json ARCHIVE_SHORTLIST.json` |
+| Photos | the pictures folder with `pictures.json` | `python3 tools/build_pictures.py PICTURES_DIR` (needs Pillow) |
+| Privacy, terms, credits, "How we make Pastember" | `docs/policies.md`, exported from the policies document | `python3 tools/build_pages.py` |
+| List of software licences | nothing: rerun it when packages change | `node tools/build_licences.mjs`; its first lines say how |
 
 ## Checks
 
@@ -35,6 +43,10 @@ If the iPhone says "The request timed out", it can't reach the PC over the Wi-Fi
 
 ## Before release
 
-- Check the wording and facts of every event with a `lead` or `today` line.
-- Events without a `lead` are plain Wikipedia text under CC BY-SA 4.0. Keep the credit on the story page.
-- Set the iOS bundle identifier and the Android package.
+- Fill in the square brackets in the policies and rebuild the pages. The app shows a draft notice on a page until its brackets are gone. The wording still needs approval.
+- The identifier `com.pastember.app` can be changed freely until the first upload to a store, and never after that.
+- `eas.json` is ready for `eas build --profile production --platform ios`. That needs the paid Apple membership and an Expo account. Raise `buildNumber` (iPhone) and `versionCode` (Android) in `app.json` for every upload.
+- The privacy answers in `app.json` (`privacyManifests`) are copied from the packages' own files. Check them again when packages change.
+- The licence list covers the npm packages and the iPhone libraries inside React Native. The extra Android libraries (such as OkHttp and Fresco) still need adding before an Android release.
+- Test the finished builds to confirm they send nothing.
+- Most event dates rest on Wikipedia alone.

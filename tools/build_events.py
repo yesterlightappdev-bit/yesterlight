@@ -21,6 +21,14 @@ starter, archive = (json.load(open(p, encoding="utf-8")) for p in sys.argv[1:3])
 events = json.load(open(root / "tools/featured.json", encoding="utf-8")) + written.events()
 taken = {(e["date"], e["year"]) for e in events}
 
+
+def curly(text):
+    """Proper quotation marks and apostrophes, as in the stories written for the app."""
+    text = re.sub(r'(^|[\s(\[–—-])"', r"\1“", text).replace('"', "”")
+    text = re.sub(r"(^|[\s(\[“–—-])'(?!\d0s)", r"\1‘", text)
+    return text.replace("'", "’")
+
+
 drawn = json.load(open(root / "tools/drawn.json", encoding="utf-8"))
 if missing := drawn.keys() - {e["id"] for e in starter}:
     print("drawings whose event has gone:", sorted(missing))
@@ -28,10 +36,10 @@ if missing := drawn.keys() - {e["id"] for e in starter}:
 for e in sorted(starter, key=lambda e: (not e["today_checked"], e["id"] not in drawn)):
     if (e["date"], e["year"]) in taken:
         continue
-    out = {k: e[k] for k in ("id", "date", "year", "category", "title")}
+    out = {k: e[k] for k in ("id", "date", "year", "category")} | {"title": curly(e["title"])}
     if e["today_checked"]:
-        out |= {"lead": e["lead"], "today": e["today"]}
-    out["story"] = [e["story"]] + ([e["date_note"]] if e.get("date_note") else [])
+        out |= {"lead": curly(e["lead"]), "today": curly(e["today"])}
+    out["story"] = [curly(e["story"])] + ([curly(e["date_note"])] if e.get("date_note") else [])
     if e["id"] in drawn:
         out["scene"] = drawn[e["id"]]
     if e.get("place"):

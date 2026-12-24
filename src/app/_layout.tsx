@@ -34,6 +34,8 @@ export default function Layout() {
         <Stack.Screen name="index" />
         <Stack.Screen name="story/[id]" />
         <Stack.Screen name="pace" options={{ presentation: 'modal' }} />
+        <Stack.Screen name="page/[name]" options={{ presentation: 'modal' }} />
+        <Stack.Screen name="licences" options={{ presentation: 'modal' }} />
       </Stack>
     </SettingsProvider>
   );

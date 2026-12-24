@@ -17,7 +17,7 @@ export type HistoryEvent = {
   figure?: string;
   caption?: string;
   impact?: string;
-  credit?: string;
+  credit?: 'Wikipedia' | 'Wikidata'; // the words are taken straight from there
 };
 export type EventsByDay = Record<string, HistoryEvent[]>;
 export type Slot = { at: Date; event: HistoryEvent };

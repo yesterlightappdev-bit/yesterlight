@@ -1,0 +1,800 @@
+{
+ "privacy": {
+  "title": "Privacy policy",
+  "draft": true,
+  "blocks": [
+   {
+    "kind": "text",
+    "spans": [
+     {
+      "text": "Last updated: [date of publication]"
+     }
+    ]
+   },
+   {
+    "kind": "text",
+    "spans": [
+     {
+      "text": "Pastember has no accounts, no adverts and no tracking. We don’t collect any information about you through the app."
+     }
+    ]
+   },
+   {
+    "kind": "heading",
+    "spans": [
+     {
+      "text": "Who we are"
+     }
+    ]
+   },
+   {
+    "kind": "text",
+    "spans": [
+     {
+      "text": "Pastember is published by [publisher’s name], [publisher’s address]. For anything about privacy, email [support email]."
+     }
+    ]
+   },
+   {
+    "kind": "heading",
+    "spans": [
+     {
+      "text": "What stays on your phone"
+     }
+    ]
+   },
+   {
+    "kind": "text",
+    "spans": [
+     {
+      "text": "The app saves two choices: how often you want events, and whether to show them on your lock screen. They are used only to run the app, and they are never sent to us."
+     }
+    ]
+   },
+   {
+    "kind": "text",
+    "spans": [
+     {
+      "text": "Deleting the app removes them from your phone. If you back up your phone, a copy may be in your own backup, which we can’t see."
+     }
+    ]
+   },
+   {
+    "kind": "heading",
+    "spans": [
+     {
+      "text": "Notifications"
+     }
+    ]
+   },
+   {
+    "kind": "text",
+    "spans": [
+     {
+      "text": "If you turn on lock screen events, your phone asks you to allow notifications. Your phone schedules them itself, so we don’t know which ones you receive or open. You can turn them off in the app or in your phone’s settings at any time."
+     }
+    ]
+   },
+   {
+    "kind": "heading",
+    "spans": [
+     {
+      "text": "Links to other websites"
+     }
+    ]
+   },
+   {
+    "kind": "text",
+    "spans": [
+     {
+      "text": "The events and pictures are stored inside the app. If you tap a source or licence link, it opens that website, which has its own privacy policy and may record your visit."
+     }
+    ]
+   },
+   {
+    "kind": "heading",
+    "spans": [
+     {
+      "text": "What Apple and Google may tell us"
+     }
+    ]
+   },
+   {
+    "kind": "text",
+    "spans": [
+     {
+      "text": "The App Store and Google Play handle your download under their own privacy policies. They give us download totals. If you’ve agreed in your phone’s settings to share information with app developers, they may also give us crash and usage reports. We use those only to fix and improve the app, and they don’t tell us who you are."
+     }
+    ]
+   },
+   {
+    "kind": "heading",
+    "spans": [
+     {
+      "text": "If you email us"
+     }
+    ]
+   },
+   {
+    "kind": "text",
+    "spans": [
+     {
+      "text": "We’ll have your email address and whatever you write. We use them only to answer you and to correct mistakes in the app. In legal terms, we rely on our “legitimate interest” in replying to people who contact us."
+     }
+    ]
+   },
+   {
+    "kind": "text",
+    "spans": [
+     {
+      "text": "We delete emails within [12 months] of the conversation ending. Our email provider, [email provider], stores them for us and may keep them outside the UK, with [the provider’s safeguards]. It must protect them as this policy describes. We don’t sell your details or share them with anyone else, unless the law requires it."
+     }
+    ]
+   },
+   {
+    "kind": "heading",
+    "spans": [
+     {
+      "text": "Your rights"
+     }
+    ]
+   },
+   {
+    "kind": "text",
+    "spans": [
+     {
+      "text": "You can ask us for a copy of the information we hold about you. You can also ask us to correct it, delete it, limit how we use it or stop using it. Email [support email]."
+     }
+    ]
+   },
+   {
+    "kind": "text",
+    "spans": [
+     {
+      "text": "If you’re unhappy with how we’ve handled your information, please tell us. We’ll reply within 30 days to say we have your complaint, look into it and tell you the result. You can also complain to the ICO, the UK’s data protection regulator, at "
+     },
+     {
+      "text": "ico.org.uk",
+      "url": "https://ico.org.uk/make-a-complaint/"
+     },
+     {
+      "text": "."
+     }
+    ]
+   },
+   {
+    "kind": "heading",
+    "spans": [
+     {
+      "text": "Children"
+     }
+    ]
+   },
+   {
+    "kind": "text",
+    "spans": [
+     {
+      "text": "Pastember isn’t designed specially for children, and some events involve war, disaster or death. The app doesn’t ask anyone’s age and doesn’t collect information from anyone, including children."
+     }
+    ]
+   },
+   {
+    "kind": "heading",
+    "spans": [
+     {
+      "text": "Changes"
+     }
+    ]
+   },
+   {
+    "kind": "text",
+    "spans": [
+     {
+      "text": "If the app starts handling information differently, we’ll update this page and its date before the change happens."
+     }
+    ]
+   }
+  ]
+ },
+ "terms": {
+  "title": "Terms of use",
+  "draft": true,
+  "blocks": [
+   {
+    "kind": "text",
+    "spans": [
+     {
+      "text": "Last updated: [date of publication]"
+     }
+    ]
+   },
+   {
+    "kind": "text",
+    "spans": [
+     {
+      "text": "These terms are between you and [publisher’s name], [publisher’s address], the publisher of Pastember. By using the app, you agree to them."
+     }
+    ]
+   },
+   {
+    "kind": "heading",
+    "spans": [
+     {
+      "text": "Using the app"
+     }
+    ]
+   },
+   {
+    "kind": "text",
+    "spans": [
+     {
+      "text": "Pastember is free, with no adverts and nothing to buy. You may use it for your own personal enjoyment, on any phone you own or control."
+     }
+    ]
+   },
+   {
+    "kind": "text",
+    "spans": [
+     {
+      "text": "If you got it from the App Store, "
+     },
+     {
+      "text": "Apple’s standard licence",
+      "url": "https://www.apple.com/legal/itunes/dev/stdeula/"
+     },
+     {
+      "text": " applies too. If that licence and these terms disagree, Apple’s licence comes first."
+     }
+    ]
+   },
+   {
+    "kind": "heading",
+    "spans": [
+     {
+      "text": "About the history"
+     }
+    ]
+   },
+   {
+    "kind": "text",
+    "spans": [
+     {
+      "text": "We want every event to be right, but history is often disputed and we make mistakes. Please check the original sources before relying on anything here for study, work or publication. Our "
+     },
+     {
+      "text": "“How we make Pastember” page",
+      "url": "app:making"
+     },
+     {
+      "text": " explains what we check and what we don’t."
+     }
+    ]
+   },
+   {
+    "kind": "text",
+    "spans": [
+     {
+      "text": "Some events involve war, disaster, injustice or death."
+     }
+    ]
+   },
+   {
+    "kind": "heading",
+    "spans": [
+     {
+      "text": "What you can reuse"
+     }
+    ]
+   },
+   {
+    "kind": "bullet",
+    "spans": [
+     {
+      "text": "Sharing:",
+      "bold": true
+     },
+     {
+      "text": " you’re welcome to share screenshots of Pastember."
+     }
+    ]
+   },
+   {
+    "kind": "bullet",
+    "spans": [
+     {
+      "text": "Wikipedia text and licensed photos:",
+      "bold": true
+     },
+     {
+      "text": " these belong to their authors. You can reuse them under the licences shown beside them, and nothing in these terms limits that."
+     }
+    ]
+   },
+   {
+    "kind": "bullet",
+    "spans": [
+     {
+      "text": "Everything else:",
+      "bold": true
+     },
+     {
+      "text": " please ask before copying our drawings, headlines or design into another product."
+     }
+    ]
+   },
+   {
+    "kind": "heading",
+    "spans": [
+     {
+      "text": "Links to other websites"
+     }
+    ]
+   },
+   {
+    "kind": "text",
+    "spans": [
+     {
+      "text": "We link to sources so you can read more. We don’t run those websites and aren’t responsible for what they say."
+     }
+    ]
+   },
+   {
+    "kind": "heading",
+    "spans": [
+     {
+      "text": "Changes to the app"
+     }
+    ]
+   },
+   {
+    "kind": "text",
+    "spans": [
+     {
+      "text": "We may update the app, change its events or stop offering it. If we add paid extras, you’ll see the price first and nothing will be charged unless you choose to buy."
+     }
+    ]
+   },
+   {
+    "kind": "heading",
+    "spans": [
+     {
+      "text": "If something goes wrong"
+     }
+    ]
+   },
+   {
+    "kind": "text",
+    "spans": [
+     {
+      "text": "We provide the app with reasonable care, but we can’t promise it will always work or be free of mistakes. We aren’t responsible for losses that neither of us could reasonably have expected."
+     }
+    ]
+   },
+   {
+    "kind": "text",
+    "spans": [
+     {
+      "text": "Nothing in these terms limits our responsibility for death or injury caused by our negligence, for fraud, or for anything else the law doesn’t let us limit. Your legal rights as a consumer are not affected."
+     }
+    ]
+   },
+   {
+    "kind": "heading",
+    "spans": [
+     {
+      "text": "The law that applies"
+     }
+    ]
+   },
+   {
+    "kind": "text",
+    "spans": [
+     {
+      "text": "The law of [England and Wales, Scotland or Northern Ireland] applies. If you live somewhere else, you keep any protection your local consumer law gives you, and you can bring a claim in your local courts."
+     }
+    ]
+   },
+   {
+    "kind": "heading",
+    "spans": [
+     {
+      "text": "Contact"
+     }
+    ]
+   },
+   {
+    "kind": "text",
+    "spans": [
+     {
+      "text": "Email [support email]. You can stop using Pastember at any time by deleting it."
+     }
+    ]
+   }
+  ]
+ },
+ "credits": {
+  "title": "Sources and credits",
+  "draft": true,
+  "blocks": [
+   {
+    "kind": "text",
+    "spans": [
+     {
+      "text": "Last updated: [date of publication]"
+     }
+    ]
+   },
+   {
+    "kind": "text",
+    "spans": [
+     {
+      "text": "Pastember is built on work that other people have shared freely. Thank you to the volunteers of Wikipedia, Wikidata and Wikimedia Commons, and to every photographer and archive credited in the app."
+     }
+    ]
+   },
+   {
+    "kind": "heading",
+    "spans": [
+     {
+      "text": "Words"
+     }
+    ]
+   },
+   {
+    "kind": "source",
+    "spans": [
+     {
+      "text": "Events with a headline and a short story"
+     }
+    ],
+    "from": [
+     {
+      "text": "Written for Pastember from the sources linked on the story page, mostly Wikipedia"
+     }
+    ],
+    "licence": [
+     {
+      "text": "Ours, except any wording adapted from Wikipedia, which is under CC BY-SA 4.0"
+     }
+    ]
+   },
+   {
+    "kind": "source",
+    "spans": [
+     {
+      "text": "Other events marked “Text from Wikipedia”"
+     }
+    ],
+    "from": [
+     {
+      "text": "English Wikipedia, by its volunteer writers. Long entries are shortened on cards and notifications"
+     }
+    ],
+    "licence": [
+     {
+      "text": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+     }
+    ]
+   },
+   {
+    "kind": "source",
+    "spans": [
+     {
+      "text": "Some film, TV, music, game and ancient history entries"
+     }
+    ],
+    "from": [
+     {
+      "text": "Wikidata",
+      "url": "https://www.wikidata.org/"
+     }
+    ],
+    "licence": [
+     {
+      "text": "CC0 (free for any use)"
+     }
+    ]
+   },
+   {
+    "kind": "source",
+    "spans": [
+     {
+      "text": "Some football results"
+     }
+    ],
+    "from": [
+     {
+      "text": "International football results",
+      "url": "https://github.com/martj42/international_results"
+     },
+     {
+      "text": ", a public collection"
+     }
+    ],
+    "licence": [
+     {
+      "text": "CC0 (free for any use)"
+     }
+    ]
+   },
+   {
+    "kind": "text",
+    "spans": [
+     {
+      "text": "Each Wikipedia article’s “History” tab lists the people who wrote it."
+     }
+    ]
+   },
+   {
+    "kind": "heading",
+    "spans": [
+     {
+      "text": "Photos and historical pictures"
+     }
+    ]
+   },
+   {
+    "kind": "text",
+    "spans": [
+     {
+      "text": "The pictures inside the stories come from "
+     },
+     {
+      "text": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/"
+     },
+     {
+      "text": ". Under each one you’ll find its creator, its licence and a link to the original."
+     }
+    ]
+   },
+   {
+    "kind": "text",
+    "spans": [
+     {
+      "text": "We resize them, crop some of them and tone them lightly. Where a picture’s licence is “share alike” (CC BY-SA), our version is available under that same licence."
+     }
+    ]
+   },
+   {
+    "kind": "heading",
+    "spans": [
+     {
+      "text": "Drawings"
+     }
+    ]
+   },
+   {
+    "kind": "text",
+    "spans": [
+     {
+      "text": "The drawings on the front screens were made for Pastember with AI. They are illustrations, not historical evidence."
+     }
+    ]
+   },
+   {
+    "kind": "heading",
+    "spans": [
+     {
+      "text": "Lettering and software"
+     }
+    ]
+   },
+   {
+    "kind": "text",
+    "spans": [
+     {
+      "text": "The lettering is Libre Caslon Condensed and Schibsted Grotesk, both under the SIL Open Font License. The app is built with Expo, React Native and other open-source software. "
+     },
+     {
+      "text": "Full list of software licences",
+      "url": "app:licences"
+     }
+    ]
+   },
+   {
+    "kind": "heading",
+    "spans": [
+     {
+      "text": "No endorsement"
+     }
+    ]
+   },
+   {
+    "kind": "text",
+    "spans": [
+     {
+      "text": "Wikipedia, the Wikimedia Foundation, and the people and organisations credited here haven’t endorsed Pastember and aren’t connected with it."
+     }
+    ]
+   },
+   {
+    "kind": "heading",
+    "spans": [
+     {
+      "text": "Is a credit wrong or missing?"
+     }
+    ]
+   },
+   {
+    "kind": "text",
+    "spans": [
+     {
+      "text": "Email [support email] with the date and event. If something of yours shouldn’t be in the app, tell us and we’ll look into it promptly."
+     }
+    ]
+   }
+  ]
+ },
+ "making": {
+  "title": "How we make Pastember",
+  "draft": true,
+  "blocks": [
+   {
+    "kind": "text",
+    "spans": [
+     {
+      "text": "Last updated: [date of publication]"
+     }
+    ]
+   },
+   {
+    "kind": "text",
+    "spans": [
+     {
+      "text": "Pastember shows how the past shaped today. We make it with a lot of help from AI, and we want you to know where that help begins and ends."
+     }
+    ]
+   },
+   {
+    "kind": "heading",
+    "spans": [
+     {
+      "text": "What AI does"
+     }
+    ]
+   },
+   {
+    "kind": "text",
+    "spans": [
+     {
+      "text": "Pastember is AI-assisted. An AI assistant wrote the app’s code. It also searched for events, wrote our headlines and short stories, and made the drawings. A person decides what Pastember is for, how it should look and what doesn’t belong in it."
+     }
+    ]
+   },
+   {
+    "kind": "text",
+    "spans": [
+     {
+      "text": "The AI does its work before an event reaches your phone. The app doesn’t generate anything as you use it, and nothing you do in it is sent to an AI."
+     }
+    ]
+   },
+   {
+    "kind": "heading",
+    "spans": [
+     {
+      "text": "Where the facts come from"
+     }
+    ]
+   },
+   {
+    "kind": "text",
+    "spans": [
+     {
+      "text": "Most of our facts come from Wikipedia, and some come from Wikidata, its sister database. Every story page links to its source, so you can read more and judge for yourself."
+     }
+    ]
+   },
+   {
+    "kind": "heading",
+    "spans": [
+     {
+      "text": "What we check"
+     }
+    ]
+   },
+   {
+    "kind": "bullet",
+    "spans": [
+     {
+      "text": "Dates:",
+      "bold": true
+     },
+     {
+      "text": " we compared the dates of the events we wrote about with Wikipedia. Most haven’t been checked against a second, independent source."
+     }
+    ]
+   },
+   {
+    "kind": "bullet",
+    "spans": [
+     {
+      "text": "The link to today:",
+      "bold": true
+     },
+     {
+      "text": " for most headlines, we found a passage in Wikipedia that supports the main claim, though not always every detail."
+     }
+    ]
+   },
+   {
+    "kind": "bullet",
+    "spans": [
+     {
+      "text": "Text taken directly from Wikipedia or Wikidata:",
+      "bold": true
+     },
+     {
+      "text": " we haven’t checked these entries one by one. We left out those where we saw the two disagree about the date."
+     }
+    ]
+   },
+   {
+    "kind": "text",
+    "spans": [
+     {
+      "text": "The calendar changed over the centuries, so very old dates can differ from one source to another."
+     }
+    ]
+   },
+   {
+    "kind": "heading",
+    "spans": [
+     {
+      "text": "How we choose events"
+     }
+    ]
+   },
+   {
+    "kind": "text",
+    "spans": [
+     {
+      "text": "We look for variety, from politics and war to sport, music and inventions, and from many parts of the world. Our sources cover some places and periods better than others, and so do we."
+     }
+    ]
+   },
+   {
+    "kind": "text",
+    "spans": [
+     {
+      "text": "We tell painful history plainly and don’t joke about deaths. We use a word filter to leave out graphic entries, but it can miss things."
+     }
+    ]
+   },
+   {
+    "kind": "heading",
+    "spans": [
+     {
+      "text": "Pictures"
+     }
+    ]
+   },
+   {
+    "kind": "text",
+    "spans": [
+     {
+      "text": "The front screens are AI-made drawings. The pictures inside the stories are real photos, paintings and documents from Wikimedia Commons, with their creators credited. We don’t make fake photos of historical events."
+     }
+    ]
+   },
+   {
+    "kind": "heading",
+    "spans": [
+     {
+      "text": "Found a mistake?"
+     }
+    ]
+   },
+   {
+    "kind": "text",
+    "spans": [
+     {
+      "text": "Email [support email] with the date, the event and what’s wrong. A link to a good source helps. We’ll check it and correct confirmed mistakes in an update to the app."
+     }
+    ]
+   }
+  ]
+ }
+}

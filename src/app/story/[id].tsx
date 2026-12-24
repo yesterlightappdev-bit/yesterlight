@@ -1,7 +1,7 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { Image, Linking, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import Svg, { Path } from 'react-native-svg';
+import { Back } from '../../components/Back';
 import { Backdrop } from '../../components/Backdrop';
 import { Button } from '../../components/Button';
 import { PICTURES } from '../../data/pictures';
@@ -11,6 +11,7 @@ import { cardLines, slotsFor, whatHappened, yearText, type HistoryEvent } from '
 import { useSettings } from '../../lib/settings';
 import { FONT, INK, SOFT } from '../../lib/theme';
 
+const CC_BY_SA = 'https://creativecommons.org/licenses/by-sa/4.0/';
 const goBack = () => (router.canGoBack() ? router.back() : router.replace('/'));
 
 const dateText = (event: HistoryEvent) => {
@@ -31,7 +32,7 @@ export default function Story() {
     return (
       <View style={{ flex: 1, justifyContent: 'center', padding: 24, gap: 16 }}>
         <Text style={styles.body}>This story isn’t in the app any more.</Text>
-        <Button onPress={goBack} style={styles.back}><Text style={styles.sectionTitle}>Back to today</Text></Button>
+        <Button onPress={goBack} style={{ justifyContent: 'center' }}><Text style={styles.sectionTitle}>Back to today</Text></Button>
       </View>
     );
   }
@@ -88,8 +89,13 @@ export default function Story() {
                 <Text style={styles.link}>{name}</Text>
               </Button>
             ))}
-            {event.credit?.startsWith('CC BY-SA') ? (
-              <Text style={styles.credit}>Text from Wikipedia, shared under CC BY-SA 4.0.</Text>
+            {event.credit === 'Wikipedia' ? (
+              <Text style={styles.credit}>
+                Text from Wikipedia, shared under{' '}
+                <Text style={styles.creditLink} accessibilityRole="link" onPress={() => Linking.openURL(CC_BY_SA).catch(() => {})}>CC BY-SA 4.0</Text>.
+              </Text>
+            ) : event.credit === 'Wikidata' ? (
+              <Text style={styles.credit}>Text from Wikidata, free for any use (CC0).</Text>
             ) : null}
           </View>
 
@@ -106,9 +112,7 @@ export default function Story() {
           ) : null}
         </View>
       </ScrollView>
-      <Button onPress={goBack} label="Back to today" style={[styles.back, { backgroundColor: scene.chip, position: 'absolute', left: 16, top: insets.top + 12 }]}>
-        <Svg width={22} height={22} viewBox="0 0 24 24"><Path d="M15 5l-7 7 7 7" fill="none" stroke={INK} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" /></Svg>
-      </Button>
+      <Back onPress={goBack} label="Back to today" color={scene.chip} style={{ position: 'absolute', left: 16, top: insets.top + 12 }} />
     </View>
   );
 }
@@ -132,5 +136,4 @@ const styles = StyleSheet.create({
   other: { flexDirection: 'row', alignItems: 'center', gap: 16, borderRadius: 18, paddingHorizontal: 16, paddingVertical: 14 },
   otherYear: { fontFamily: FONT.display, fontSize: 26, lineHeight: 32 },
   otherTitle: { flex: 1, color: INK, fontFamily: FONT.medium, fontSize: 16, lineHeight: 21 },
-  back: { width: 48, height: 48, borderRadius: 24, alignItems: 'center', justifyContent: 'center' },
 });

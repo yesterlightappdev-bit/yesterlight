@@ -1,0 +1,8 @@
+{
+  "cli": { "appVersionSource": "local" },
+  "build": {
+    "simulator": { "ios": { "simulator": true }, "android": { "buildType": "apk" } },
+    "production": { "distribution": "store" }
+  },
+  "submit": { "production": {} }
+}
