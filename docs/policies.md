@@ -2,7 +2,7 @@
 
 Drafted Dec 23, 2026
 
-Four drafts to read and change. Nothing here is published, and square brackets mark details still to be decided.
+Five drafts to read and change. Nothing here is published, and square brackets mark details still to be decided.
 
 ## 1. Privacy policy
 
@@ -18,9 +18,9 @@ Pastember is published by \[publisher’s name\], \[publisher’s address\]. For
 
 The app saves these things on your phone, and only to make the app work:
 
-- **Your choices:** how often you want events, and whether to show them on your lock screen.
+- **Your choices:** your settings, such as whether to show events on your lock screen.
 - **Your favourites:** which stories you’ve saved.
-- **Your own dates:** any day and month you add, and the name you give it, such as “Mum’s birthday”. The app doesn’t ask for a year, and you can remove a date at any time.
+- **Your own dates:** any day and month you add, and the name you give it, such as “Mum’s birthday”. The app doesn’t ask for a year, and you can remove a date at any time. The name shows only inside the app, never in a notification or on a card you share.
 
 None of this is sent to us, and we can’t see it.
 
@@ -128,7 +128,7 @@ Pastember is built on work that other people have shared freely. Thank you to th
 
 ### Words
 
-The headlines and stories are written for Pastember. The facts come from the sources linked on each story page, mostly [Wikipedia](https://en.wikipedia.org/). Any wording that is still close to Wikipedia’s is available under its licence, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+The headlines and stories are written for Pastember. The facts come from the sources linked on each story page and on each step of “How we got here”, mostly [Wikipedia](https://en.wikipedia.org/). Any wording that is still close to Wikipedia’s is available under its licence, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 Each Wikipedia article’s “History” tab lists the people who wrote it.
 
@@ -140,7 +140,7 @@ We choose pictures listed there as public domain, or as free to use without cond
 
 ### Drawings
 
-The drawings on the front screens were made for Pastember with AI. They are illustrations, not historical evidence.
+The drawings on the front screens, in “How we got here” and on share cards were made for Pastember with AI. They are illustrations, not historical evidence.
 
 ### Lettering and software
 
@@ -177,7 +177,7 @@ We use AI for these checks too:
 - **Dates:** we compared the dates with Wikipedia. About half also match a second source. The rest rely on Wikipedia alone.
 - **The link to today:** we looked for a Wikipedia passage to support the main claim behind each headline. The passage may not cover every detail.
 - **People:** the AI read every story, looking for unfair or shaky claims about living people, and we reworded the ones that seemed risky.
-- **Wording:** we compared our stories with the Wikipedia articles they draw on, to check that they’re in our own words.
+- **Wording:** we compared our stories and “How we got here” with the Wikipedia articles they draw on, to check that they’re in our own words.
 
 No historian has reviewed the events, so mistakes can still get through.
 
@@ -204,11 +204,31 @@ Please email \[support email\] if:
 
 Tell us the date, the event and what you’d like us to do. A link to a good source helps if it’s about a fact.
 
-We aim to reply within \[7 days\]. If there’s real doubt about whether something is accurate, fair or ours to use, we’ll take it out while we look into it. Events are stored inside the app, so changes reach your phone with the next update.
+We aim to reply within \[7 days\]. If there’s real doubt about whether something is accurate, fair or ours to use, we’ll take it out while we look into it. Events are stored inside the app, so changes reach your phone with the next update. Our Corrections page lists the mistakes we’ve fixed.
+
+## 5. Corrections
+
+**Pastember corrections.** Last updated: \[date of publication\]
+
+We’ll get some things wrong. When we do, we fix them and say so here, with the newest first.
+
+### What we list
+
+We list any fix to a fact, date, picture or credit that could have misled someone. Each entry gives the event, what was wrong, what it says now and the date we fixed it. We don’t list small spelling or layout fixes.
+
+We won’t name the person who told us. If we remove something to protect someone’s privacy or rights, we’ll say that we removed it, without repeating the details.
+
+### Corrections so far
+
+None yet.
+
+### Seen a mistake?
+
+Email \[support email\] with the date, the event and what looks wrong. Fixes reach your phone with the next app update, so this page may show one before your app does.
 
 ## Before these are published
 
-This section is a to-do list, not part of the four documents.
+This section is a to-do list, not part of the five documents.
 
 ### Details to decide
 
@@ -227,11 +247,20 @@ This section is a to-do list, not part of the four documents.
 - [x] Link the words “CC BY-SA 4.0” to the licence on story pages with Wikipedia text.
 - [x] Label the 816 Wikidata entries as Wikidata. They are marked “Wikipedia” now.
 - [x] Add the list of font and software licences.
-- [ ] Test the finished iPhone and Android apps to confirm they send nothing. The privacy policy is based on reading the code on 23 December 2026, not on a test. The parts on favourites, your own dates and share cards rest on a description of those features and still need checking against their code.
+- [ ] Test the finished iPhone and Android apps to confirm they send nothing. The privacy policy is based on reading the code on 23 and 24 December 2026, not on a test.
 
 * [ ] Take out the 4,023 unchecked extra events and the “Every hour” choice. These drafts describe the app without them.
 * [ ] Take out photos under Creative Commons “BY” and “BY-SA” licences. The credits page describes the app without them.
 * [ ] Add a “Report a problem” link once the support email exists.
+
+### Wording to swap in once it’s true
+
+Pastember will launch with one event a day. These lines go on the “How we make Pastember” page only when the work behind them is finished.
+
+- [ ] **When you’ve read every event:** “A person read every event before launch, and chose whether to keep, change or cut it.”
+- [ ] **When every date has a good second source:** “We checked every date against at least two sources.” This replaces the lines saying about half match a second source and the rest rely on Wikipedia alone.
+- [ ] **When events are replaced or reworded:** compare the new wording with its sources again.
+- [ ] **When the Corrections page is online:** link to it from the app, and add each fix as it happens.
 
 ### Legal questions we’ve designed around
 

@@ -1,6 +1,9 @@
 """Builds src/data/events.json, the event list that ships inside the app.
 
-  python3 tools/build_events.py STARTER_EVENTS.json [ARCHIVE_SHORTLIST.json]
+  python3 tools/build_events.py STARTER_EVENTS.json [--picks PICKS.json] [--archive ARCHIVE_SHORTLIST.json]
+
+The app shows one event a day. PICKS says which: {"MM-DD": "event id"}. The other events stay in the source files and
+out of the app. Without PICKS everything is built in, and the first event of each day is the one that shows.
 
 Order within a day decides what the app shows first:
   1. tools/featured.json   full stories with a figure and named sources
@@ -9,17 +12,21 @@ Order within a day decides what the app shows first:
                            the rest show only what happened
   4. ARCHIVE_SHORTLIST     plain text from Wikipedia (CC BY-SA 4.0), Wikidata (CC0) and a list of football results (CC0),
                            no link to today yet. LEFT OUT of the app since 24 December 2026, because nobody has read these
-                           entries one by one. To bring them back, name the file, and restore the "Every hour" pace that
-                           needed them (git history of src/lib/schedule.ts)
+                           entries one by one. To bring them back, name the file
 
 tools/drawn.json says which STARTER_EVENTS have a drawing of their own (src/lib/drawings). Within a day those come first.
 """
-import json, pathlib, re, sys
+import argparse, json, pathlib, re
 
 import written
 
 root = pathlib.Path(__file__).resolve().parent.parent
-starter, archive = (json.load(open(p, encoding="utf-8")) if p else [] for p in (sys.argv[1], *sys.argv[2:3], None)[:2])
+args = argparse.ArgumentParser()
+args.add_argument("starter")
+args.add_argument("--picks")
+args.add_argument("--archive")
+args = args.parse_args()
+starter, picks, archive = (json.load(open(p, encoding="utf-8")) if p else [] for p in (args.starter, args.picks, args.archive))
 events = json.load(open(root / "tools/featured.json", encoding="utf-8")) + written.events()
 taken = {(e["date"], e["year"]) for e in events}
 
@@ -75,6 +82,13 @@ for e in archive:
     else:
         out["sources"] = [[e["source"], e["url"]]]
     events.append(out)
+
+if picks:
+    known = {e["id"]: e for e in events}
+    for date, id in picks.items():
+        assert id in known, f"{date}: {id} is not an event in the app"
+        assert known[id]["date"] == date, f"{id} is not on {date}"
+    events = [known[id] for id in picks.values()]
 
 days = {}
 for e in events:

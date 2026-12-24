@@ -2,11 +2,8 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import { AppState } from 'react-native';
 import { askPermission, isAllowed, reschedule } from './notifications';
-import { PACES, type Pace } from './schedule';
 
 type Settings = {
-  pace: Pace;
-  setPace: (pace: Pace) => void;
   lockScreen: boolean;
   /** Resolves to false when the phone's own settings block notifications. */
   setLockScreen: (on: boolean) => Promise<boolean>;
@@ -17,18 +14,16 @@ const KEY = 'settings-v1';
 const Context = createContext<Settings | null>(null);
 
 export function SettingsProvider({ children }: { children: ReactNode }) {
-  const [pace, setPaceState] = useState<Pace>('three');
   const [lockScreen, setLockScreenState] = useState(false);
   const [now, setNow] = useState(() => new Date());
   const [ready, setReady] = useState(false);
-  const latest = useRef({ pace, lockScreen });
-  latest.current = { pace, lockScreen };
+  const latest = useRef(lockScreen);
+  latest.current = lockScreen;
 
   useEffect(() => {
     (async () => {
       try {
         const saved = JSON.parse((await AsyncStorage.getItem(KEY)) ?? '{}');
-        if (PACES.some((p) => p.id === saved.pace)) setPaceState(saved.pace);
         if (saved.lockScreen === true) setLockScreenState(await isAllowed());
       } catch {
         // Unreadable settings: carry on with the defaults.
@@ -39,9 +34,9 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (!ready) return;
-    AsyncStorage.setItem(KEY, JSON.stringify({ pace, lockScreen })).catch(() => {});
-    reschedule(pace, lockScreen).catch(() => {});
-  }, [ready, pace, lockScreen]);
+    AsyncStorage.setItem(KEY, JSON.stringify({ lockScreen })).catch(() => {});
+    reschedule(lockScreen).catch(() => {});
+  }, [ready, lockScreen]);
 
   // Coming back to the app moves the clock on and tops up the waiting notifications.
   useEffect(() => {
@@ -49,7 +44,7 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
     const sub = AppState.addEventListener('change', (state) => {
       if (state !== 'active') return;
       setNow(new Date());
-      if (latest.current.lockScreen) reschedule(latest.current.pace, true).catch(() => {});
+      if (latest.current) reschedule(true).catch(() => {});
     });
     return () => {
       clearInterval(timer);
@@ -65,7 +60,7 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
 
   if (!ready) return null;
   return (
-    <Context.Provider value={{ pace, setPace: setPaceState, lockScreen, setLockScreen, now }}>{children}</Context.Provider>
+    <Context.Provider value={{ lockScreen, setLockScreen, now }}>{children}</Context.Provider>
   );
 }
 

@@ -1,6 +1,4 @@
-// Which event shows when. No React or Expo in here, so it can be tested on its own.
-
-export type Pace = 'one' | 'three';
+// Which event shows when: one a day, at eight in the morning. No React or Expo in here, so it can be tested on its own.
 
 export type HistoryEvent = {
   id: string;
@@ -22,47 +20,27 @@ export type HistoryEvent = {
 export type EventsByDay = Record<string, HistoryEvent[]>;
 export type Slot = { at: Date; event: HistoryEvent };
 
-export const PACES: { id: Pace; name: string; note: string }[] = [
-  { id: 'one', name: 'One a day', note: 'One event, there from morning to night' },
-  { id: 'three', name: 'Three a day', note: 'Morning, lunchtime and evening' },
-];
-
-const HOURS: Record<Pace, number[]> = {
-  one: [8],
-  three: [8, 13, 18],
-};
+const HOUR = 8;
 
 const two = (n: number) => String(n).padStart(2, '0');
 export const dayKey = (d: Date) => `${two(d.getMonth() + 1)}-${two(d.getDate())}`;
-export const clock = (d: Date) => `${d.getHours()}:${two(d.getMinutes())}`;
 export const yearText = (year: number) => (year < 0 ? `${-year} BC` : year < 1000 ? `AD ${year}` : String(year));
 
-/** The day's slots in order. A day with too few events stops early instead of repeating. */
-export function slotsFor(day: Date, pace: Pace, events: EventsByDay): Slot[] {
-  const list = events[dayKey(day)] ?? [];
-  return HOURS[pace].slice(0, list.length).map((hour, i) => ({
-    at: new Date(day.getFullYear(), day.getMonth(), day.getDate(), hour),
-    event: list[i],
-  }));
+/** The event for a day. Each day has one; if the list ever holds more, the first is the one. */
+export function slotFor(day: Date, events: EventsByDay): Slot {
+  return { at: new Date(day.getFullYear(), day.getMonth(), day.getDate(), HOUR), event: events[dayKey(day)][0] };
 }
 
-/** Index of the slot showing now. Before the first one, that is the first. */
-export function currentIndex(slots: Slot[], now: Date): number {
-  let index = 0;
-  slots.forEach((slot, i) => {
-    if (slot.at <= now) index = i;
-  });
-  return index;
-}
+const daysFrom = (now: Date, n: number) => new Date(now.getFullYear(), now.getMonth(), now.getDate() + n);
 
-/** The next `count` slots after now, across as many days as it takes. */
-export function upcoming(now: Date, pace: Pace, events: EventsByDay, count: number): Slot[] {
-  const out: Slot[] = [];
-  for (let n = 0; out.length < count && n < 366; n++) {
-    const day = new Date(now.getFullYear(), now.getMonth(), now.getDate() + n);
-    out.push(...slotsFor(day, pace, events).filter((slot) => slot.at > now));
-  }
-  return out.slice(0, count);
+/** The past `count` days, oldest first, ending with today. */
+export const lastDays = (now: Date, events: EventsByDay, count: number): Slot[] =>
+  Array.from({ length: count }, (_, i) => slotFor(daysFrom(now, i - count + 1), events));
+
+/** The next `count` events still to come. */
+export function upcoming(now: Date, events: EventsByDay, count: number): Slot[] {
+  const first = slotFor(now, events).at > now ? 0 : 1;
+  return Array.from({ length: count }, (_, i) => slotFor(daysFrom(now, first + i), events));
 }
 
 /** What happened, in one line. Wikipedia text has no title, so its opening words stand in. */

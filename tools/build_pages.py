@@ -2,16 +2,17 @@
 
   python3 tools/build_pages.py
 
-docs/policies.md is the Markdown export of the policies document. Its first four "##" sections become the pages; the
+docs/policies.md is the Markdown export of the policies document. Its first five "##" sections become pages; the
 to-do list after them stays out. Square brackets mark details still to be decided, and the app shows a draft notice
 while any are left.
 """
 import json, pathlib, re
 
 root = pathlib.Path(__file__).resolve().parent.parent
-PAGES = {"Privacy policy": "privacy", "Terms of use": "terms", "Sources and credits": "credits", "How we make Pastember": "making"}
+PAGES = {"Privacy policy": "privacy", "Terms of use": "terms", "Sources and credits": "credits", "How we make Pastember": "making", "Corrections": "corrections"}
 # Words that open another page of the app.
 INSIDE = {"[Link to the full list of software licences]": ("Full list of software licences", "app:licences"),
+          "Our Corrections page": ("Our Corrections page", "app:corrections"),
           "“How we make Pastember” page": ("“How we make Pastember” page", "app:making")}
 
 

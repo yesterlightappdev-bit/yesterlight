@@ -2,7 +2,6 @@
  {
   "id": "transistor-to-phone",
   "title": "From a lab bench to your phone",
-  "start_event": "12-23_1947_transistor",
   "steps": [
    {
     "when": "1947",
@@ -100,7 +99,6 @@
  {
   "id": "sputnik-to-phone-map",
   "title": "From Sputnik to the map on your phone",
-  "start_event": "10-04_1957_sputnik-beeps-its-way-into-orb",
   "steps": [
    {
     "when": "1957",
@@ -202,7 +200,6 @@
  {
   "id": "radar-to-microwave",
   "title": "From radar to your microwave",
-  "start_event": "02-26_1935_radio-waves-are-used-to-detect",
   "steps": [
    {
     "when": "1935",
@@ -311,7 +308,6 @@
  {
   "id": "railway-to-clock",
   "title": "From steam trains to your phone’s clock",
-  "start_event": "09-27_1825_the-first-public-steam-railway",
   "steps": [
    {
     "when": "1825",
@@ -419,7 +415,6 @@
  {
   "id": "aztec-market-to-pizza",
   "title": "From an Aztec market to your pizza",
-  "start_event": "11-08_1519_cortés-meets-the-aztec-ruler-m",
   "steps": [
    {
     "when": "1519",
@@ -544,7 +539,6 @@
  {
   "id": "volcano-to-monster",
   "title": "From a volcano to a movie monster",
-  "start_event": "04-10_1815_mount-tambora-erupts-and-cools",
   "steps": [
    {
     "when": "1815",
@@ -642,7 +636,6 @@
  {
   "id": "pub-to-world-cup",
   "title": "From a London pub to the World Cup",
-  "start_event": "10-26_1863_football-gets-its-rulebook",
   "steps": [
    {
     "when": "1863",
@@ -731,7 +724,6 @@
  {
   "id": "caesar-to-calendar",
   "title": "From Julius Caesar to your calendar",
-  "start_event": "07-12_-100_julius-caesar-is-born",
   "steps": [
    {
     "when": "46 BC",
@@ -828,7 +820,6 @@
  {
   "id": "phonograph-to-streaming",
   "title": "From a nursery rhyme to your playlist",
-  "start_event": "02-19_1878_thomas-edison-patents-the-phon",
   "steps": [
    {
     "when": "1878",
@@ -958,7 +949,6 @@
  {
   "id": "mould-to-medicine",
   "title": "From a mouldy dish to your medicine",
-  "start_event": "09-28_1928_alexander-fleming-spots-a-moul",
   "steps": [
    {
     "when": "1928",

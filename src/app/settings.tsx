@@ -4,22 +4,20 @@ import { Linking, ScrollView, StyleSheet, Switch, Text, View } from 'react-nativ
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Button } from '../components/Button';
 import { Wordmark } from '../components/Logo';
-import { tick } from '../lib/feel';
 import { EVENTS } from '../lib/events';
 import { sendTest } from '../lib/notifications';
 import { PAGE_NAMES, PAGES } from '../lib/pages';
 import { sceneFor } from '../lib/scenes';
-import { currentIndex, PACES, slotsFor } from '../lib/schedule';
+import { slotFor } from '../lib/schedule';
 import { useSettings } from '../lib/settings';
 import { FONT, INK, SOFT } from '../lib/theme';
 
-export default function PaceScreen() {
-  const { pace, setPace, lockScreen, setLockScreen, now } = useSettings();
+export default function SettingsScreen() {
+  const { lockScreen, setLockScreen, now } = useSettings();
   const insets = useSafeAreaInsets();
   const [blocked, setBlocked] = useState(false);
   const [sent, setSent] = useState(false);
-  const slots = slotsFor(now, pace, EVENTS);
-  const event = slots[currentIndex(slots, now)].event;
+  const { event } = slotFor(now, EVENTS);
   const scene = sceneFor(event);
 
   return (
@@ -30,12 +28,12 @@ export default function PaceScreen() {
 
       <View style={[styles.row, { backgroundColor: scene.chip }]}>
         <View style={{ flex: 1 }}>
-          <Text style={styles.name}>Show events there</Text>
-          <Text style={styles.note}>They arrive as quiet notifications</Text>
+          <Text style={styles.name}>Show the day’s event</Text>
+          <Text style={styles.note}>It arrives at 8:00 as a quiet notification</Text>
         </View>
         <Switch
           value={lockScreen}
-          accessibilityLabel="Show events on the lock screen"
+          accessibilityLabel="Show the day’s event on the lock screen"
           onValueChange={async (on) => setBlocked(!(await setLockScreen(on)))}
           trackColor={{ true: scene.tint, false: '#8a8792' }}
         />
@@ -51,20 +49,6 @@ export default function PaceScreen() {
           <Text style={styles.name}>{sent ? 'On its way. Lock your phone now' : 'Send one in 10 seconds'}</Text>
         </Button>
       ) : null}
-
-      <Text style={[styles.heading, { marginTop: 18 }]} accessibilityRole="header">How often?</Text>
-      {PACES.map((p) => {
-        const on = p.id === pace;
-        const ink = on ? scene.ground : INK;
-        return (
-          <Button key={p.id} selected={on} onPress={() => { setPace(p.id); tick(); }} style={[styles.row, { backgroundColor: on ? scene.tint : scene.chip }]}>
-            <View style={{ flex: 1 }}>
-              <Text style={[styles.name, { color: ink }]}>{p.name}</Text>
-              <Text style={[styles.note, { color: ink }]}>{p.note}</Text>
-            </View>
-          </Button>
-        );
-      })}
 
       <Button onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))} style={[styles.outline, { marginTop: 10 }]}>
         <Text style={styles.name}>Done</Text>

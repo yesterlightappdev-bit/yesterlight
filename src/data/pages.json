@@ -59,7 +59,7 @@
       "bold": true
      },
      {
-      "text": " how often you want events, and whether to show them on your lock screen."
+      "text": " your settings, such as whether to show events on your lock screen."
      }
     ]
    },
@@ -83,7 +83,7 @@
       "bold": true
      },
      {
-      "text": " any day and month you add, and the name you give it, such as “Mum’s birthday”. The app doesn’t ask for a year, and you can remove a date at any time."
+      "text": " any day and month you add, and the name you give it, such as “Mum’s birthday”. The app doesn’t ask for a year, and you can remove a date at any time. The name shows only inside the app, never in a notification or on a card you share."
      }
     ]
    },
@@ -559,7 +559,7 @@
     "kind": "text",
     "spans": [
      {
-      "text": "The headlines and stories are written for Pastember. The facts come from the sources linked on each story page, mostly "
+      "text": "The headlines and stories are written for Pastember. The facts come from the sources linked on each story page and on each step of “How we got here”, mostly "
      },
      {
       "text": "Wikipedia",
@@ -628,7 +628,7 @@
     "kind": "text",
     "spans": [
      {
-      "text": "The drawings on the front screens were made for Pastember with AI. They are illustrations, not historical evidence."
+      "text": "The drawings on the front screens, in “How we got here” and on share cards were made for Pastember with AI. They are illustrations, not historical evidence."
      }
     ]
    },
@@ -806,7 +806,7 @@
       "bold": true
      },
      {
-      "text": " we compared our stories with the Wikipedia articles they draw on, to check that they’re in our own words."
+      "text": " we compared our stories and “How we got here” with the Wikipedia articles they draw on, to check that they’re in our own words."
      }
     ]
    },
@@ -926,7 +926,92 @@
     "kind": "text",
     "spans": [
      {
-      "text": "We aim to reply within [7 days]. If there’s real doubt about whether something is accurate, fair or ours to use, we’ll take it out while we look into it. Events are stored inside the app, so changes reach your phone with the next update."
+      "text": "We aim to reply within [7 days]. If there’s real doubt about whether something is accurate, fair or ours to use, we’ll take it out while we look into it. Events are stored inside the app, so changes reach your phone with the next update. "
+     },
+     {
+      "text": "Our Corrections page",
+      "url": "app:corrections"
+     },
+     {
+      "text": " lists the mistakes we’ve fixed."
+     }
+    ]
+   }
+  ]
+ },
+ "corrections": {
+  "title": "Corrections",
+  "draft": true,
+  "blocks": [
+   {
+    "kind": "text",
+    "spans": [
+     {
+      "text": "Last updated: [date of publication]"
+     }
+    ]
+   },
+   {
+    "kind": "text",
+    "spans": [
+     {
+      "text": "We’ll get some things wrong. When we do, we fix them and say so here, with the newest first."
+     }
+    ]
+   },
+   {
+    "kind": "heading",
+    "spans": [
+     {
+      "text": "What we list"
+     }
+    ]
+   },
+   {
+    "kind": "text",
+    "spans": [
+     {
+      "text": "We list any fix to a fact, date, picture or credit that could have misled someone. Each entry gives the event, what was wrong, what it says now and the date we fixed it. We don’t list small spelling or layout fixes."
+     }
+    ]
+   },
+   {
+    "kind": "text",
+    "spans": [
+     {
+      "text": "We won’t name the person who told us. If we remove something to protect someone’s privacy or rights, we’ll say that we removed it, without repeating the details."
+     }
+    ]
+   },
+   {
+    "kind": "heading",
+    "spans": [
+     {
+      "text": "Corrections so far"
+     }
+    ]
+   },
+   {
+    "kind": "text",
+    "spans": [
+     {
+      "text": "None yet."
+     }
+    ]
+   },
+   {
+    "kind": "heading",
+    "spans": [
+     {
+      "text": "Seen a mistake?"
+     }
+    ]
+   },
+   {
+    "kind": "text",
+    "spans": [
+     {
+      "text": "Email [support email] with the date, the event and what looks wrong. Fixes reach your phone with the next app update, so this page may show one before your app does."
      }
     ]
    }

@@ -15,7 +15,7 @@ If the iPhone says "The request timed out", it can't reach the PC over the Wi-Fi
 
 | | iPhone, free (Expo Go) | iPhone, paid Apple membership | Android |
 |---|---|---|---|
-| Today's card, stories, pace | Yes | Yes | Yes |
+| Today's card, stories | Yes | Yes | Yes |
 | Share cards, your own dates, saved stories, "How we got here" | Yes | Yes | Yes |
 | Lock screen notifications | Yes | Yes | Yes |
 | Lock screen widget | No | Yes, not built yet | No |
@@ -24,22 +24,22 @@ If the iPhone says "The request timed out", it can't reach the PC over the Wi-Fi
 ## Where things are
 
 - `app.json`: the app's name (`name`, `slug`, `scheme`). `package.json` has its own copy, which users never see.
-- `src/app`: the screens. `src/lib/schedule.ts` decides which event shows when.
+- `src/app`: the screens. `src/lib/schedule.ts` decides which event shows when: one a day since 24 December 2026.
 - `src/lib/drawings`: the drawings made for one event each, named by date and year. `src/lib/draw.ts` has the parts and colour schemes they share. `src/lib/scenes.ts` adds the ones for 23 December to 6 January and one for each category, which is what an event without its own drawing gets.
 - `src/components/EventCard.tsx`: the front screen. The card and its story are one scrolling page that stops at both, which is why the story follows the finger. Every other page is a sheet that comes up from the bottom.
 - `src/lib/shelf.tsx`: saved stories and the person's own dates, kept on the phone. The privacy policy describes both, so change them together.
 - `src/app/share/[id].tsx`: makes the share card, 1080 x 1920. It uses the drawings and never the photos.
-- `src/lib/notifications.ts`: iOS allows 64 waiting notifications, so the app queues 60 and tops them up each time it's opened. That lasts 60 days at one a day and 20 days at three a day.
+- `src/lib/notifications.ts`: iOS allows 64 waiting notifications, so the app queues 60 and tops them up each time it's opened. That lasts 60 days.
 - `src/data`, `assets/pictures`: all built by the scripts below, so don't edit them by hand.
 
 ## Changing the content
 
 | What | Change this | Then run |
 |---|---|---|
-| Events | the events file; `tools/featured.json` and `tools/written.py` for 23 December to 6 January; `tools/drawn.json` when an event gets its own drawing | `python3 tools/build_events.py STARTER_EVENTS.json` |
+| Events | the events file; `tools/featured.json` and `tools/written.py` for 23 December to 6 January; `tools/drawn.json` when an event gets its own drawing | `python3 tools/build_events.py STARTER_EVENTS.json --picks LAUNCH_PICKS.json` |
 | "How we got here" chains | the chains file; `src/lib/drawings/chains.ts` for their drawings | `python3 tools/build_chains.py CHAINS.json`, after the events |
 | Photos | the pictures folder with `pictures.json` | `python3 tools/build_pictures.py PICTURES_DIR` (needs Pillow) |
-| Privacy, terms, credits, "How we make Pastember" | `docs/policies.md`, exported from the policies document | `python3 tools/build_pages.py` |
+| Privacy, terms, credits, "How we make Pastember", corrections | `docs/policies.md`, exported from the policies document | `python3 tools/build_pages.py` |
 | List of software licences | nothing: rerun it when packages change | `node tools/build_licences.mjs`; its first lines say how |
 
 ## Checks

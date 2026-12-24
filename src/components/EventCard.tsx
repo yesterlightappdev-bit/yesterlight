@@ -29,7 +29,6 @@ type Props = {
   across: Animated.Value;
   index: number;
   active: boolean;
-  except: string[];
   onOpen: (open: boolean) => void;
   ref?: Ref<CardHandle>;
 };
@@ -38,7 +37,7 @@ type Props = {
  * One event filling the screen, with its story waiting below the edge. The card and the story are a single scrolling
  * page, so the story follows the finger all the way up, and all the way back down again.
  */
-export const EventCard = memo(function EventCard({ event, width, height, inset, pull, across, index, active, except, onOpen, ref }: Props) {
+export const EventCard = memo(function EventCard({ event, width, height, inset, pull, across, index, active, onOpen, ref }: Props) {
   const scene = sceneFor(event);
   const { headline, support } = cardLines(event);
   const small = height < 740;
@@ -138,7 +137,7 @@ export const EventCard = memo(function EventCard({ event, width, height, inset, 
             opacity: pull.interpolate({ inputRange: [0, 45, rise * 0.85], outputRange: [0, 0, 1], extrapolate: 'clamp' }),
             transform: [{ translateY: pull.interpolate({ inputRange: [0, rise], outputRange: [still ? 0 : 60, 0], extrapolate: 'clamp' }) }],
           }}>
-          <StoryBody event={event} except={except} />
+          <StoryBody event={event} />
           {/* Always long enough to open fully, and never bare below the end. */}
           <View style={{ height: inset + 40, backgroundColor: scene.ground }} />
           <View style={{ position: 'absolute', left: 0, right: 0, top: '100%', height, backgroundColor: scene.ground }} />

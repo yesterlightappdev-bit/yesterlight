@@ -8,7 +8,7 @@ import { Button } from '../../components/Button';
 import { Drawing, Fade } from '../../components/Drawing';
 import { Icon } from '../../components/Icon';
 import { openStory } from '../../components/Tile';
-import { findChain, type Step } from '../../lib/chains';
+import { findChain, pictureOf, type Step } from '../../lib/chains';
 import { findEvent } from '../../lib/events';
 import { NATIVE, tick, useReducedMotion, useSheetTop } from '../../lib/feel';
 import { sceneFor } from '../../lib/scenes';
@@ -73,7 +73,7 @@ export default function ChainScreen() {
 function StepPage({ step, index, height, scroll, bottom, title, last }: { step: Step; index: number; height: number; scroll: Animated.Value; bottom: number; title?: string; last: boolean }) {
   const still = useReducedMotion();
   const event = step.event_id ? findEvent(step.event_id) : undefined;
-  const pictured = event ?? (step.scene ? { scene: step.scene, category: '', year: 0 } : undefined);
+  const pictured = pictureOf(step);
   const scene = pictured ? sceneFor(pictured) : { ground: PAGE.ground, chip: PAGE.chip, tint: PAGE.tint };
   const near = [(index - 1) * height, index * height, (index + 1) * height];
   const drift = still ? 0 : height * 0.3;

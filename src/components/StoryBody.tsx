@@ -4,7 +4,6 @@ import { Animated, Image, Linking, StyleSheet, Text, View } from 'react-native';
 import { PICTURES } from '../data/pictures';
 import { dateName } from '../lib/calendar';
 import { chainsWith } from '../lib/chains';
-import { EVENTS } from '../lib/events';
 import { bump, NATIVE } from '../lib/feel';
 import { sceneFor } from '../lib/scenes';
 import { whatHappened, yearText, type HistoryEvent } from '../lib/schedule';
@@ -12,9 +11,7 @@ import { useShelf } from '../lib/shelf';
 import { SUPPORT_EMAIL } from '../lib/support';
 import { FONT, INK, SOFT } from '../lib/theme';
 import { Button } from './Button';
-import { Crop } from './Drawing';
 import { Icon } from './Icon';
-import { openStory } from './Tile';
 
 const CC_BY_SA = 'https://creativecommons.org/licenses/by-sa/4.0/';
 const dateText = (event: HistoryEvent) => `${dateName(event.date)} ${yearText(event.year)}`;
@@ -22,11 +19,10 @@ const reportUrl = (event: HistoryEvent) =>
   `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(`Pastember: ${dateText(event)}, ${whatHappened(event)}`)}`;
 const open = (url: string) => Linking.openURL(url).catch(() => {});
 
-/** Everything under the headline. `except` are the events that are already one swipe away. */
-export function StoryBody({ event, except = [] }: { event: HistoryEvent; except?: string[] }) {
+/** Everything under the headline. */
+export function StoryBody({ event }: { event: HistoryEvent }) {
   const scene = sceneFor(event);
   const photo = PICTURES[event.id];
-  const others = (EVENTS[event.date] ?? []).filter((e) => e.id !== event.id && !except.includes(e.id));
 
   return (
     <View style={{ backgroundColor: scene.ground }}>
@@ -77,21 +73,6 @@ export function StoryBody({ event, except = [] }: { event: HistoryEvent; except?
           </Button>
         </View>
       ))}
-
-      {others.length ? (
-        <View style={[styles.block, { paddingTop: 28, gap: 10 }]}>
-          <Text style={styles.sectionTitle}>Also on this day</Text>
-          {others.map((other) => (
-            <Button key={other.id} onPress={() => openStory(other.id)} style={[styles.other, { backgroundColor: scene.chip }]}>
-              <Crop event={other} width={76} height={92} from={190} />
-              <View style={{ flex: 1, paddingVertical: 12 }}>
-                <Text style={[styles.otherYear, { color: scene.tint }]}>{yearText(other.year)}</Text>
-                <Text style={styles.otherTitle}>{whatHappened(other, 80)}</Text>
-              </View>
-            </Button>
-          ))}
-        </View>
-      ) : null}
 
       <View style={[styles.block, { paddingTop: 26 }]}>
         <Text style={styles.sectionTitle}>{event.sources.length > 1 ? 'Sources' : 'Source'}</Text>
@@ -160,7 +141,4 @@ const styles = StyleSheet.create({
   chain: { flexDirection: 'row', alignItems: 'center', gap: 12, borderRadius: 20, paddingHorizontal: 20, paddingVertical: 18 },
   chainKicker: { color: SOFT, fontFamily: FONT.medium, fontSize: 15, lineHeight: 21 },
   chainTitle: { color: INK, fontFamily: FONT.display, fontSize: 24, lineHeight: 29 },
-  other: { flexDirection: 'row', alignItems: 'center', gap: 14, borderRadius: 18, overflow: 'hidden', paddingRight: 14 },
-  otherYear: { fontFamily: FONT.display, fontSize: 21, lineHeight: 26 },
-  otherTitle: { color: INK, fontFamily: FONT.medium, fontSize: 16, lineHeight: 21 },
 });

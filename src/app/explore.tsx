@@ -6,7 +6,7 @@ import { Icon } from '../components/Icon';
 import { PageFrame } from '../components/PageFrame';
 import { Tile } from '../components/Tile';
 import { dateName, daysUntil, untilText } from '../lib/calendar';
-import { CHAINS } from '../lib/chains';
+import { CHAINS, pictureOf } from '../lib/chains';
 import { findEvent } from '../lib/events';
 import { sceneFor } from '../lib/scenes';
 import type { HistoryEvent } from '../lib/schedule';
@@ -36,7 +36,7 @@ export default function Explore() {
               </View>
               <ScrollView horizontal showsHorizontalScrollIndicator={false} snapToInterval={230 + 12} decelerationRate="fast" contentContainerStyle={{ paddingHorizontal: EDGE, gap: 12 }}>
                 {CHAINS.map((chain) => {
-                  const start = findEvent(chain.start_event);
+                  const start = pictureOf(chain.steps[0]);
                   const ground = start ? sceneFor(start).ground : PAGE.chip;
                   return (
                     <Button key={chain.id} onPress={() => router.push({ pathname: '/chain/[id]', params: { id: chain.id } })} style={[styles.chain, { backgroundColor: ground }]}>

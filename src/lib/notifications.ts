@@ -2,7 +2,7 @@ import * as Notifications from 'expo-notifications';
 import { useEffect, useRef } from 'react';
 import { Platform } from 'react-native';
 import { EVENTS } from './events';
-import { cardLines, upcoming, whatHappened, yearText, type HistoryEvent, type Pace } from './schedule.ts';
+import { cardLines, upcoming, whatHappened, yearText, type HistoryEvent } from './schedule.ts';
 
 // iOS keeps at most 64 waiting notifications per app. A few are left spare for the test one.
 const MAX_WAITING = 60;
@@ -45,13 +45,13 @@ export async function isAllowed(): Promise<boolean> {
 // Runs one at a time, so two quick changes can't leave a mix of both schedules behind.
 let queue: Promise<void> = Promise.resolve();
 
-/** Replaces everything waiting with the next events at this pace, or with nothing when off. */
-export function reschedule(pace: Pace, on: boolean): Promise<void> {
+/** Replaces everything waiting with the next 60 days' events, or with nothing when off. */
+export function reschedule(on: boolean): Promise<void> {
   const run = async () => {
     if (!supported) return;
     await Notifications.cancelAllScheduledNotificationsAsync();
     if (!on || !(await isAllowed())) return;
-    for (const slot of upcoming(new Date(), pace, EVENTS, MAX_WAITING)) {
+    for (const slot of upcoming(new Date(), EVENTS, MAX_WAITING)) {
       await Notifications.scheduleNotificationAsync({
         content: contentFor(slot.event),
         trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: slot.at },
