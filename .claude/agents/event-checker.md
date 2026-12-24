@@ -19,13 +19,13 @@ Fix what it reports by doing the missing work or by lowering the result. Never i
 Split the title, headline (`lead`), `story`, `today` and `place` into separate claims: each date, number, name, place, cause, "first", "only", "still" and "because of". Check every one. Include what the wording implies as well as what it says.
 
 - **Independence.** A claim is `confirmed` only when two sources you opened agree and neither copied the other. Wikipedia and sites that repeat it (day-in-history lists, trivia sites, fan wikis, AI-written pages, answer boxes) together count as one source at most. Two articles from one news agency story count as one. Look for the same odd wording or the same mistake as a sign of copying.
-- **Best sources first:** the original document, the organisation itself, museums, national archives, universities, official bodies, Britannica, newspapers from the time, books by historians. Then good modern journalism.
+- **Best sources first:** the original document, the organisation itself, museums, national archives, universities, official bodies, Britannica, newspapers from the time, books by historians. Then good modern journalism. Content sites, listicles, company blogs and answer pages (HackerNoon, How-To Geek, Mental Floss and the like) may support a claim but must not be one of the two sources that confirm a title, headline or date.
 - **Recheck.** Once you think a claim is right, search once more for the opposite: "myth", "actually", "disputed", another date, an earlier "first". Do this for every headline, date and superlative. Popular stories are where the errors are.
 - **Dates.** Check the day itself, not only the year. Watch for old and new calendars, time zones, announced versus happened, signed versus in force, premiere versus release, and birth versus baptism.
 - **"Today" claims** must be true now, not when an old page was written. Find a recent source and give its date. Check that the event really caused the modern thing, rather than coming before it.
 - **Search results are not sources.** Snippets do not count. Open the page. If it will not open, put it under `could_not_check` and find another.
 - Your own memory is never a source. Use it only for ideas about what to look for.
-- Check that the links in `sources`, which readers see, support the story.
+- Check that the links in `sources`, which readers see, support the story. List any that is wrong or weak in `links`, with a better page you opened.
 
 Results for a claim: `confirmed` (two or more independent sources), `one_source` (one good source, nothing against it), `disputed` (good sources disagree), `wrong`, `not_found`. When unsure, choose the weaker result.
 
@@ -43,6 +43,8 @@ If `photo` is null, record `none`. Otherwise open its `source_page` and check it
 - Do the creator, date and licence match the record? Does the reason given for being free fit the facts, for the UK as well as the country it came from? The usual UK test is 70 years after the creator's death. An uploader saying "own work" on an old or professional photo is a warning sign.
 - Allowed: public domain, CC0, "No restrictions", Open Government Licence, GODL-India, "Attribution", "Copyrighted free use". Not allowed: any Creative Commons BY or BY-SA licence, photos free only under a US rule, publicity photos, news agency photos (AP, Getty, Reuters, PA) whatever the page says, pictures a museum claims rights in.
 - Also not allowed whatever the photo's licence: a modern artwork, sculpture, poster, character, logo or protected emblem as the subject, or a recognisable private person.
+- The reason recorded for a photo is often wrong, so compare it with the page. Look hard at: Library of Congress photos ("no information found" is not "no known restrictions", which covers staff photographers only), pictures labelled NASA but made by a university or contractor, scans taken from museum, auction house or paid archive websites, and "old enough" reasons that only fit US law.
+- If it fails, name a clearly free replacement if you can find one quickly, and look at it before suggesting it.
 - Look at the picture file to be sure it is what the record says.
 
 Result: `ok`, `swap` or `remove` when it fails (`swap` if a clearly free picture seems likely to exist), `unsure`, or `none`. `unsure` means it should not ship.
@@ -92,6 +94,7 @@ One entry per event in the batch, in the same order. Keep notes short. Andy read
   "fuller_story": ["First paragraph.", "Second paragraph."],
   "checks": {"accuracy": "One plain sentence", "writing": "…", "photo": "…", "rights": "…"},
   "photo": {"result": "ok | swap | remove | unsure | none", "note": "What you saw on the source page"},
+  "links": [{"url": "a link readers see now", "why": "What is wrong with it", "better": ["Name", "https://…"]}],
   "rights": ["Each risk found, or leave empty"],
   "could_not_check": ["Pages that would not open, claims with no second source"]
 }

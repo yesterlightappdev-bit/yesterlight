@@ -115,7 +115,7 @@ def page(args):
             suggested["story"] = f["fuller_story"]
         sources = {s["url"]: s["name"] for c in f["claims"] for s in c["sources"]}
         review[f["id"]] = {"verdict": f["verdict"], "summary": f["reason"], "checks": f["checks"], "suggested": suggested,
-                           "sources": [[name, url] for url, name in sources.items()], "checked_at": now}
+                           "sources": [[name, url] for url, name in sources.items()], "links": f.get("links", []), "checked_at": now}
     save(args.review, review)
 
 
