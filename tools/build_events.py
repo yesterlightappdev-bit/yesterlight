@@ -110,6 +110,7 @@ if wording:
 
 days = {}
 for e in events:
+    e["sources"] = [[name, re.sub("^http:", "https:", url)] for name, url in e["sources"]]
     days.setdefault(e["date"], []).append(e)
 assert len(days) == 366, f"only {len(days)} days have events"
 assert len({e["id"] for e in events}) == len(events), "duplicate ids"

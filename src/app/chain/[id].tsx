@@ -8,15 +8,19 @@ import { Button } from '../../components/Button';
 import { Drawing, Fade } from '../../components/Drawing';
 import { Icon } from '../../components/Icon';
 import { openStory } from '../../components/Tile';
-import { findChain, pictureOf, type Step } from '../../lib/chains';
+import { chainAfter, findChain, pictureOf, type Chain, type Step } from '../../lib/chains';
 import { findEvent } from '../../lib/events';
 import { NATIVE, tick, useReducedMotion, useSheetTop } from '../../lib/feel';
 import { sceneFor } from '../../lib/scenes';
 import { FONT, INK, PAGE, SOFT } from '../../lib/theme';
 
-/** "How we got here": one screen for each step, and a swipe up moves on to the next. */
+/** A trail, "How we got here": one screen for each step, and a swipe up moves on to the next. */
 export default function ChainScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
+  return <Trail key={id} id={id} />; // a fresh page for each trail, starting at its first step
+}
+
+function Trail({ id }: { id: string }) {
   const insets = useSafeAreaInsets();
   const top = useSheetTop();
   const [height, setHeight] = useState(0);
@@ -44,7 +48,7 @@ export default function ChainScreen() {
             },
           })}>
           {chain.steps.map((step, i) => (
-            <StepPage key={i} step={step} index={i} height={height} scroll={scroll} bottom={insets.bottom + (i === last ? 34 : 64)} title={i === 0 ? chain.title : undefined} last={i === last} />
+            <StepPage key={i} step={step} index={i} height={height} scroll={scroll} bottom={insets.bottom + (i === last ? 34 : 64)} title={i === 0 ? chain.title : undefined} next={i === last ? chainAfter(chain) : undefined} />
           ))}
         </Animated.ScrollView>
       ) : null}
@@ -70,7 +74,7 @@ export default function ChainScreen() {
   );
 }
 
-function StepPage({ step, index, height, scroll, bottom, title, last }: { step: Step; index: number; height: number; scroll: Animated.Value; bottom: number; title?: string; last: boolean }) {
+function StepPage({ step, index, height, scroll, bottom, title, next }: { step: Step; index: number; height: number; scroll: Animated.Value; bottom: number; title?: string; next?: Chain }) {
   const still = useReducedMotion();
   const event = step.event_id ? findEvent(step.event_id) : undefined;
   const pictured = pictureOf(step);
@@ -82,7 +86,7 @@ function StepPage({ step, index, height, scroll, bottom, title, last }: { step: 
     <View style={{ height, overflow: 'hidden', backgroundColor: scene.ground }}>
       {/* The picture moves slower than the page, so each one is uncovered by the last. */}
       <Animated.View style={[StyleSheet.absoluteFill, { transform: [{ translateY: scroll.interpolate({ inputRange: near, outputRange: [-drift - lift, -lift, drift - lift], extrapolate: 'clamp' }) }] }]}>
-        {pictured ? <Drawing event={pictured} /> : <Ember bright={last} />}
+        {pictured ? <Drawing event={pictured} /> : <Ember bright={!!next} />}
       </Animated.View>
       <Animated.View style={[styles.words, { paddingBottom: bottom, opacity: scroll.interpolate({ inputRange: [near[0], near[0] + height * 0.35, near[1], near[1] + height * 0.6, near[2]], outputRange: [0, 0, 1, 0, 0], extrapolate: 'clamp' }) }]}>
         <Fade color={scene.ground} style={{ top: -height * 0.12, height: height * 0.18 + 1 }} />
@@ -104,6 +108,15 @@ function StepPage({ step, index, height, scroll, bottom, title, last }: { step: 
             </Text>
           ))}
         </Text>
+        {next ? (
+          <Button onPress={() => router.replace({ pathname: '/chain/[id]', params: { id: next.id } })} style={[styles.next, { backgroundColor: scene.chip }]}>
+            <View style={{ flex: 1 }}>
+              <Text style={styles.small}>Next trail</Text>
+              <Text style={styles.nextTitle}>{next.title}</Text>
+            </View>
+            <Icon name="next" color={INK} />
+          </Button>
+        ) : null}
       </Animated.View>
     </View>
   );
@@ -148,6 +161,8 @@ const styles = StyleSheet.create({
   sources: { color: SOFT, fontFamily: FONT.body, fontSize: 14, lineHeight: 24, marginTop: 14 },
   story: { alignSelf: 'flex-start', marginTop: 14, borderRadius: 24, paddingHorizontal: 18, justifyContent: 'center' },
   storyText: { color: INK, fontFamily: FONT.medium, fontSize: 16 },
+  next: { flexDirection: 'row', alignItems: 'center', gap: 12, marginTop: 16, borderRadius: 20, paddingHorizontal: 18, paddingVertical: 12 },
+  nextTitle: { color: INK, fontFamily: FONT.display, fontSize: 20, lineHeight: 25 },
   rail: { position: 'absolute', right: 16, top: '40%', width: 16, alignItems: 'center' },
   thread: { position: 'absolute', top: 8, bottom: 16, width: 2, backgroundColor: INK, opacity: 0.35 },
   bead: { width: 8, height: 8, borderRadius: 4, marginBottom: STEP - 8, marginTop: 0, backgroundColor: INK },

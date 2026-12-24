@@ -7,6 +7,7 @@ import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
+import { WidgetFeeder } from '../components/WidgetFeeder';
 import { SettingsProvider } from '../lib/settings';
 import { ShelfProvider } from '../lib/shelf';
 
@@ -36,6 +37,7 @@ export default function Layout() {
         <Stack screenOptions={{ headerShown: false, presentation: 'modal', contentStyle: { backgroundColor: '#201629' } }}>
           <Stack.Screen name="index" options={{ presentation: 'card' }} />
         </Stack>
+        <WidgetFeeder />
       </ShelfProvider>
     </SettingsProvider>
   );

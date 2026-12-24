@@ -5,6 +5,7 @@ import { Crop, Fade } from '../components/Drawing';
 import { Icon } from '../components/Icon';
 import { PageFrame } from '../components/PageFrame';
 import { Tile } from '../components/Tile';
+import { openTrail } from '../components/TrailStrip';
 import { dateName, daysUntil, untilText } from '../lib/calendar';
 import { CHAINS, pictureOf } from '../lib/chains';
 import { findEvent } from '../lib/events';
@@ -31,15 +32,15 @@ export default function Explore() {
           {CHAINS.length ? (
             <View style={{ gap: 14 }}>
               <View style={styles.block}>
-                <Text style={styles.heading} accessibilityRole="header">How we got here</Text>
-                <Text style={styles.note}>Follow the past, step by step, to something in your life now.</Text>
+                <Text style={styles.heading} accessibilityRole="header">Trails: how we got here</Text>
+                <Text style={styles.note}>Each one follows the past, step by step, to something in your life now.</Text>
               </View>
               <ScrollView horizontal showsHorizontalScrollIndicator={false} snapToInterval={230 + 12} decelerationRate="fast" contentContainerStyle={{ paddingHorizontal: EDGE, gap: 12 }}>
                 {CHAINS.map((chain) => {
                   const start = pictureOf(chain.steps[0]);
                   const ground = start ? sceneFor(start).ground : PAGE.chip;
                   return (
-                    <Button key={chain.id} onPress={() => router.push({ pathname: '/chain/[id]', params: { id: chain.id } })} style={[styles.chain, { backgroundColor: ground }]}>
+                    <Button key={chain.id} onPress={() => openTrail(chain.id)} style={[styles.chain, { backgroundColor: ground }]}>
                       {start ? <Crop event={start} width={230} height={290} from={150} /> : null}
                       <Fade color={ground} style={{ bottom: 66, height: 120 }} />
                       <View style={[styles.chainWords, { backgroundColor: ground }]}>

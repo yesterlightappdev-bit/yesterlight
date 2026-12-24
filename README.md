@@ -18,7 +18,7 @@ If the iPhone says "The request timed out", it can't reach the PC over the Wi-Fi
 | Today's card, stories | Yes | Yes | Yes |
 | Share cards, your own dates, saved stories, "How we got here" | Yes | Yes | Yes |
 | Lock screen notifications | Yes | Yes | Yes |
-| Lock screen widget | No | Yes, not built yet | No |
+| Home Screen and Lock Screen widgets | No | Yes, not tried on a real iPhone yet | No |
 | Change the lock screen wallpaper | No, Apple doesn't allow it | No | Yes, not built yet |
 
 ## Where things are
@@ -29,6 +29,8 @@ If the iPhone says "The request timed out", it can't reach the PC over the Wi-Fi
 - `src/components/EventCard.tsx`: the front screen. The card and its story are one scrolling page that stops at both, which is why the story follows the finger. Every other page is a sheet that comes up from the bottom.
 - `src/lib/shelf.tsx`: saved stories and the person's own dates, kept on the phone. The privacy policy describes both, so change them together.
 - `src/app/share/[id].tsx`: makes the share card, 1080 x 1920. It uses the drawings and never the photos.
+- `src/components/TrailStrip.tsx`: the trail at the foot of every front card. An event that is a step of a trail links to that one. Every other day takes the next trail in turn (`trailFor` in `schedule.ts`).
+- `src/widgets/layouts.tsx`: how the widgets look. `src/components/WidgetFeeder.tsx` fills them with 30 days of events each time the app is open, with pictures for the nearest 10. `src/lib/widgets.ts` loads them only where they exist, so Expo Go still runs. Their names, sizes and identifiers are in `app.json`.
 - `src/lib/notifications.ts`: iOS allows 64 waiting notifications, so the app queues 60 and tops them up each time it's opened. That lasts 60 days.
 - `src/data`, `assets/pictures`: all built by the scripts below, so don't edit them by hand.
 
@@ -37,7 +39,7 @@ If the iPhone says "The request timed out", it can't reach the PC over the Wi-Fi
 | What | Change this | Then run |
 |---|---|---|
 | Events | the events file; `tools/featured.json` and `tools/written.py` for 23 December to 6 January; `tools/drawn.json` when an event gets its own drawing | `python3 tools/build_events.py STARTER_EVENTS.json --picks LAUNCH_PICKS.json --wording LAUNCH_PICKS_WORDING.json --text LAUNCH_TEXT.json` |
-| "How we got here" chains | the chains file; `src/lib/drawings/chains.ts` for their drawings | `python3 tools/build_chains.py CHAINS.json`, after the events |
+| Trails ("How we got here", called chains in the code) | the chains file; `src/lib/drawings/chains.ts` for their drawings | `python3 tools/build_chains.py CHAINS.json`, after the events. `WAITING` in that script lists trails still being checked, which stay out |
 | Photos | the pictures folder with `pictures.json` | `python3 tools/build_pictures.py PICTURES_DIR BAD_PHOTOS.json` (needs Pillow) |
 | Privacy, terms, credits, "How we make Pastember", corrections | `docs/policies.md`, exported from the policies document | `python3 tools/build_pages.py` |
 | List of software licences | nothing: rerun it when packages change | `node tools/build_licences.mjs`; its first lines say how |
@@ -65,5 +67,6 @@ It only reports. A person still reads every event and decides. It is not legal a
 - The privacy answers in `app.json` (`privacyManifests`) are copied from the packages' own files. Check them again when packages change.
 - The licence list covers the npm packages and the iPhone libraries inside React Native. The extra Android libraries (such as OkHttp and Fresco) still need adding before an Android release.
 - The Machu Picchu photo (24 July) is in UK copyright until 31 December 2026. Leave it out of any public release before 1 January 2027.
+- Widgets: register the app group `group.com.pastember.app` and the identifier `com.pastember.app.widgets` with Apple (EAS offers to do both on the first signed build), then try every size on a real iPhone, including tinted and clear Home Screens. Check the pictures appear and the day changes at midnight.
 - Test the finished builds to confirm they send nothing.
 - Most event dates rest on Wikipedia alone.

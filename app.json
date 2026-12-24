@@ -38,7 +38,15 @@
       "expo-router",
       "expo-font",
       ["expo-splash-screen", { "backgroundColor": "#33203f", "image": "./assets/splash-icon.png", "imageWidth": 200 }],
-      ["expo-notifications", { "enableRemoteNotifications": false }]
+      ["expo-notifications", { "enableRemoteNotifications": false }],
+      ["expo-widgets", {
+        "bundleIdentifier": "com.pastember.app.widgets",
+        "groupIdentifier": "group.com.pastember.app",
+        "widgets": [
+          { "name": "PastemberHome", "displayName": "Today’s picture", "description": "The day’s drawing, and how it shaped today.", "ios": { "supportedFamilies": ["systemSmall", "systemMedium", "systemLarge"], "contentMarginsDisabled": true } },
+          { "name": "PastemberLock", "displayName": "How it shaped today", "description": "The day’s line for your Lock Screen.", "ios": { "supportedFamilies": ["accessoryRectangular", "accessoryInline"] } }
+        ]
+      }]
     ]
   }
 }

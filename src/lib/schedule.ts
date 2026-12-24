@@ -43,6 +43,15 @@ export function upcoming(now: Date, events: EventsByDay, count: number): Slot[] 
   return Array.from({ length: count }, (_, i) => slotFor(daysFrom(now, first + i), events));
 }
 
+type HasSteps = { steps: { event_id: string | null }[] };
+/** The trail on an event's card: one the event is a step of, or else each day in turn gets the next one. */
+export function trailFor<T extends HasSteps>(event: HistoryEvent, trails: T[]): { chain: T; step?: number } {
+  const own = trails.find((trail) => trail.steps.some((step) => step.event_id === event.id));
+  if (own) return { chain: own, step: own.steps.findIndex((step) => step.event_id === event.id) + 1 };
+  const [month, day] = event.date.split('-').map(Number);
+  return { chain: trails[Math.round(Date.UTC(2024, month - 1, day) / 86_400_000) % trails.length] };
+}
+
 /** What happened, in one line. Wikipedia text has no title, so its opening words stand in. */
 export function whatHappened(event: HistoryEvent, max = 120): string {
   if (event.title) return event.title;
