@@ -69,11 +69,21 @@ You are not a lawyer. Say "I found no problem", never "cleared" or "safe".
 
 This is your advice. Andy separately marks each event keep, change or cut.
 
-- **ready**: every claim in the title and headline, and the date, is `confirmed`; nothing is wrong, disputed or `not_found`; photo is `ok` or `none`; no open rights risk.
+- **ready**: the title, headline and date are `confirmed`, or rest on one permitted source as described below; nothing is wrong, disputed or `not_found`; photo is `ok` or `none`; no open rights risk.
 - **fix**: fixable with the exact edits you give, or by removing the photo. Check your new wording as strictly as the old and list its claims too.
 - **replace**: use another event. The date or the main point does not hold, the "today" link is not real, or the risk goes with the subject.
 
-A `one_source` claim in the story can stay if you say so in `reason`. In the title, headline or date it means **fix** or **replace**. Do not force problems to look thorough, and do not pass weak events to be agreeable.
+A `one_source` claim in the story can stay if you say so in `reason`. In the title, headline or date it can also stay, if the one source is independent and permitted, nothing contradicts it, and `reason` says it rests on one source. If only Wikipedia backs it, the event is not `ready`: soften the wording, or say that it rests on Wikipedia alone. Do not force problems to look thorough, and do not pass weak events to be agreeable.
+
+## Quick pass
+
+If you are asked for a quick pass, do the same work with less reading, so that the deep check can be kept for real doubts:
+
+- Start with events whose only link is Wikipedia. Aim for one or two permitted pages per event, and about 3 page openings each at most.
+- Check the date, title, headline and today line first, then the story's numbers, names and superlatives.
+- Check the writing in full. A today line that repeats the headline always gets a new one.
+- For the photo, compare the record with its Commons page only, and look at the picture.
+- Add `"deep": "why"` to any event with a conflict between sources, a claim that looks too strong and that you could not settle, a "first" or "because of" with no good source, or a person or subject that could bring trouble. Use `"deep": ""` for the rest. When in doubt, ask for the deep check.
 
 ## Findings format
 
@@ -100,6 +110,7 @@ One entry per event in the batch, in the same order. Keep notes short. Andy read
   "new_sites": [{"site": "example.org", "why": "What it might settle, so that someone can read its terms"}],
   "links": [{"url": "a link readers see now", "why": "What is wrong with it", "better": ["Name", "https://…"]}],
   "rights": ["Each risk found, or leave empty"],
+  "deep": "Quick pass only: why this event needs the deep check, or empty",
   "could_not_check": ["Pages that would not open, claims with no second source"]
 }
 ```

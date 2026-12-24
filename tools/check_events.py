@@ -106,10 +106,11 @@ def problems(event, found):
         yield f"photo result {photo} does not fit the event"
     if verdict == "ready":
         weak = [c["claim"] for c in claims if c["result"] in ("disputed", "wrong", "not_found")
-                or c["result"] == "one_source" and c["field"] in ("date", "title", "lead")]
+                or c["result"] == "one_source" and c["field"] in ("date", "title", "lead")
+                and not any(s["independent"] for s in c["sources"])]
         if weak or edits or found["rights"] or photo not in ("ok", "none"):
             yield f"ready, but there are open points: {'; '.join(weak) or 'edits, rights or photo'}"
-    if verdict == "fix" and not edits and photo in ("ok", "none"):
+    if verdict == "fix" and not edits and photo in ("ok", "none") and not found.get("deep"):
         yield "fix, but no edit and no photo problem"
 
 
