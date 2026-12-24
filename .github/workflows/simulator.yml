@@ -7,13 +7,13 @@ permissions:
   contents: write
 jobs:
   build:
-    runs-on: macos-26
+    runs-on: macos-15
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
-      - run: mkdir -p out && xcodebuild -version && xcrun simctl list devices available | tee out/devices.txt
+      - run: mkdir -p out && ls -d /Applications/Xcode*.app && sudo xcode-select -s "$(ls -d /Applications/Xcode_*.app | sort -V | tail -1)" && xcodebuild -version && xcrun simctl list devices available | tee out/devices.txt
       - run: npm ci
       - run: npx expo prebuild -p ios --no-install
       - run: cd ios && pod install
