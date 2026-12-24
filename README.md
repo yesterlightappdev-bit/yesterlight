@@ -39,7 +39,7 @@ If the iPhone says "The request timed out", it can't reach the PC over the Wi-Fi
 | What | Change this | Then run |
 |---|---|---|
 | Events | the events file; `tools/featured.json` and `tools/written.py` for 23 December to 6 January; `tools/drawn.json` when an event gets its own drawing | `python3 tools/build_events.py STARTER_EVENTS.json --picks LAUNCH_PICKS.json --wording LAUNCH_PICKS_WORDING.json --text LAUNCH_TEXT.json` |
-| Trails ("How we got here", called chains in the code) | the chains file; `src/lib/drawings/chains.ts` for their drawings | `python3 tools/build_chains.py CHAINS.json`, after the events. `WAITING` in that script lists trails still being checked, which stay out |
+| Trails ("How we got here", called chains in the code) | the chains file; `src/lib/drawings/chains.ts` and `trails.ts` for their drawings | `python3 tools/build_chains.py CHAINS.json`, after the events. `HELD` in that script lists trails whose new wording isn't approved yet: the app keeps the version it has |
 | Photos | the pictures folder with `pictures.json` | `python3 tools/build_pictures.py PICTURES_DIR BAD_PHOTOS.json` (needs Pillow) |
 | Privacy, terms, credits, "How we make Pastember", corrections | `docs/policies.md`, exported from the policies document | `python3 tools/build_pages.py` |
 | List of software licences | nothing: rerun it when packages change | `node tools/build_licences.mjs`; its first lines say how |

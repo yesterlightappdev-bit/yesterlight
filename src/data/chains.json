@@ -1037,5 +1037,964 @@
     "scene": "chain/mould-to-medicine/5"
    }
   ]
+ },
+ {
+  "id": "darien-to-overdraft",
+  "title": "From a lost colony to your overdraft",
+  "steps": [
+   {
+    "when": "1698",
+    "event_id": null,
+    "headline": "Scots gamble a fortune on a colony",
+    "text": "About 1,200 people sailed for Darien, on the coast of what is now Panama. Indigenous people already lived there.",
+    "link": null,
+    "sources": [
+     [
+      "House of Lords",
+      "https://publications.parliament.uk/pa/ld201213/ldselect/ldeconaf/152/15204.htm"
+     ],
+     [
+      "Wikipedia: Darien scheme",
+      "https://en.wikipedia.org/wiki/Darien_scheme"
+     ]
+    ],
+    "scene": "chain/darien-to-overdraft/1"
+   },
+   {
+    "when": "1700",
+    "event_id": null,
+    "headline": "The colony is abandoned",
+    "text": "Disease, hunger and a Spanish siege ended it. Of some 2,500 people who went, only a few hundred survived.",
+    "link": "Spain claimed the land, and English officials refused the settlers help.",
+    "sources": [
+     [
+      "UK Parliament",
+      "https://www.parliament.uk/about/living-heritage/evolutionofparliament/legislativescrutiny/act-of-union-1707/key-dates/"
+     ],
+     [
+      "Wikipedia: Darien scheme",
+      "https://en.wikipedia.org/wiki/Darien_scheme"
+     ]
+    ],
+    "scene": "chain/darien-to-overdraft/2"
+   },
+   {
+    "when": "1707",
+    "event_id": null,
+    "headline": "Scotland and England unite",
+    "text": "The treaty paid Scotland £398,085. Some of it was for people who had lost money in the Darien company.",
+    "link": "Historians still argue over how far the losses pushed Scotland into the Union.",
+    "sources": [
+     [
+      "UK Parliament",
+      "https://www.parliament.uk/about/living-heritage/evolutionofparliament/legislativescrutiny/act-of-union-1707/overview/negotiations-for-union-1702---03/"
+     ],
+     [
+      "NatWest Group archive",
+      "https://www.natwestgroup.com/heritage/companies/equivalent-company.html"
+     ],
+     [
+      "Wikipedia: Darien scheme",
+      "https://en.wikipedia.org/wiki/Darien_scheme"
+     ]
+    ],
+    "scene": "chain/darien-to-overdraft/3"
+   },
+   {
+    "when": "1727",
+    "event_id": null,
+    "headline": "A new bank opens in Edinburgh",
+    "text": "People holding those IOUs had formed a company of their own. It led to the Royal Bank of Scotland.",
+    "link": "Not everybody was paid at once. Some were given IOUs that paid interest instead.",
+    "sources": [
+     [
+      "NatWest Group archive",
+      "https://www.natwestgroup.com/heritage/companies/equivalent-company.html"
+     ],
+     [
+      "Wikipedia: Royal Bank of Scotland",
+      "https://en.wikipedia.org/wiki/Royal_Bank_of_Scotland"
+     ]
+    ],
+    "scene": "chain/darien-to-overdraft/4"
+   },
+   {
+    "when": "1728",
+    "event_id": null,
+    "headline": "A merchant takes out more than he has",
+    "text": "The bank let William Hog draw money that wasn’t in his account. It is often called the first overdraft.",
+    "link": "The bank was a year old and competing hard with the older Bank of Scotland.",
+    "sources": [
+     [
+      "NatWest Group archive",
+      "https://www.natwestgroup.com/heritage/history-100/objects-by-theme/serving-our-customers/overdraft-authorisation-1728.html"
+     ],
+     [
+      "Wikipedia: Overdraft",
+      "https://en.wikipedia.org/wiki/Overdraft"
+     ]
+    ],
+    "scene": "chain/darien-to-overdraft/5"
+   },
+   {
+    "when": "Today",
+    "event_id": null,
+    "headline": "The overdraft on your bank account",
+    "text": "The idea spread around the world. The bank still prints its own Scottish banknotes, too.",
+    "link": "Lending through an ordinary account caught on with other banks.",
+    "sources": [
+     [
+      "Wikipedia: Overdraft",
+      "https://en.wikipedia.org/wiki/Overdraft"
+     ],
+     [
+      "Wikipedia: Banknotes of Scotland",
+      "https://en.wikipedia.org/wiki/Banknotes_of_Scotland"
+     ]
+    ],
+    "scene": "chain/darien-to-overdraft/6"
+   }
+  ]
+ },
+ {
+  "id": "typewriter-to-phone-keyboard",
+  "title": "From a clumsy machine to your thumbs",
+  "steps": [
+   {
+    "when": "1868",
+    "event_id": "06-23_1868_christopher-sholes-patents-his",
+    "headline": "Christopher Sholes patents a typewriter",
+    "text": "He and two friends built a writing machine that looked a little like a piano.",
+    "link": null,
+    "sources": [
+     [
+      "Library of Congress",
+      "https://guides.loc.gov/this-month-in-business-history/march/typewriter-production-began"
+     ],
+     [
+      "Wikipedia: Sholes and Glidden typewriter",
+      "https://en.wikipedia.org/wiki/Sholes_and_Glidden_typewriter"
+     ]
+    ]
+   },
+   {
+    "when": "1874",
+    "event_id": null,
+    "headline": "A sewing machine maker sells it",
+    "text": "Remington put it on sale with a layout very close to the Q, W, E, R, T, Y keyboard we know.",
+    "link": "The inventors needed a factory that could build it in numbers.",
+    "sources": [
+     [
+      "Library of Congress",
+      "https://guides.loc.gov/this-month-in-business-history/march/typewriter-production-began"
+     ],
+     [
+      "Wikipedia: QWERTY",
+      "https://en.wikipedia.org/wiki/QWERTY"
+     ]
+    ],
+    "scene": "chain/typewriter-to-phone-keyboard/2"
+   },
+   {
+    "when": "1878",
+    "event_id": null,
+    "headline": "Typists get small letters",
+    "text": "The first model could print only capitals. Its successor added a shift key, and it sold far better.",
+    "link": "Remington kept improving the machine, but kept the order of the keys.",
+    "sources": [
+     [
+      "Wikipedia: Sholes and Glidden typewriter",
+      "https://en.wikipedia.org/wiki/Sholes_and_Glidden_typewriter"
+     ],
+     [
+      "Wikipedia: QWERTY",
+      "https://en.wikipedia.org/wiki/QWERTY"
+     ]
+    ],
+    "scene": "chain/typewriter-to-phone-keyboard/3"
+   },
+   {
+    "when": "1970s",
+    "event_id": null,
+    "headline": "The layout moves to computers",
+    "text": "Computer keyboards could have used any order of letters. Most kept the one that typists knew.",
+    "link": "Millions of people had already learned to type on it.",
+    "sources": [
+     [
+      "Wikipedia: QWERTY",
+      "https://en.wikipedia.org/wiki/QWERTY"
+     ],
+     [
+      "Wikipedia: Computer keyboard",
+      "https://en.wikipedia.org/wiki/Computer_keyboard"
+     ]
+    ],
+    "scene": "chain/typewriter-to-phone-keyboard/4"
+   },
+   {
+    "when": "Today",
+    "event_id": null,
+    "headline": "QWERTY on a sheet of glass",
+    "text": "A phone has no moving keys at all, yet its keyboard still follows a layout from the 1870s.",
+    "link": "When keys moved onto touchscreens, the familiar order went with them.",
+    "sources": [
+     [
+      "Wikipedia: QWERTY",
+      "https://en.wikipedia.org/wiki/QWERTY"
+     ],
+     [
+      "Wikipedia: Virtual keyboard",
+      "https://en.wikipedia.org/wiki/Virtual_keyboard"
+     ]
+    ],
+    "scene": "chain/typewriter-to-phone-keyboard/5"
+   }
+  ]
+ },
+ {
+  "id": "morse-to-barcode",
+  "title": "From Morse code to the beep at the till",
+  "steps": [
+   {
+    "when": "1844",
+    "event_id": "05-24_1844_samuel-morse-sends-what-hath-g",
+    "headline": "Samuel Morse sends a famous message",
+    "text": "Dots and dashes carried words down a wire from Washington to Baltimore.",
+    "link": null,
+    "sources": [
+     [
+      "Wikipedia: Morse code",
+      "https://en.wikipedia.org/wiki/Morse_code"
+     ]
+    ]
+   },
+   {
+    "when": "1949",
+    "event_id": null,
+    "headline": "A man draws lines in the sand",
+    "text": "On a Florida beach, Joe Woodland stretched Morse’s dots and dashes into thin and thick lines.",
+    "link": "He had learned Morse code as a Boy Scout, and wanted a code a shop till could read.",
+    "sources": [
+     [
+      "Smithsonian magazine",
+      "https://www.smithsonianmag.com/innovation/history-bar-code-180956704/"
+     ],
+     [
+      "Wikipedia: Norman Joseph Woodland",
+      "https://en.wikipedia.org/wiki/Norman_Joseph_Woodland"
+     ]
+    ],
+    "scene": "chain/morse-to-barcode/2"
+   },
+   {
+    "when": "1952",
+    "event_id": null,
+    "headline": "The barcode is patented, too early",
+    "text": "Woodland and Bernard Silver had the idea, but reading it took a blazing hot bulb and bulky equipment.",
+    "link": "They turned the lines into a working design, first drawn as a bull’s-eye.",
+    "sources": [
+     [
+      "Smithsonian magazine",
+      "https://www.smithsonianmag.com/innovation/history-bar-code-180956704/"
+     ],
+     [
+      "Wikipedia: Barcode",
+      "https://en.wikipedia.org/wiki/Barcode"
+     ]
+    ],
+    "scene": "chain/morse-to-barcode/3"
+   },
+   {
+    "when": "1974",
+    "event_id": "06-26_1974_the-first-barcode-is-scanned-o",
+    "headline": "A pack of gum goes beep",
+    "text": "A shop in Troy, Ohio, scanned the first product with the striped code shops still use. George Laurer had designed it at IBM.",
+    "link": "Lasers and smaller computers had finally caught up with the idea.",
+    "sources": [
+     [
+      "Smithsonian magazine",
+      "https://www.smithsonianmag.com/innovation/history-bar-code-180956704/"
+     ],
+     [
+      "Wikipedia: Universal Product Code",
+      "https://en.wikipedia.org/wiki/Universal_Product_Code"
+     ]
+    ]
+   },
+   {
+    "when": "1994",
+    "event_id": null,
+    "headline": "Japan squares it off",
+    "text": "The QR code was made for tracking car parts. It holds far more than a row of stripes can.",
+    "link": "Factories wanted a code that held more and could be read quickly.",
+    "sources": [
+     [
+      "Wikipedia: QR code",
+      "https://en.wikipedia.org/wiki/QR_code"
+     ]
+    ],
+    "scene": "chain/morse-to-barcode/5"
+   },
+   {
+    "when": "Today",
+    "event_id": null,
+    "headline": "Beeps, menus and tickets",
+    "text": "Barcodes are on almost everything you buy, and your phone’s camera can read the square kind.",
+    "link": "Once phones had cameras, everybody was carrying a scanner.",
+    "sources": [
+     [
+      "Wikipedia: Barcode",
+      "https://en.wikipedia.org/wiki/Barcode"
+     ],
+     [
+      "Wikipedia: QR code",
+      "https://en.wikipedia.org/wiki/QR_code"
+     ]
+    ],
+    "scene": "chain/morse-to-barcode/6"
+   }
+  ]
+ },
+ {
+  "id": "shipwreck-to-weather-app",
+  "title": "From a shipwreck to your weather app",
+  "steps": [
+   {
+    "when": "1859",
+    "event_id": null,
+    "headline": "A storm wrecks the Royal Charter",
+    "text": "About 450 people died when the ship was driven onto the coast of Anglesey, in Wales.",
+    "link": null,
+    "sources": [
+     [
+      "Royal Museums Greenwich",
+      "https://www.rmg.co.uk/stories/maritime-history/shipping-forecast"
+     ],
+     [
+      "Wikipedia: Royal Charter Storm",
+      "https://en.wikipedia.org/wiki/Royal_Charter_Storm"
+     ]
+    ],
+    "scene": "chain/shipwreck-to-weather-app/1"
+   },
+   {
+    "when": "1861",
+    "event_id": null,
+    "headline": "Britain starts sending storm warnings",
+    "text": "Robert FitzRoy gathered weather reports by telegraph, then had signals hoisted at ports when a gale was likely.",
+    "link": "The wreck convinced FitzRoy that sailors could be warned.",
+    "sources": [
+     [
+      "Royal Museums Greenwich",
+      "https://www.rmg.co.uk/stories/maritime-history/shipping-forecast"
+     ],
+     [
+      "Wikipedia: Shipping Forecast",
+      "https://en.wikipedia.org/wiki/Shipping_Forecast"
+     ]
+    ],
+    "scene": "chain/shipwreck-to-weather-app/2"
+   },
+   {
+    "when": "1861",
+    "event_id": "08-01_1861_the-times-prints-the-first-dai",
+    "headline": "A newspaper prints a daily forecast",
+    "text": "It ran in The Times. “Forecast” was FitzRoy’s own word for it.",
+    "link": "The reports he used for storm warnings could also suggest tomorrow’s weather.",
+    "sources": [
+     [
+      "Royal Museums Greenwich",
+      "https://www.rmg.co.uk/stories/maritime-history/shipping-forecast"
+     ],
+     [
+      "Wikipedia: Robert FitzRoy",
+      "https://en.wikipedia.org/wiki/Robert_FitzRoy"
+     ]
+    ]
+   },
+   {
+    "when": "1925",
+    "event_id": null,
+    "headline": "The BBC reads the Shipping Forecast",
+    "text": "Sailors could now hear it on the radio. It is still broadcast every day.",
+    "link": "Radio could reach ships that telegraph wires never would.",
+    "sources": [
+     [
+      "Royal Museums Greenwich",
+      "https://www.rmg.co.uk/stories/maritime-history/shipping-forecast"
+     ],
+     [
+      "Wikipedia: Shipping Forecast",
+      "https://en.wikipedia.org/wiki/Shipping_Forecast"
+     ]
+    ],
+    "scene": "chain/shipwreck-to-weather-app/4"
+   },
+   {
+    "when": "Today",
+    "event_id": null,
+    "headline": "Rain at 3pm, says your phone",
+    "text": "The office FitzRoy started is now the Met Office, and its forecasts come from supercomputers.",
+    "link": "Computers took over the sums, and forecasts now reach further ahead.",
+    "sources": [
+     [
+      "Wikipedia: Met Office",
+      "https://en.wikipedia.org/wiki/Met_Office"
+     ],
+     [
+      "Wikipedia: Weather forecasting",
+      "https://en.wikipedia.org/wiki/Weather_forecasting"
+     ]
+    ],
+    "scene": "chain/shipwreck-to-weather-app/5"
+   }
+  ]
+ },
+ {
+  "id": "great-fire-to-insurance",
+  "title": "From the Great Fire to home insurance",
+  "steps": [
+   {
+    "when": "1666",
+    "event_id": "09-02_1666_the-great-fire-of-london-start",
+    "headline": "The Great Fire of London starts",
+    "text": "It began in a bakery and burned for days. More than 13,000 houses were lost.",
+    "link": null,
+    "sources": [
+     [
+      "Wikipedia: Great Fire of London",
+      "https://en.wikipedia.org/wiki/Great_Fire_of_London"
+     ]
+    ]
+   },
+   {
+    "when": "1667",
+    "event_id": null,
+    "headline": "London is rebuilt in brick",
+    "text": "New rules asked for brick or stone in place of the old timber fronts.",
+    "link": "Packed wooden houses had helped the flames to spread.",
+    "sources": [
+     [
+      "UK Parliament",
+      "https://www.parliament.uk/about/living-heritage/transformingsociety/towncountry/towns/collections/collections-great-fire-1666/1666-act-to-rebuild-the-city-of-london/"
+     ],
+     [
+      "Wikipedia: Rebuilding of London Act 1666",
+      "https://en.wikipedia.org/wiki/Rebuilding_of_London_Act_1666"
+     ]
+    ],
+    "scene": "chain/great-fire-to-insurance/2"
+   },
+   {
+    "when": "1680s",
+    "event_id": null,
+    "headline": "You can now insure a house",
+    "text": "Nicholas Barbon and partners offered cover against fire for thousands of London homes.",
+    "link": "People who had seen a city burn had good reason to pay for protection.",
+    "sources": [
+     [
+      "Wikipedia: Nicholas Barbon",
+      "https://en.wikipedia.org/wiki/Nicholas_Barbon"
+     ],
+     [
+      "Wikipedia: Property insurance",
+      "https://en.wikipedia.org/wiki/Property_insurance"
+     ]
+    ],
+    "scene": "chain/great-fire-to-insurance/3"
+   },
+   {
+    "when": "1700s",
+    "event_id": null,
+    "headline": "Insurers send their own firefighters",
+    "text": "Metal badges on walls showed which company covered a building. Some can still be seen today.",
+    "link": "Putting out a fire cost insurers less than paying for a new house.",
+    "sources": [
+     [
+      "Wikipedia: Fire insurance mark",
+      "https://en.wikipedia.org/wiki/Fire_insurance_mark"
+     ]
+    ],
+    "scene": "chain/great-fire-to-insurance/4"
+   },
+   {
+    "when": "1866",
+    "event_id": null,
+    "headline": "London gets a public fire brigade",
+    "text": "The insurers’ brigades had joined forces in 1833. Later, they asked the government to take over.",
+    "link": "A huge blaze in 1861 showed the job was too big for private companies.",
+    "sources": [
+     [
+      "Wikipedia: London Fire Brigade",
+      "https://en.wikipedia.org/wiki/London_Fire_Brigade"
+     ]
+    ],
+    "scene": "chain/great-fire-to-insurance/5"
+   },
+   {
+    "when": "Today",
+    "event_id": null,
+    "headline": "The policy in your drawer",
+    "text": "Home insurance still covers fire, and the brigade that followed still answers London’s 999 calls.",
+    "link": "Cover grew to take in theft, storm damage and more.",
+    "sources": [
+     [
+      "Wikipedia: Property insurance",
+      "https://en.wikipedia.org/wiki/Property_insurance"
+     ],
+     [
+      "Wikipedia: London Fire Brigade",
+      "https://en.wikipedia.org/wiki/London_Fire_Brigade"
+     ]
+    ],
+    "scene": "chain/great-fire-to-insurance/6"
+   }
+  ]
+ },
+ {
+  "id": "smog-to-air-quality",
+  "title": "From a killer smog to cleaner air",
+  "steps": [
+   {
+    "when": "1952",
+    "event_id": "12-05_1952_a-deadly-smog-settles-on-londo",
+    "headline": "A deadly smog settles on London",
+    "text": "Coal smoke was trapped over the city for five days. Later research suggests up to 12,000 people died.",
+    "link": null,
+    "sources": [
+     [
+      "Smithsonian magazine",
+      "https://www.smithsonianmag.com/smart-news/how-an-extreme-combination-of-fog-and-air-pollution-brought-london-to-a-standstill-and-resulted-in-thousands-of-fatalities-180985515/"
+     ],
+     [
+      "Wikipedia: Great Smog of London",
+      "https://en.wikipedia.org/wiki/Great_Smog_of_London"
+     ]
+    ]
+   },
+   {
+    "when": "1956",
+    "event_id": null,
+    "headline": "Parliament passes the Clean Air Act",
+    "text": "Councils could set up areas where only smokeless fuel could be burned.",
+    "link": "The deaths, and pressure from MPs, pushed the government to act.",
+    "sources": [
+     [
+      "Smithsonian magazine",
+      "https://www.smithsonianmag.com/smart-news/how-an-extreme-combination-of-fog-and-air-pollution-brought-london-to-a-standstill-and-resulted-in-thousands-of-fatalities-180985515/"
+     ],
+     [
+      "Wikipedia: Clean Air Act 1956",
+      "https://en.wikipedia.org/wiki/Clean_Air_Act_1956"
+     ]
+    ],
+    "scene": "chain/smog-to-air-quality/2"
+   },
+   {
+    "when": "After 1956",
+    "event_id": null,
+    "headline": "Homes move away from smoky coal",
+    "text": "The new rules nudged families towards cleaner coal, electricity and gas.",
+    "link": "Most of the smoke had come from burning coal, a lot of it in people’s own fireplaces.",
+    "sources": [
+     [
+      "Wikipedia: Clean Air Act 1956",
+      "https://en.wikipedia.org/wiki/Clean_Air_Act_1956"
+     ],
+     [
+      "Wikipedia: Great Smog of London",
+      "https://en.wikipedia.org/wiki/Great_Smog_of_London"
+     ]
+    ],
+    "scene": "chain/smog-to-air-quality/3"
+   },
+   {
+    "when": "Today",
+    "event_id": null,
+    "headline": "A number for the air outside",
+    "text": "The UK gives air pollution a daily score from 1 to 10, with advice for people at higher risk.",
+    "link": "The black smoke has mostly gone, but traffic and other sources still pollute.",
+    "sources": [
+     [
+      "Wikipedia: Air quality index",
+      "https://en.wikipedia.org/wiki/Air_quality_index"
+     ],
+     [
+      "Wikipedia: Air pollution in the United Kingdom",
+      "https://en.wikipedia.org/wiki/Air_pollution_in_the_United_Kingdom"
+     ]
+    ],
+    "scene": "chain/smog-to-air-quality/4"
+   }
+  ]
+ },
+ {
+  "id": "ice-hole-to-freezer",
+  "title": "From a hole in the ice to your freezer",
+  "steps": [
+   {
+    "when": "Around 1912",
+    "event_id": null,
+    "headline": "Inuit fishers show how it’s done",
+    "text": "In Labrador, Clarence Birdseye saw fish freeze almost at once in the bitter air. Thawed and cooked, it still tasted fresh.",
+    "link": null,
+    "sources": [
+     [
+      "Smithsonian magazine",
+      "https://www.smithsonianmag.com/innovation/when-clarence-birdseye-tasted-trout-had-been-frozen-inuit-fisherman-changed-way-buy-food-180988815/"
+     ],
+     [
+      "Wikipedia: Clarence Birdseye",
+      "https://en.wikipedia.org/wiki/Clarence_Birdseye"
+     ]
+    ],
+    "scene": "chain/ice-hole-to-freezer/1"
+   },
+   {
+    "when": "1924",
+    "event_id": null,
+    "headline": "Birdseye builds a fast freezer",
+    "text": "He pressed packs of fish between very cold metal plates.",
+    "link": "Slow freezing makes big ice crystals that turn food mushy. Speed was the secret.",
+    "sources": [
+     [
+      "Smithsonian magazine",
+      "https://www.smithsonianmag.com/innovation/when-clarence-birdseye-tasted-trout-had-been-frozen-inuit-fisherman-changed-way-buy-food-180988815/"
+     ],
+     [
+      "Wikipedia: Clarence Birdseye",
+      "https://en.wikipedia.org/wiki/Clarence_Birdseye"
+     ]
+    ],
+    "scene": "chain/ice-hole-to-freezer/2"
+   },
+   {
+    "when": "1930",
+    "event_id": null,
+    "headline": "Frozen food reaches the shops",
+    "text": "Eighteen stores around Springfield, Massachusetts, tested whether people would buy it.",
+    "link": "A big food company had bought the business and could supply shops.",
+    "sources": [
+     [
+      "Wikipedia: Clarence Birdseye",
+      "https://en.wikipedia.org/wiki/Clarence_Birdseye"
+     ],
+     [
+      "Wikipedia: Frozen food",
+      "https://en.wikipedia.org/wiki/Frozen_food"
+     ]
+    ],
+    "scene": "chain/ice-hole-to-freezer/3"
+   },
+   {
+    "when": "1955",
+    "event_id": null,
+    "headline": "Britain meets the fish finger",
+    "text": "It was developed in Great Yarmouth and soon became a teatime regular.",
+    "link": "The brand had crossed the Atlantic, and frozen food was catching on.",
+    "sources": [
+     [
+      "Wikipedia: Birds Eye",
+      "https://en.wikipedia.org/wiki/Birds_Eye"
+     ],
+     [
+      "Wikipedia: Fish finger",
+      "https://en.wikipedia.org/wiki/Fish_finger"
+     ]
+    ],
+    "scene": "chain/ice-hole-to-freezer/4"
+   },
+   {
+    "when": "Today",
+    "event_id": null,
+    "headline": "Peas in the freezer drawer",
+    "text": "Fish, vegetables and whole meals can now wait for months until you want them.",
+    "link": "Home freezers went from a rarity to a normal part of the kitchen.",
+    "sources": [
+     [
+      "Smithsonian magazine",
+      "https://www.smithsonianmag.com/innovation/when-clarence-birdseye-tasted-trout-had-been-frozen-inuit-fisherman-changed-way-buy-food-180988815/"
+     ],
+     [
+      "Wikipedia: Frozen food",
+      "https://en.wikipedia.org/wiki/Frozen_food"
+     ]
+    ],
+    "scene": "chain/ice-hole-to-freezer/5"
+   }
+  ]
+ },
+ {
+  "id": "wedding-to-christmas-tree",
+  "title": "From a royal wedding to a Christmas tree",
+  "steps": [
+   {
+    "when": "1800",
+    "event_id": null,
+    "headline": "A queen puts up a tree",
+    "text": "Queen Charlotte, who was born in Germany, had a decorated tree at a children’s party in Windsor.",
+    "link": null,
+    "sources": [
+     [
+      "Wikipedia: Christmas tree",
+      "https://en.wikipedia.org/wiki/Christmas_tree"
+     ],
+     [
+      "Wikipedia: Charlotte of Mecklenburg-Strelitz",
+      "https://en.wikipedia.org/wiki/Charlotte_of_Mecklenburg-Strelitz"
+     ]
+    ],
+    "scene": "chain/wedding-to-christmas-tree/1"
+   },
+   {
+    "when": "1840",
+    "event_id": "02-10_1840_queen-victoria-marries-prince",
+    "headline": "Queen Victoria marries Prince Albert",
+    "text": "He was German too, and their family Christmas trees set a fashion.",
+    "link": "The custom had stayed mostly inside the royal family until then.",
+    "sources": [
+     [
+      "Smithsonian magazine",
+      "https://www.smithsonianmag.com/smart-news/one-of-britains-most-beloved-royal-couples-wed-on-this-day-in-1840-180985978/"
+     ],
+     [
+      "Wikipedia: Christmas tree",
+      "https://en.wikipedia.org/wiki/Christmas_tree"
+     ]
+    ]
+   },
+   {
+    "when": "1848",
+    "event_id": null,
+    "headline": "The royal tree makes the papers",
+    "text": "The Illustrated London News showed the family gathered round it at Windsor. Many homes copied the idea.",
+    "link": "Readers were curious about how the royals spent Christmas.",
+    "sources": [
+     [
+      "The National Archives",
+      "https://www.nationalarchives.gov.uk/education/families/christmas/decorations/works-21-291/"
+     ],
+     [
+      "Wikipedia: Christmas tree",
+      "https://en.wikipedia.org/wiki/Christmas_tree"
+     ]
+    ],
+    "scene": "chain/wedding-to-christmas-tree/3"
+   },
+   {
+    "when": "1882",
+    "event_id": null,
+    "headline": "A tree lights up with electric bulbs",
+    "text": "Edward Johnson, who worked with Thomas Edison, put 80 small bulbs on his tree in New York.",
+    "link": "Until then trees were lit with real candles, which could set them alight.",
+    "sources": [
+     [
+      "Library of Congress",
+      "https://blogs.loc.gov/loc/2020/12/a-seasonal-perennial-who-invented-christmas-tree-lights/"
+     ],
+     [
+      "Wikipedia: Christmas lights",
+      "https://en.wikipedia.org/wiki/Christmas_lights"
+     ]
+    ],
+    "scene": "chain/wedding-to-christmas-tree/4"
+   },
+   {
+    "when": "Today",
+    "event_id": null,
+    "headline": "The tree in your front room",
+    "text": "Real or plastic, with LEDs instead of candles, it follows a German custom that is centuries old.",
+    "link": "Lights became cheap enough for everyone, and plastic trees joined real ones.",
+    "sources": [
+     [
+      "Wikipedia: Christmas tree",
+      "https://en.wikipedia.org/wiki/Christmas_tree"
+     ],
+     [
+      "Wikipedia: Christmas lights",
+      "https://en.wikipedia.org/wiki/Christmas_lights"
+     ]
+    ],
+    "scene": "chain/wedding-to-christmas-tree/5"
+   }
+  ]
+ },
+ {
+  "id": "titanic-to-lifeboat-drill",
+  "title": "From the Titanic to your lifeboat drill",
+  "steps": [
+   {
+    "when": "1912",
+    "event_id": "04-15_1912_the-titanic-sinks",
+    "headline": "The Titanic sinks",
+    "text": "She had lifeboats for only about half of the people on board. More than 1,500 died.",
+    "link": null,
+    "sources": [
+     [
+      "Smithsonian magazine",
+      "https://www.smithsonianmag.com/history/titanic-sank-this-morning-102770115/"
+     ],
+     [
+      "Wikipedia: Titanic",
+      "https://en.wikipedia.org/wiki/Titanic"
+     ]
+    ]
+   },
+   {
+    "when": "1914",
+    "event_id": null,
+    "headline": "Thirteen nations agree new rules",
+    "text": "Ships would need a lifeboat place for everyone, drills for the crew and, on many ships, a radio watch day and night.",
+    "link": "The disaster showed that old rules had not kept up with bigger ships.",
+    "sources": [
+     [
+      "The National Archives",
+      "https://www.nationalarchives.gov.uk/explore-the-collection/stories/the-convention-for-the-safety-of-life-at-sea/"
+     ],
+     [
+      "Wikipedia: SOLAS Convention",
+      "https://en.wikipedia.org/wiki/SOLAS_Convention"
+     ]
+    ],
+    "scene": "chain/titanic-to-lifeboat-drill/2"
+   },
+   {
+    "when": "1914",
+    "event_id": null,
+    "headline": "A patrol starts watching for icebergs",
+    "text": "It still warns ships in the North Atlantic about ice.",
+    "link": "The same agreement set up a shared patrol in the waters where she sank.",
+    "sources": [
+     [
+      "Wikipedia: International Ice Patrol",
+      "https://en.wikipedia.org/wiki/International_Ice_Patrol"
+     ]
+    ],
+    "scene": "chain/titanic-to-lifeboat-drill/3"
+   },
+   {
+    "when": "1974",
+    "event_id": null,
+    "headline": "The rules are rewritten for modern ships",
+    "text": "This version is still in force, and has been updated many times since.",
+    "link": "War stopped the 1914 deal from taking full effect, so later ones built on it.",
+    "sources": [
+     [
+      "The National Archives",
+      "https://www.nationalarchives.gov.uk/explore-the-collection/stories/the-convention-for-the-safety-of-life-at-sea/"
+     ],
+     [
+      "Wikipedia: SOLAS Convention",
+      "https://en.wikipedia.org/wiki/SOLAS_Convention"
+     ]
+    ],
+    "scene": "chain/titanic-to-lifeboat-drill/4"
+   },
+   {
+    "when": "Today",
+    "event_id": null,
+    "headline": "“Please go to your muster station”",
+    "text": "Cruise passengers are shown where to go in an emergency before the ship leaves port.",
+    "link": "Countries that own almost all the world’s merchant shipping have signed up.",
+    "sources": [
+     [
+      "Wikipedia: Muster drill",
+      "https://en.wikipedia.org/wiki/Muster_drill"
+     ],
+     [
+      "Wikipedia: SOLAS Convention",
+      "https://en.wikipedia.org/wiki/SOLAS_Convention"
+     ]
+    ],
+    "scene": "chain/titanic-to-lifeboat-drill/5"
+   }
+  ]
+ },
+ {
+  "id": "word-cross-to-phone-puzzle",
+  "title": "From a “Word-Cross” to your daily puzzle",
+  "steps": [
+   {
+    "when": "1913",
+    "event_id": "12-21_1913_the-first-crossword-appears-in",
+    "headline": "A newspaper prints a “Word-Cross”",
+    "text": "Arthur Wynne, who was born in Liverpool, made it for the New York World. The words later swapped places.",
+    "link": null,
+    "sources": [
+     [
+      "Smithsonian magazine",
+      "https://www.smithsonianmag.com/arts-culture/crossword-became-american-pastime-180973558/"
+     ],
+     [
+      "Wikipedia: Arthur Wynne",
+      "https://en.wikipedia.org/wiki/Arthur_Wynne"
+     ]
+    ]
+   },
+   {
+    "when": "1924",
+    "event_id": null,
+    "headline": "Crosswords become a craze",
+    "text": "A New York publisher sold a whole book of them, with a pencil attached.",
+    "link": "Readers had grown fond of the weekly puzzle and wanted more.",
+    "sources": [
+     [
+      "Smithsonian magazine",
+      "https://www.smithsonianmag.com/arts-culture/crossword-became-american-pastime-180973558/"
+     ],
+     [
+      "Wikipedia: Crossword",
+      "https://en.wikipedia.org/wiki/Crossword"
+     ]
+    ],
+    "scene": "chain/word-cross-to-phone-puzzle/2"
+   },
+   {
+    "when": "1930",
+    "event_id": null,
+    "headline": "The Times prints one, after some persuading",
+    "text": "Its first setter, Adrian Bell, had never even solved a crossword. He went on to set about 5,000.",
+    "link": "A rival paper was winning over readers with its own daily crossword.",
+    "sources": [
+     [
+      "Wikipedia: Adrian Bell",
+      "https://en.wikipedia.org/wiki/Adrian_Bell"
+     ]
+    ],
+    "scene": "chain/word-cross-to-phone-puzzle/3"
+   },
+   {
+    "when": "2021",
+    "event_id": null,
+    "headline": "A five-letter word goes viral",
+    "text": "Josh Wardle made a word game for his partner. It gave everyone the same single puzzle each day.",
+    "link": "The couple had been enjoying daily newspaper puzzles together.",
+    "sources": [
+     [
+      "Wikipedia: Wordle",
+      "https://en.wikipedia.org/wiki/Wordle"
+     ]
+    ],
+    "scene": "chain/word-cross-to-phone-puzzle/4"
+   },
+   {
+    "when": "Today",
+    "event_id": null,
+    "headline": "One small puzzle with your morning tea",
+    "text": "Many people now do theirs on a phone, but the pleasure hasn’t changed much since 1913.",
+    "link": "Newspapers and game makers put their daily puzzles on phones.",
+    "sources": [
+     [
+      "Smithsonian magazine",
+      "https://www.smithsonianmag.com/arts-culture/crossword-became-american-pastime-180973558/"
+     ],
+     [
+      "Wikipedia: Crossword",
+      "https://en.wikipedia.org/wiki/Crossword"
+     ]
+    ],
+    "scene": "chain/word-cross-to-phone-puzzle/5"
+   }
+  ]
  }
 ]
