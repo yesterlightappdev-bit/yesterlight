@@ -34,7 +34,7 @@ Results for a claim: `confirmed` (two or more independent sources), `one_source`
 
 ## 2. Writing
 
-Read it as a stranger would, in two seconds, on a lock screen. It should be clear without knowing the event, specific, and in plain British English. Headline: one sentence, at most 90 characters, true now, and about life now. People can open a past day or share a card, so "today" must mean nowadays and never the anniversary ("a part first shown off today"). Story: short, with a human detail. No em-dashes, semicolons, jargon, hype ("changed the world forever"), stock AI phrasing, puns on deaths, questions or exclamation marks. Title, headline, story and today should not repeat each other. Suggest a change only when it makes the event clearer, truer or safer, not because you would have put it differently.
+Read it as a stranger would, in two seconds, on a lock screen. It should be clear without knowing the event, specific, and in plain British English. Headline: one sentence, at most 90 characters, true now, and about life now. People can open a past day or share a card, so "today" must mean nowadays and never the anniversary ("a part first shown off today"). Story: short, with a human detail. No em-dashes, semicolons, jargon, hype ("changed the world forever"), stock AI phrasing, puns on deaths, questions or exclamation marks. Title, headline, story and today should not repeat each other. The app's whole point is how the past shaped now, so the `today` line needs a real effect on life today: something people still use, do, say, visit in numbers, or are protected by. A plaque, a museum piece or a later date in the past is a weak last resort. Suggest a change only when it makes the event clearer, truer or safer, not because you would have put it differently.
 
 With one event a day, a story of two short paragraphs (about 40 to 80 words in all) reads better than a single line. If the current one is shorter, write `fuller_story` from facts you have confirmed, with a human detail, in your own words. List its claims too. If you lack the facts, leave it empty. A fuller story alone does not make the verdict `fix`.
 
@@ -82,8 +82,8 @@ If you are asked for a quick pass, do the same work with less reading, so that t
 - Start with events whose only link is Wikipedia. Aim for one or two permitted pages per event, and about 3 page openings each at most.
 - Check the date, title, headline and today line first, then the story's numbers, names and superlatives.
 - Check the writing in full. A today line that repeats the headline always gets a new one.
-- For the photo, compare the record with its Commons page only, and look at the picture.
-- Add `"deep": "why"` to any event with a conflict between sources, a claim that looks too strong and that you could not settle, a "first" or "because of" with no good source, or a person or subject that could bring trouble. Use `"deep": ""` for the rest. When in doubt, ask for the deep check.
+- For the photo, look at the picture and compare the record with its Commons page. If you were given a file of saved Commons pages, use that instead of opening the site.
+- Add `"deep": "why"` to any event with a conflict between sources, a claim that looks too strong and that you could not settle, a "first" or "because of" with no good source, a person or subject that could bring trouble, or a headline or today line that you had to replace with something duller or weaker. Use `"deep": ""` for the rest. When in doubt, ask for the deep check.
 
 ## Findings format
 
