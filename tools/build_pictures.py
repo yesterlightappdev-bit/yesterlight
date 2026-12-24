@@ -7,7 +7,7 @@ BAD_PHOTOS says which photos failed a check, {"event id": "the photo's page"}. A
 Photos are made smaller, so that the whole year fits inside the app and it never needs the internet.
 Needs Pillow. Only photos for events in src/data/events.json are kept. An event without one just has no photo on its story page.
 """
-import io, json, pathlib, shutil, sys
+import io, json, pathlib, shutil, sys, unicodedata
 
 from PIL import Image, ImageCms, ImageOps
 
@@ -40,16 +40,21 @@ def shrink(path):
     return image
 
 
+def plain(name):
+    """Without accents, so the file name works on every computer."""
+    return unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode()
+
+
 for e in sorted(entries, key=lambda e: e["id"]):
     if e["id"] not in events:
         unknown.append(e["id"])
         continue
     image = shrink(source / e["file"])
-    image.save(out / f"{e['id']}.jpg", quality=62, optimize=True, progressive=True)
+    image.save(out / f"{plain(e['id'])}.jpg", quality=62, optimize=True, progressive=True)
     photo = {"width": image.width, "height": image.height, "caption": e["shows"].replace("'", "’"), "credit": e["credit"], "source": e["source_page"],
              "licence": e["licence"], "licenceUrl": e["licence_url"].replace("http://", "https://")}
     assert all(photo.values()), f"{e['id']}: something is missing"
-    lines.append(f"  {json.dumps(e['id'])}: {{ image: require('../../assets/pictures/{e['id']}.jpg'), ...{json.dumps(photo, ensure_ascii=False)} }},\n")
+    lines.append(f"  {json.dumps(e['id'], ensure_ascii=False)}: {{ image: require('../../assets/pictures/{plain(e['id'])}.jpg'), ...{json.dumps(photo, ensure_ascii=False)} }},\n")
 
 (root / "src/data/pictures.ts").write_text(
     "// Written by tools/build_pictures.py. Don't edit by hand.\n"
