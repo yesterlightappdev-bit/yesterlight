@@ -27,8 +27,8 @@ export default function Story() {
   if (!event) {
     return (
       <View style={{ flex: 1, justifyContent: 'center', padding: 24, gap: 16 }}>
-        <Text style={styles.supportText}>This story isn’t in the app any more.</Text>
-        <Button onPress={goBack} style={{ justifyContent: 'center' }}><Text style={styles.supportText}>Back to today</Text></Button>
+        <Text style={styles.missing}>This story isn’t in the app any more.</Text>
+        <Button onPress={goBack} style={{ justifyContent: 'center' }}><Text style={[styles.missing, { textDecorationLine: 'underline' }]}>Back to today</Text></Button>
       </View>
     );
   }
@@ -67,5 +67,6 @@ const styles = StyleSheet.create({
   headline: { color: INK, fontFamily: FONT.display, fontSize: 34, lineHeight: 40 },
   support: { flexDirection: 'row', alignItems: 'baseline', gap: 14, marginTop: 14 },
   year: { fontFamily: FONT.display, fontSize: 26, lineHeight: 32 },
+  missing: { color: SOFT, fontFamily: FONT.medium, fontSize: 17, lineHeight: 24 },
   supportText: { flex: 1, color: SOFT, fontFamily: FONT.medium, fontSize: 16, lineHeight: 22 },
 });

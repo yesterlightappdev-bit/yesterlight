@@ -1,9 +1,11 @@
 """Builds src/data/events.json, the event list that ships inside the app.
 
-  python3 tools/build_events.py STARTER_EVENTS.json [--picks PICKS.json] [--archive ARCHIVE_SHORTLIST.json]
+  python3 tools/build_events.py STARTER_EVENTS.json [--picks PICKS.json] [--wording WORDING.json] [--text TEXT.json] [--archive ARCHIVE_SHORTLIST.json]
 
 The app shows one event a day. PICKS says which: {"MM-DD": "event id"}. The other events stay in the source files and
 out of the app. Without PICKS everything is built in, and the first event of each day is the one that shows.
+WORDING replaces headlines: {"event id": "headline"}. A story can be read on any day, so "today" mustn't mean its date.
+TEXT holds the checked wording, {"event id": {"title", "lead", "story", "today", "place", "sources"}}. It wins over everything else.
 
 Order within a day decides what the app shows first:
   1. tools/featured.json   full stories with a figure and named sources
@@ -24,6 +26,8 @@ root = pathlib.Path(__file__).resolve().parent.parent
 args = argparse.ArgumentParser()
 args.add_argument("starter")
 args.add_argument("--picks")
+args.add_argument("--wording")
+args.add_argument("--text")
 args.add_argument("--archive")
 args = args.parse_args()
 starter, picks, archive = (json.load(open(p, encoding="utf-8")) if p else [] for p in (args.starter, args.picks, args.archive))
@@ -89,6 +93,20 @@ if picks:
         assert id in known, f"{date}: {id} is not an event in the app"
         assert known[id]["date"] == date, f"{id} is not on {date}"
     events = [known[id] for id in picks.values()]
+
+wording = json.load(open(args.wording, encoding="utf-8")) if args.wording else {}
+for e in events:
+    if e["id"] in wording:
+        e["lead"] = curly(wording.pop(e["id"]))
+text = json.load(open(args.text, encoding="utf-8")) if args.text else {}
+for e in events:
+    for key, value in text.get(e["id"], {}).items():
+        assert key in ("title", "lead", "story", "today", "place", "sources"), f"{e['id']}: {key}"
+        e[key] = [[curly(name), url] for name, url in value] if key == "sources" else [curly(t) for t in value] if key == "story" else curly(value)
+        if key == "today":
+            e.pop("impact", None)  # the app shows this in place of `today` when there is one
+if wording:
+    print("new headlines for events that aren't in the app:", sorted(wording))
 
 days = {}
 for e in events:
