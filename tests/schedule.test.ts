@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { SCENES } from '../src/lib/scenes.ts';
+import { SCENES, sceneSvg } from '../src/lib/scenes.ts';
 import { cardLines, clock, currentIndex, dayKey, slotsFor, upcoming, whatHappened, yearText, type EventsByDay } from '../src/lib/schedule.ts';
 
 const events: EventsByDay = JSON.parse(readFileSync(new URL('../src/data/events.json', import.meta.url), 'utf8'));
@@ -81,5 +81,26 @@ test('every front screen in the first two weeks has a drawing made for its own e
       assert.ok(!used.has(event.scene), `${event.scene} is used twice`);
       used.add(event.scene);
     }
+  }
+});
+
+test('every drawing made for one event is used by exactly that event', () => {
+  const drawings = Object.keys(SCENES).filter((name) => /^\d\d-\d\d_/.test(name));
+  assert.ok(drawings.length >= 420);
+  const all = Object.values(events).flat();
+  for (const name of drawings) {
+    const users = all.filter((event) => event.scene === name);
+    assert.equal(users.length, 1, name);
+    assert.equal(name, `${users[0].date}_${users[0].year}`);
+  }
+  for (const event of all) assert.ok(!event.scene || event.scene in SCENES, event.id);
+});
+
+test('drawings are complete and keep their gradient names apart', () => {
+  for (const name of Object.keys(SCENES)) {
+    const svg = sceneSvg(name, 'x1');
+    assert.doesNotMatch(svg, /undefined|NaN|\[object/, name);
+    const ids = new Set([...svg.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]));
+    for (const [, used] of svg.matchAll(/url\(#([^)]+)\)/g)) assert.ok(ids.has(used), `${name}: ${used}`);
   }
 });

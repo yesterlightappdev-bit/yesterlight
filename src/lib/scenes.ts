@@ -1,27 +1,22 @@
 // Every background in the app, drawn as SVG on a 390 x 844 canvas.
 // The subject sits between y=190 and y=520; the card covers what's below that.
+import { make, range, type Scene } from './draw.ts';
+import { aprilJune } from './drawings/april-june.ts';
+import { februaryMarch } from './drawings/february-march.ts';
+import { january } from './drawings/january.ts';
+import { julySeptember } from './drawings/july-september.ts';
+import { septemberDecember } from './drawings/september-december.ts';
 import type { HistoryEvent } from './schedule.ts';
-
-type Scene = {
-  sky: [top: string, bottom: string];
-  ground: string; // the page colour the picture fades into
-  chip: string; // buttons that float over the picture
-  tint: string; // the accent for years and panels
-  art: string;
-};
 
 const lin = (id: string, a: string, b: string, dir = 'x1="0" y1="0" x2="0" y2="1"') =>
   `<linearGradient id="${id}" ${dir}><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
 const defs = (...parts: string[]) => `<defs>${parts.join('')}</defs>`;
 const DIAG = 'x1="0" y1="0" x2="1" y2="1"';
-const range = (n: number) => Array.from({ length: n }, (_, i) => i);
 /** Scattered in a fixed pattern, so a scene looks the same every time. */
 const stars = (n: number, maxY = 520, color = '#fff') =>
   range(n).map((i) => `<circle cx="${(i * 137.5) % 390}" cy="${(i * i * 31 + i * 71) % maxY}" r="${i % 7 === 0 ? 1.8 : 0.9}" fill="${color}" opacity="${0.35 + (i % 5) * 0.12}"/>`).join('');
 const line = (d: string, color: string, w = 2, extra = '') =>
   `<path d="${d}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${extra}/>`;
-
-const make = (top: string, bottom: string, ground: string, chip: string, tint: string, art: string): Scene => ({ sky: [top, bottom], ground, chip, tint, art });
 
 const gear = (cx: number, cy: number, r: number, teeth: number, fill: string, hole: string) =>
   `<g>${range(teeth).map((i) => `<rect x="${cx - r * 0.13}" y="${cy - r * 1.2}" width="${r * 0.26}" height="${r * 0.4}" rx="3" fill="${fill}" transform="rotate(${(360 / teeth) * i} ${cx} ${cy})"/>`).join('')}<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}"/><circle cx="${cx}" cy="${cy}" r="${r * 0.62}" fill="${hole}"/><circle cx="${cx}" cy="${cy}" r="${r * 0.2}" fill="${fill}"/>${range(3).map((i) => `<rect x="${cx - r * 0.07}" y="${cy - r * 0.65}" width="${r * 0.14}" height="${r * 1.3}" fill="${fill}" transform="rotate(${60 * i} ${cx} ${cy})"/>`).join('')}</g>`;
@@ -43,7 +38,15 @@ const SOUTH_AMERICA = [[-77, 8], [-72, 12], [-62, 10], [-52, 5], [-50, 0], [-44,
 const AFRICA = [[-6, 35], [10, 37], [11, 33], [20, 31], [32, 31], [36, 23], [39, 16], [43, 12], [51, 11], [47, 4], [40, -3], [40, -11], [35, -20], [33, -26], [27, -33], [19, -34], [15, -27], [12, -17], [13, -8], [9, -1], [9, 4], [4, 6], [-8, 4], [-13, 8], [-17, 14], [-17, 21], [-10, 30]];
 const land = (coast: number[][], x: number, y: number) => `M${coast.map(([lon, lat]) => `${(x + lon * 2.55).toFixed(1)} ${(y - lat * 2.55).toFixed(1)}`).join('L')}Z`;
 
-export const SCENES = {
+export const SCENES: Record<string, Scene> = {
+  // Keyed by date and year. tools/drawn.json says which event each one belongs to.
+  ...january,
+  ...februaryMarch,
+  ...aprilJune,
+  ...julySeptember,
+  ...septemberDecember,
+
+  // 23 December to 6 January, then the ones that stand for a whole category.
   transistor: make('#2c4143', '#101a1b', '#101a1b', '#34494b', '#e6c27c',
     `${defs(lin('tr2', '#6f8b89', '#2f4545', DIAG), lin('tr3', '#8ea3a1', '#4d6261', 'x1="0" y1="0" x2="1" y2="0"'))}
     <g fill="none" stroke="#a9c4c0" stroke-width="1.2">${[70, 125, 190, 265, 350].map((r, i) => `<circle cx="195" cy="506" r="${r}" opacity="${0.34 - i * 0.06}"/>`).join('')}</g>
@@ -279,11 +282,9 @@ export const SCENES = {
     `<path d="M212 196H352V360H212Z" fill="#fff0cf"/>${line('M282 196V360M212 278H352', '#a9806a', 6)}${line('M212 196H352V360H212Z', '#a9806a', 8)}<path d="M0 466H390V844H0Z" fill="#a8755a"/><path d="M0 466H390V476H0Z" fill="#c99476"/>
     ${range(8).map((i) => { const w = 104 - i * 12; const y = range(i).reduce((sum, k) => sum + (104 - k * 12) * 0.5, 0); return `<path d="M${112 - w / 2} ${(500 - y - w * 0.5).toFixed(1)}H${112 + w / 2}V${(500 - y).toFixed(1)}H${112 - w / 2}Z" fill="#ef9aa8"/><path d="M${112 + w * 0.2} ${(500 - y - w * 0.5).toFixed(1)}H${112 + w / 2}V${(500 - y).toFixed(1)}H${112 + w * 0.2}Z" fill="#cf7488"/>`; }).join('')}
     <path d="M236 372H246V500H236ZM300 372H310V500H300Z" fill="#7d4f34"/><path d="M236 384H310V396H236ZM236 406H310V416H236Z" fill="#a86c45"/><path d="M226 440H320V454H226Z" fill="#c98752"/><path d="M228 454H238V512H228ZM308 454H318V512H308Z" fill="#8f5a38"/><path d="M340 486H372V518H340Z" fill="#5f9aa8"/><circle cx="196" cy="504" r="15" fill="#f0b64f"/>`),
-} satisfies Record<string, Scene>;
+};
 
-export type SceneName = keyof typeof SCENES;
-
-const BY_CATEGORY: Record<string, SceneName> = {
+const BY_CATEGORY: Record<string, string> = {
   'Ancient world': 'ancient',
   'Arts & culture': 'book',
   'Books & art': 'book',
@@ -309,16 +310,16 @@ const BY_CATEGORY: Record<string, SceneName> = {
   'Weird & wonderful': 'eclipse',
 };
 
-export function sceneName(event: HistoryEvent): SceneName {
-  if (event.scene && event.scene in SCENES) return event.scene as SceneName;
+export function sceneName(event: HistoryEvent): string {
+  if (event.scene && event.scene in SCENES) return event.scene;
   return BY_CATEGORY[event.category] ?? 'eclipse';
 }
 
 export const sceneFor = (event: HistoryEvent): Scene => SCENES[sceneName(event)];
 
 /** `uid` keeps gradient names apart when the same picture is on two screens at once. */
-export function sceneSvg(name: SceneName, uid = ''): string {
-  const { sky, art } = SCENES[name] as Scene;
+export function sceneSvg(name: string, uid = ''): string {
+  const { sky, art } = SCENES[name];
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 844" preserveAspectRatio="xMidYMin slice"><defs>${lin(`sky-${name}`, sky[0], sky[1])}</defs><rect width="390" height="844" fill="url(#sky-${name})"/>${art}</svg>`;
   return svg.replace(/ id="([^"]+)"/g, ` id="$1${uid}"`).replace(/url\(#([^)]+)\)/g, `url(#$1${uid})`);
 }

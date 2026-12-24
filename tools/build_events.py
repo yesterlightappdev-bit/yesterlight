@@ -7,7 +7,10 @@ Order within a day decides what the app shows first:
   2. tools/written.py      short stories led by how the past shaped today
   3. STARTER_EVENTS        short stories. Those whose link to today has a source come first and lead with it;
                            the rest show only what happened
-  4. ARCHIVE_SHORTLIST     plain Wikipedia text (CC BY-SA 4.0), no link to today yet
+  4. ARCHIVE_SHORTLIST     plain text from Wikipedia (CC BY-SA 4.0), Wikidata (CC0) and a list of football results (CC0),
+                           no link to today yet
+
+tools/drawn.json says which STARTER_EVENTS have a drawing of their own (src/lib/drawings). Within a day those come first.
 """
 import json, pathlib, re, sys
 
@@ -18,13 +21,19 @@ starter, archive = (json.load(open(p, encoding="utf-8")) for p in sys.argv[1:3])
 events = json.load(open(root / "tools/featured.json", encoding="utf-8")) + written.events()
 taken = {(e["date"], e["year"]) for e in events}
 
-for e in sorted(starter, key=lambda e: not e["today_checked"]):
+drawn = json.load(open(root / "tools/drawn.json", encoding="utf-8"))
+if missing := drawn.keys() - {e["id"] for e in starter}:
+    print("drawings whose event has gone:", sorted(missing))
+
+for e in sorted(starter, key=lambda e: (not e["today_checked"], e["id"] not in drawn)):
     if (e["date"], e["year"]) in taken:
         continue
     out = {k: e[k] for k in ("id", "date", "year", "category", "title")}
     if e["today_checked"]:
         out |= {"lead": e["lead"], "today": e["today"]}
     out["story"] = [e["story"]] + ([e["date_note"]] if e.get("date_note") else [])
+    if e["id"] in drawn:
+        out["scene"] = drawn[e["id"]]
     if e.get("place"):
         out["place"] = e["place"]
     urls = [e["source"]] + ([e["today_source"]] if e["today_checked"] and e["today_source"] != e["source"] else [])
@@ -47,9 +56,15 @@ for e in archive:
         continue
     if UNSUITABLE.search(e["text"]):
         continue
-    events.append({"id": e["id"], "date": e["date"], "year": e["year"], "category": e["category"],
-                   "story": [" ".join(e["text"].split())], "credit": e["licence"],
-                   "sources": [["Wikipedia" if "wikipedia.org" in e["url"] else e["source"], e["url"]]] if e["url"] else []})
+    out = {"id": e["id"], "date": e["date"], "year": e["year"], "category": e["category"], "story": [" ".join(e["text"].split())]}
+    # `credit` is where the words come from. For Wikidata the link is only further reading.
+    if e["source"] == "English Wikipedia":
+        out |= {"credit": "Wikipedia", "sources": [["Wikipedia", e["url"]]]}
+    elif e["source"] == "Wikidata":
+        out |= {"credit": "Wikidata", "sources": [["More on Wikipedia", e["url"]]]}
+    else:
+        out["sources"] = [[e["source"], e["url"]]]
+    events.append(out)
 
 days = {}
 for e in events:
