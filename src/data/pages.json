@@ -135,6 +135,30 @@
     "kind": "heading",
     "spans": [
      {
+      "text": "People in our events"
+     }
+    ]
+   },
+   {
+    "kind": "text",
+    "spans": [
+     {
+      "text": "Some events name real people, including people who are alive today. What we say about them comes from published sources, mainly Wikipedia, linked on each story page. We use it to tell history, which in legal terms is our “legitimate interest”."
+     }
+    ]
+   },
+   {
+    "kind": "text",
+    "spans": [
+     {
+      "text": "If an event is about you or someone close to you, you can ask us to correct it or take it out. Email [support email]."
+     }
+    ]
+   },
+   {
+    "kind": "heading",
+    "spans": [
+     {
       "text": "Your rights"
      }
     ]
@@ -143,7 +167,7 @@
     "kind": "text",
     "spans": [
      {
-      "text": "You can ask us for a copy of the information we hold about you. You can also ask us to correct it, delete it, limit how we use it or stop using it. Email [support email]."
+      "text": "You can ask us for a copy of the information we hold about you. You can also ask us to correct it, delete it, limit how we use it or stop using it. It’s free to ask, and we’ll answer within one month. Email [support email]."
      }
     ]
    },
@@ -174,7 +198,7 @@
     "kind": "text",
     "spans": [
      {
-      "text": "Pastember isn’t designed specially for children, and some events involve war, disaster or death. The app doesn’t ask anyone’s age and doesn’t collect information from anyone, including children."
+      "text": "Pastember is meant for people aged 16 and over, because some events involve war, disaster or death. The app doesn’t ask anyone’s age and doesn’t collect information from anyone, including children."
      }
     ]
    },
@@ -259,7 +283,7 @@
     "kind": "text",
     "spans": [
      {
-      "text": "We want every event to be right, but history is often disputed and we make mistakes. Please check the original sources before relying on anything here for study, work or publication. Our "
+      "text": "Pastember is for interest and enjoyment. We take care over every event, but we can’t promise that everything is complete, up to date or free of mistakes, and historians often disagree. Please check the original sources before relying on anything here for study, work or publication. Our "
      },
      {
       "text": "“How we make Pastember” page",
@@ -274,7 +298,30 @@
     "kind": "text",
     "spans": [
      {
-      "text": "Some events involve war, disaster, injustice or death."
+      "text": "Some events involve war, disaster, injustice or death. We include them because they happened and still matter, not to cause offence or take sides."
+     }
+    ]
+   },
+   {
+    "kind": "heading",
+    "spans": [
+     {
+      "text": "Mistakes and removal requests"
+     }
+    ]
+   },
+   {
+    "kind": "text",
+    "spans": [
+     {
+      "text": "If something is wrong, unfair or shouldn’t be in the app, email [support email]. Our "
+     },
+     {
+      "text": "“How we make Pastember” page",
+      "url": "app:making"
+     },
+     {
+      "text": " explains what to send and what we’ll do."
      }
     ]
    },
@@ -294,7 +341,7 @@
       "bold": true
      },
      {
-      "text": " you’re welcome to share screenshots of Pastember."
+      "text": " you’re welcome to share screenshots of Pastember, as long as they don’t suggest that we endorse something."
      }
     ]
    },
@@ -302,11 +349,11 @@
     "kind": "bullet",
     "spans": [
      {
-      "text": "Wikipedia text and licensed photos:",
+      "text": "Photos and historical pictures:",
       "bold": true
      },
      {
-      "text": " these belong to their authors. You can reuse them under the licences shown beside them, and nothing in these terms limits that."
+      "text": " these come from other people. The licence under each one says how you can use it, and nothing in these terms limits that."
      }
     ]
    },
@@ -314,11 +361,11 @@
     "kind": "bullet",
     "spans": [
      {
-      "text": "Everything else:",
+      "text": "Drawings, headlines and stories:",
       "bold": true
      },
      {
-      "text": " please ask before copying our drawings, headlines or design into another product."
+      "text": " please ask before copying them into another product."
      }
     ]
    },
@@ -428,7 +475,7 @@
     "kind": "text",
     "spans": [
      {
-      "text": "Pastember is built on work that other people have shared freely. Thank you to the volunteers of Wikipedia, Wikidata and Wikimedia Commons, and to every photographer and archive credited in the app."
+      "text": "Pastember is built on work that other people have shared freely. Thank you to the volunteers of Wikipedia and Wikimedia Commons, and to every photographer and archive credited in the app."
      }
     ]
    },
@@ -441,80 +488,24 @@
     ]
    },
    {
-    "kind": "source",
+    "kind": "text",
     "spans": [
      {
-      "text": "Events with a headline and a short story"
-     }
-    ],
-    "from": [
+      "text": "The headlines and stories are written for Pastember. The facts come from the sources linked on each story page, mostly "
+     },
      {
-      "text": "Written for Pastember from the sources linked on the story page, mostly Wikipedia"
-     }
-    ],
-    "licence": [
+      "text": "Wikipedia",
+      "url": "https://en.wikipedia.org/"
+     },
      {
-      "text": "Ours, except any wording adapted from Wikipedia, which is under CC BY-SA 4.0"
-     }
-    ]
-   },
-   {
-    "kind": "source",
-    "spans": [
-     {
-      "text": "Other events marked “Text from Wikipedia”"
-     }
-    ],
-    "from": [
-     {
-      "text": "English Wikipedia, by its volunteer writers. Long entries are shortened on cards and notifications"
-     }
-    ],
-    "licence": [
+      "text": ". Any wording that is still close to Wikipedia’s is available under its licence, "
+     },
      {
       "text": "CC BY-SA 4.0",
       "url": "https://creativecommons.org/licenses/by-sa/4.0/"
-     }
-    ]
-   },
-   {
-    "kind": "source",
-    "spans": [
-     {
-      "text": "Some film, TV, music, game and ancient history entries"
-     }
-    ],
-    "from": [
-     {
-      "text": "Wikidata",
-      "url": "https://www.wikidata.org/"
-     }
-    ],
-    "licence": [
-     {
-      "text": "CC0 (free for any use)"
-     }
-    ]
-   },
-   {
-    "kind": "source",
-    "spans": [
-     {
-      "text": "Some football results"
-     }
-    ],
-    "from": [
-     {
-      "text": "International football results",
-      "url": "https://github.com/martj42/international_results"
      },
      {
-      "text": ", a public collection"
-     }
-    ],
-    "licence": [
-     {
-      "text": "CC0 (free for any use)"
+      "text": "."
      }
     ]
    },
@@ -553,7 +544,7 @@
     "kind": "text",
     "spans": [
      {
-      "text": "We resize them, crop some of them and tone them lightly. Where a picture’s licence is “share alike” (CC BY-SA), our version is available under that same licence."
+      "text": "We choose pictures listed there as public domain, or as free to use without conditions or with a simple credit. We rely on what Wikimedia Commons says about each one, and that can be wrong. We resize them, crop some of them and tone them lightly."
      }
     ]
    },
@@ -605,7 +596,7 @@
     "kind": "text",
     "spans": [
      {
-      "text": "Wikipedia, the Wikimedia Foundation, and the people and organisations credited here haven’t endorsed Pastember and aren’t connected with it."
+      "text": "The people, companies, brands and organisations in Pastember appear only because they are part of the history or are being credited. None of them has endorsed Pastember or is connected with it, and that includes Wikipedia and the Wikimedia Foundation. Names and trade marks belong to their owners."
      }
     ]
    },
@@ -621,7 +612,7 @@
     "kind": "text",
     "spans": [
      {
-      "text": "Email [support email] with the date and event. If something of yours shouldn’t be in the app, tell us and we’ll look into it promptly."
+      "text": "Email [support email] with the date and event. If you own a picture or text and don’t want it in Pastember, tell us and we’ll take it out while we look into it."
      }
     ]
    }
@@ -683,7 +674,7 @@
     "kind": "text",
     "spans": [
      {
-      "text": "Most of our facts come from Wikipedia, and some come from Wikidata, its sister database. Every story page links to its source, so you can read more and judge for yourself."
+      "text": "Most of our facts come from Wikipedia. Every story page links to its source, so you can read more and judge for yourself."
      }
     ]
    },
@@ -696,6 +687,14 @@
     ]
    },
    {
+    "kind": "text",
+    "spans": [
+     {
+      "text": "We use AI for these checks too:"
+     }
+    ]
+   },
+   {
     "kind": "bullet",
     "spans": [
      {
@@ -703,7 +702,7 @@
       "bold": true
      },
      {
-      "text": " we compared the dates of the events we wrote about with Wikipedia. Most haven’t been checked against a second, independent source."
+      "text": " we compared the dates with Wikipedia. About half also match a second source. The rest rely on Wikipedia alone."
      }
     ]
    },
@@ -715,7 +714,7 @@
       "bold": true
      },
      {
-      "text": " for most headlines, we found a passage in Wikipedia that supports the main claim, though not always every detail."
+      "text": " we looked for a Wikipedia passage to support the main claim behind each headline. The passage may not cover every detail."
      }
     ]
    },
@@ -723,11 +722,31 @@
     "kind": "bullet",
     "spans": [
      {
-      "text": "Text taken directly from Wikipedia or Wikidata:",
+      "text": "People:",
       "bold": true
      },
      {
-      "text": " we haven’t checked these entries one by one. We left out those where we saw the two disagree about the date."
+      "text": " the AI read every story, looking for unfair or shaky claims about living people, and we reworded the ones that seemed risky."
+     }
+    ]
+   },
+   {
+    "kind": "bullet",
+    "spans": [
+     {
+      "text": "Wording:",
+      "bold": true
+     },
+     {
+      "text": " we compared our stories with the Wikipedia articles they draw on, to check that they’re in our own words."
+     }
+    ]
+   },
+   {
+    "kind": "text",
+    "spans": [
+     {
+      "text": "No historian has reviewed the events, so mistakes can still get through."
      }
     ]
    },
@@ -759,7 +778,7 @@
     "kind": "text",
     "spans": [
      {
-      "text": "We tell painful history plainly and don’t joke about deaths. We use a word filter to leave out graphic entries, but it can miss things."
+      "text": "We try to tell painful history plainly, without graphic detail or jokes about deaths. If we’ve got the tone wrong, please tell us."
      }
     ]
    },
@@ -783,7 +802,7 @@
     "kind": "heading",
     "spans": [
      {
-      "text": "Found a mistake?"
+      "text": "Report a mistake or ask us to remove something"
      }
     ]
    },
@@ -791,7 +810,55 @@
     "kind": "text",
     "spans": [
      {
-      "text": "Email [support email] with the date, the event and what’s wrong. A link to a good source helps. We’ll check it and correct confirmed mistakes in an update to the app."
+      "text": "Please email [support email] if:"
+     }
+    ]
+   },
+   {
+    "kind": "bullet",
+    "spans": [
+     {
+      "text": "a fact, date or credit is wrong"
+     }
+    ]
+   },
+   {
+    "kind": "bullet",
+    "spans": [
+     {
+      "text": "a picture or some text belongs to you and you don’t want it here"
+     }
+    ]
+   },
+   {
+    "kind": "bullet",
+    "spans": [
+     {
+      "text": "an event is about you or someone close to you, and you’d like it changed or removed"
+     }
+    ]
+   },
+   {
+    "kind": "bullet",
+    "spans": [
+     {
+      "text": "something seems unfair or offensive"
+     }
+    ]
+   },
+   {
+    "kind": "text",
+    "spans": [
+     {
+      "text": "Tell us the date, the event and what you’d like us to do. A link to a good source helps if it’s about a fact."
+     }
+    ]
+   },
+   {
+    "kind": "text",
+    "spans": [
+     {
+      "text": "We aim to reply within [7 days]. If there’s real doubt about whether something is accurate, fair or ours to use, we’ll take it out while we look into it. Events are stored inside the app, so changes reach your phone with the next update."
      }
     ]
    }

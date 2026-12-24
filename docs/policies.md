@@ -38,15 +38,21 @@ We’ll have your email address and whatever you write. We use them only to answ
 
 We delete emails within \[12 months\] of the conversation ending. Our email provider, \[email provider\], stores them for us and may keep them outside the UK, with \[the provider’s safeguards\]. It must protect them as this policy describes. We don’t sell your details or share them with anyone else, unless the law requires it.
 
+### People in our events
+
+Some events name real people, including people who are alive today. What we say about them comes from published sources, mainly Wikipedia, linked on each story page. We use it to tell history, which in legal terms is our “legitimate interest”.
+
+If an event is about you or someone close to you, you can ask us to correct it or take it out. Email \[support email\].
+
 ### Your rights
 
-You can ask us for a copy of the information we hold about you. You can also ask us to correct it, delete it, limit how we use it or stop using it. Email \[support email\].
+You can ask us for a copy of the information we hold about you. You can also ask us to correct it, delete it, limit how we use it or stop using it. It’s free to ask, and we’ll answer within one month. Email \[support email\].
 
 If you’re unhappy with how we’ve handled your information, please tell us. We’ll reply within 30 days to say we have your complaint, look into it and tell you the result. You can also complain to the ICO, the UK’s data protection regulator, at [ico.org.uk](https://ico.org.uk/make-a-complaint/).
 
 ### Children
 
-Pastember isn’t designed specially for children, and some events involve war, disaster or death. The app doesn’t ask anyone’s age and doesn’t collect information from anyone, including children.
+Pastember is meant for people aged 16 and over, because some events involve war, disaster or death. The app doesn’t ask anyone’s age and doesn’t collect information from anyone, including children.
 
 ### Changes
 
@@ -66,15 +72,19 @@ If you got it from the App Store, [Apple’s standard licence](https://www.apple
 
 ### About the history
 
-We want every event to be right, but history is often disputed and we make mistakes. Please check the original sources before relying on anything here for study, work or publication. Our “How we make Pastember” page explains what we check and what we don’t.
+Pastember is for interest and enjoyment. We take care over every event, but we can’t promise that everything is complete, up to date or free of mistakes, and historians often disagree. Please check the original sources before relying on anything here for study, work or publication. Our “How we make Pastember” page explains what we check and what we don’t.
 
-Some events involve war, disaster, injustice or death.
+Some events involve war, disaster, injustice or death. We include them because they happened and still matter, not to cause offence or take sides.
+
+### Mistakes and removal requests
+
+If something is wrong, unfair or shouldn’t be in the app, email \[support email\]. Our “How we make Pastember” page explains what to send and what we’ll do.
 
 ### What you can reuse
 
-- **Sharing:** you’re welcome to share screenshots of Pastember.
-- **Wikipedia text and licensed photos:** these belong to their authors. You can reuse them under the licences shown beside them, and nothing in these terms limits that.
-- **Everything else:** please ask before copying our drawings, headlines or design into another product.
+- **Sharing:** you’re welcome to share screenshots of Pastember, as long as they don’t suggest that we endorse something.
+- **Photos and historical pictures:** these come from other people. The licence under each one says how you can use it, and nothing in these terms limits that.
+- **Drawings, headlines and stories:** please ask before copying them into another product.
 
 ### Links to other websites
 
@@ -102,16 +112,11 @@ Email \[support email\]. You can stop using Pastember at any time by deleting it
 
 **Pastember sources and credits.** Last updated: \[date of publication\]
 
-Pastember is built on work that other people have shared freely. Thank you to the volunteers of Wikipedia, Wikidata and Wikimedia Commons, and to every photographer and archive credited in the app.
+Pastember is built on work that other people have shared freely. Thank you to the volunteers of Wikipedia and Wikimedia Commons, and to every photographer and archive credited in the app.
 
 ### Words
 
-| What you see | Where it comes from | Licence |
-| --- | --- | --- |
-| Events with a headline and a short story | Written for Pastember from the sources linked on the story page, mostly Wikipedia | Ours, except any wording adapted from Wikipedia, which is under CC BY-SA 4.0 |
-| Other events marked “Text from Wikipedia” | English Wikipedia, by its volunteer writers. Long entries are shortened on cards and notifications | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
-| Some film, TV, music, game and ancient history entries | [Wikidata](https://www.wikidata.org/) | CC0 (free for any use) |
-| Some football results | [International football results](https://github.com/martj42/international_results), a public collection | CC0 (free for any use) |
+The headlines and stories are written for Pastember. The facts come from the sources linked on each story page, mostly [Wikipedia](https://en.wikipedia.org/). Any wording that is still close to Wikipedia’s is available under its licence, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 Each Wikipedia article’s “History” tab lists the people who wrote it.
 
@@ -119,7 +124,7 @@ Each Wikipedia article’s “History” tab lists the people who wrote it.
 
 The pictures inside the stories come from [Wikimedia Commons](https://commons.wikimedia.org/). Under each one you’ll find its creator, its licence and a link to the original.
 
-We resize them, crop some of them and tone them lightly. Where a picture’s licence is “share alike” (CC BY-SA), our version is available under that same licence.
+We choose pictures listed there as public domain, or as free to use without conditions or with a simple credit. We rely on what Wikimedia Commons says about each one, and that can be wrong. We resize them, crop some of them and tone them lightly.
 
 ### Drawings
 
@@ -131,11 +136,11 @@ The lettering is Libre Caslon Condensed and Schibsted Grotesk, both under the SI
 
 ### No endorsement
 
-Wikipedia, the Wikimedia Foundation, and the people and organisations credited here haven’t endorsed Pastember and aren’t connected with it.
+The people, companies, brands and organisations in Pastember appear only because they are part of the history or are being credited. None of them has endorsed Pastember or is connected with it, and that includes Wikipedia and the Wikimedia Foundation. Names and trade marks belong to their owners.
 
 ### Is a credit wrong or missing?
 
-Email \[support email\] with the date and event. If something of yours shouldn’t be in the app, tell us and we’ll look into it promptly.
+Email \[support email\] with the date and event. If you own a picture or text and don’t want it in Pastember, tell us and we’ll take it out while we look into it.
 
 ## 4. How we make Pastember
 
@@ -151,13 +156,18 @@ The AI does its work before an event reaches your phone. The app doesn’t gener
 
 ### Where the facts come from
 
-Most of our facts come from Wikipedia, and some come from Wikidata, its sister database. Every story page links to its source, so you can read more and judge for yourself.
+Most of our facts come from Wikipedia. Every story page links to its source, so you can read more and judge for yourself.
 
 ### What we check
 
-- **Dates:** we compared the dates of the events we wrote about with Wikipedia. Most haven’t been checked against a second, independent source.
-- **The link to today:** for most headlines, we found a passage in Wikipedia that supports the main claim, though not always every detail.
-- **Text taken directly from Wikipedia or Wikidata:** we haven’t checked these entries one by one. We left out those where we saw the two disagree about the date.
+We use AI for these checks too:
+
+- **Dates:** we compared the dates with Wikipedia. About half also match a second source. The rest rely on Wikipedia alone.
+- **The link to today:** we looked for a Wikipedia passage to support the main claim behind each headline. The passage may not cover every detail.
+- **People:** the AI read every story, looking for unfair or shaky claims about living people, and we reworded the ones that seemed risky.
+- **Wording:** we compared our stories with the Wikipedia articles they draw on, to check that they’re in our own words.
+
+No historian has reviewed the events, so mistakes can still get through.
 
 The calendar changed over the centuries, so very old dates can differ from one source to another.
 
@@ -165,15 +175,24 @@ The calendar changed over the centuries, so very old dates can differ from one s
 
 We look for variety, from politics and war to sport, music and inventions, and from many parts of the world. Our sources cover some places and periods better than others, and so do we.
 
-We tell painful history plainly and don’t joke about deaths. We use a word filter to leave out graphic entries, but it can miss things.
+We try to tell painful history plainly, without graphic detail or jokes about deaths. If we’ve got the tone wrong, please tell us.
 
 ### Pictures
 
 The front screens are AI-made drawings. The pictures inside the stories are real photos, paintings and documents from Wikimedia Commons, with their creators credited. We don’t make fake photos of historical events.
 
-### Found a mistake?
+### Report a mistake or ask us to remove something
 
-Email \[support email\] with the date, the event and what’s wrong. A link to a good source helps. We’ll check it and correct confirmed mistakes in an update to the app.
+Please email \[support email\] if:
+
+- a fact, date or credit is wrong
+- a picture or some text belongs to you and you don’t want it here
+- an event is about you or someone close to you, and you’d like it changed or removed
+- something seems unfair or offensive
+
+Tell us the date, the event and what you’d like us to do. A link to a good source helps if it’s about a fact.
+
+We aim to reply within \[7 days\]. If there’s real doubt about whether something is accurate, fair or ours to use, we’ll take it out while we look into it. Events are stored inside the app, so changes reach your phone with the next update.
 
 ## Before these are published
 
@@ -187,17 +206,25 @@ This section is a to-do list, not part of the four documents.
 - [ ] Which UK nation’s law applies, usually the one where the publisher is based
 - [ ] A public web page for the privacy policy, which [Apple](https://developer.apple.com/support/app-privacy-on-the-app-store) and [Google](https://support.google.com/googleplay/android-developer/answer/10144311?hl=en-GB) both require
 
+* [ ] Whether replying to reports within 7 days is a promise you can keep
+
 ### Changes the app needs first
 
-- [ ] Add links to these four pages inside the app. It has none today, and Apple and Google both require the privacy policy there.
+- [x] Add links to these four pages inside the app. It has none today, and Apple and Google both require the privacy policy there.
 - [x] Finish checking the 45 headlines for 23 December to 6 January.
-- [ ] Link the words “CC BY-SA 4.0” to the licence on story pages with Wikipedia text.
-- [ ] Label the 816 Wikidata entries as Wikidata. They are marked “Wikipedia” now.
-- [ ] Add the list of font and software licences.
+- [x] Link the words “CC BY-SA 4.0” to the licence on story pages with Wikipedia text.
+- [x] Label the 816 Wikidata entries as Wikidata. They are marked “Wikipedia” now.
+- [x] Add the list of font and software licences.
 - [ ] Test the finished iPhone and Android apps to confirm they send nothing. The privacy policy is based on reading the code on 23 December 2026, not on a test.
 
-### Questions for a solicitor
+* [ ] Take out the 4,023 unchecked extra events and the “Every hour” choice. These drafts describe the app without them.
+* [ ] Take out photos under Creative Commons “BY” and “BY-SA” licences. The credits page describes the app without them.
+* [ ] Add a “Report a problem” link once the support email exists.
 
-- [ ] Who owns the AI-made drawings and text, and can others copy them?
-- [ ] Do the app stores’ copy protections conflict with “share alike” photos and text? That [licence](https://creativecommons.org/licenses/by-sa/4.0/) bars technical limits on reuse.
-- [ ] Are the terms and privacy policy right for the publisher, once that is decided?
+### Legal questions we’ve designed around
+
+None of this is legal advice, and it lowers the risk rather than removing it.
+
+- **Who owns AI-made drawings and text:** UK law on this [may change](https://www.hsfkramer.com/notes/ip/2026-03/uk-government-report-on-copyright-and-ai-concludes-more-evidence-is-needed-although-s9-3-cdpa-could-go). The pages no longer claim we own them. The worst case is that someone copies them and we can’t stop it.
+- **Copy protection on the App Store:** [Creative Commons licences](https://creativecommons.org/licenses/by-sa/4.0/) forbid adding it, and the App Store adds its own. Leaving out those photos and the copied Wikipedia text avoids the question.
+- **Copied wording:** our 1,102 stories were compared with their Wikipedia articles on 24 December 2026. The longest matching run was 11 words, and most matches are names, quotes or plain facts.
