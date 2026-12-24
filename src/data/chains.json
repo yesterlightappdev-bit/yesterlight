@@ -241,8 +241,8 @@
     "link": "Spencer worked at Raytheon, which made magnetrons for wartime radar.",
     "sources": [
      [
-      "IEEE Spectrum",
-      "https://spectrum.ieee.org/a-brief-history-of-the-microwave-oven"
+      "Library of Congress",
+      "https://blogs.loc.gov/inside_adams/2021/01/microwaves/"
      ],
      [
       "Wikipedia: Percy Spencer",
@@ -258,8 +258,8 @@
     "link": "With the war over, magnetron makers were looking for new uses for them.",
     "sources": [
      [
-      "IEEE Spectrum",
-      "https://spectrum.ieee.org/a-brief-history-of-the-microwave-oven"
+      "Smithsonian",
+      "https://www.si.edu/collections/snapshot/microwave-oven"
      ],
      [
       "Wikipedia: Microwave oven",
@@ -276,8 +276,8 @@
     "link": "The ovens became smaller and cheaper over the next 20 years.",
     "sources": [
      [
-      "IEEE Spectrum",
-      "https://spectrum.ieee.org/a-brief-history-of-the-microwave-oven"
+      "Smithsonian",
+      "https://www.si.edu/collections/snapshot/microwave-oven"
      ],
      [
       "Wikipedia: Microwave oven",
@@ -426,10 +426,6 @@
     "link": null,
     "sources": [
      [
-      "TheCollector",
-      "https://www.thecollector.com/history-of-tomato/"
-     ],
-     [
       "Wikipedia: Tomato",
       "https://en.wikipedia.org/wiki/Tomato"
      ]
@@ -488,10 +484,6 @@
     "link": "Tomatoes had slowly gone from a curiosity to an everyday food.",
     "sources": [
      [
-      "History.com",
-      "https://www.history.com/articles/a-slice-of-history-pizza-through-the-ages"
-     ],
-     [
       "Wikipedia: Pizza",
       "https://en.wikipedia.org/wiki/Pizza"
      ],
@@ -510,10 +502,6 @@
     "link": "Many Italians moved to America, and brought their cooking with them.",
     "sources": [
      [
-      "History.com",
-      "https://www.history.com/articles/a-slice-of-history-pizza-through-the-ages"
-     ],
-     [
       "Wikipedia: Pizza in the United States",
       "https://en.wikipedia.org/wiki/Pizza_in_the_United_States"
      ]
@@ -527,10 +515,6 @@
     "text": "A fruit from the Americas, on bread from Naples, is now eaten all over the world.",
     "link": "After the Second World War pizza boomed in America, then spread much further.",
     "sources": [
-     [
-      "History.com",
-      "https://www.history.com/articles/a-slice-of-history-pizza-through-the-ages"
-     ],
      [
       "Wikipedia: Pizza",
       "https://en.wikipedia.org/wiki/Pizza"
@@ -556,8 +540,8 @@
       "https://en.wikipedia.org/wiki/1815_eruption_of_Mount_Tambora"
      ],
      [
-      "National Geographic",
-      "https://www.nationalgeographic.com/history/history-magazine/article/birth_of_Frankenstein_Mary_Shelley"
+      "Smithsonian magazine",
+      "https://www.smithsonianmag.com/history/blast-from-the-past-65102374/"
      ]
     ]
    },
@@ -569,8 +553,8 @@
     "link": "The dust brought a cold, wet summer to Europe the year after the eruption.",
     "sources": [
      [
-      "National Geographic",
-      "https://www.nationalgeographic.com/history/history-magazine/article/birth_of_Frankenstein_Mary_Shelley"
+      "Smithsonian magazine",
+      "https://www.smithsonianmag.com/history/blast-from-the-past-65102374/"
      ],
      [
       "Wikipedia: Year Without a Summer",
@@ -681,6 +665,10 @@
     "link": "Matches between countries were catching on, and somebody had to oversee them.",
     "sources": [
      [
+      "Library of Congress",
+      "https://guides.loc.gov/world-cup/introduction"
+     ],
+     [
       "Wikipedia: FIFA",
       "https://en.wikipedia.org/wiki/FIFA"
      ]
@@ -695,8 +683,8 @@
     "link": "FIFA’s president, Jules Rimet, wanted a contest open to professionals too.",
     "sources": [
      [
-      "FIFA",
-      "https://inside.fifa.com/news/rimet-s-world-cup-vision-realised-2927423"
+      "Library of Congress",
+      "https://guides.loc.gov/world-cup/introduction"
      ],
      [
       "Wikipedia: 1930 FIFA World Cup",
@@ -710,7 +698,7 @@
     "event_id": null,
     "headline": "A tournament followed around the world",
     "text": "The 2026 World Cup had 48 teams. The game still runs on rules that began in that tavern.",
-    "link": "It has been held every four years since, apart from a gap around the Second World War.",
+    "link": "Apart from a gap around the Second World War, it has come round every four years.",
     "sources": [
      [
       "Wikipedia: 2026 FIFA World Cup",
@@ -741,8 +729,8 @@
     "link": null,
     "sources": [
      [
-      "University of Cambridge",
-      "https://www.sites.hps.cam.ac.uk/starry/calendar.html"
+      "Smithsonian magazine",
+      "https://www.smithsonianmag.com/smart-news/happy-leap-day-brought-to-you-by-Julius-Caesar-180958242/"
      ],
      [
       "Wikipedia: Julian calendar",
@@ -775,8 +763,8 @@
     "link": "Caesar’s year was about 11 minutes too long, and over the centuries that added up.",
     "sources": [
      [
-      "University of Cambridge",
-      "https://www.sites.hps.cam.ac.uk/starry/calendar.html"
+      "Smithsonian magazine",
+      "https://www.smithsonianmag.com/smart-news/happy-leap-day-brought-to-you-by-Julius-Caesar-180958242/"
      ],
      [
       "Wikipedia: Gregorian calendar",
@@ -792,8 +780,8 @@
     "link": "Protestant countries were slow to take up a change made by a pope.",
     "sources": [
      [
-      "University of Cambridge",
-      "https://www.sites.hps.cam.ac.uk/starry/calendar.html"
+      "Royal Museums Greenwich",
+      "https://www.rmg.co.uk/stories/time/which-years-are-leap-years-can-you-have-leap-seconds"
      ],
      [
       "Wikipedia: Calendar (New Style) Act 1750",
@@ -904,16 +892,12 @@
     "link": "Music on a CD was already digital, so a computer could copy it and squeeze it.",
     "sources": [
      [
-      "NPR",
-      "https://www.npr.org/sections/therecord/2012/10/11/162311209/taking-stock-of-the-mp3-at-mid-life"
+      "Computer History Museum",
+      "https://www.computerhistory.org/makesoftware/exhibit/mp3/"
      ],
      [
       "Wikipedia: MP3",
       "https://en.wikipedia.org/wiki/MP3"
-     ],
-     [
-      "Digital Trends",
-      "https://www.digitaltrends.com/music/the-history-of-the-cds-rise-and-fall/"
      ]
     ],
     "scene": "chain/phonograph-to-streaming/5"
@@ -926,12 +910,12 @@
     "link": "Small files meant a whole music collection could fit on a small device.",
     "sources": [
      [
-      "Wikipedia: IPod",
-      "https://en.wikipedia.org/wiki/IPod"
+      "Computer History Museum",
+      "https://www.computerhistory.org/makesoftware/exhibit/mp3/"
      ],
      [
-      "Wikipedia: MP3",
-      "https://en.wikipedia.org/wiki/MP3"
+      "Wikipedia: IPod",
+      "https://en.wikipedia.org/wiki/IPod"
      ]
     ],
     "scene": "10-23_2001"

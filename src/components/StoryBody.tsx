@@ -12,6 +12,7 @@ import { SUPPORT_EMAIL } from '../lib/support';
 import { FONT, INK, SOFT } from '../lib/theme';
 import { Button } from './Button';
 import { Icon } from './Icon';
+import { openTrail } from './TrailStrip';
 
 const CC_BY_SA = 'https://creativecommons.org/licenses/by-sa/4.0/';
 const dateText = (event: HistoryEvent) => `${dateName(event.date)} ${yearText(event.year)}`;
@@ -64,9 +65,9 @@ export function StoryBody({ event }: { event: HistoryEvent }) {
 
       {chainsWith(event.id).map((chain) => (
         <View key={chain.id} style={[styles.block, { paddingTop: 28 }]}>
-          <Button onPress={() => router.push({ pathname: '/chain/[id]', params: { id: chain.id } })} style={[styles.chain, { backgroundColor: scene.chip }]}>
+          <Button onPress={() => openTrail(chain.id)} style={[styles.chain, { backgroundColor: scene.chip }]}>
             <View style={{ flex: 1, gap: 2 }}>
-              <Text style={styles.chainKicker}>How we got here</Text>
+              <Text style={styles.chainKicker}>This story is on a trail</Text>
               <Text style={styles.chainTitle}>{chain.title}</Text>
             </View>
             <Icon name="next" color={INK} />

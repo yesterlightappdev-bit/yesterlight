@@ -4,7 +4,8 @@ import { test } from 'node:test';
 import { SCENES, sceneSvg } from '../src/lib/scenes.ts';
 import { daysIn, daysUntil, isDate, keyFor } from '../src/lib/calendar.ts';
 import type { Chain } from '../src/lib/chains.ts';
-import { cardLines, dayKey, lastDays, slotFor, upcoming, whatHappened, yearText, type EventsByDay } from '../src/lib/schedule.ts';
+import { cardLines, dayKey, lastDays, slotFor, trailFor, upcoming, whatHappened, yearText, type EventsByDay } from '../src/lib/schedule.ts';
+import { DAYS_AHEAD, daysAhead, pictureFile, widgetDay } from '../src/lib/widgetDays.ts';
 
 const chains: Chain[] = JSON.parse(readFileSync(new URL('../src/data/chains.json', import.meta.url), 'utf8'));
 const events: EventsByDay = JSON.parse(readFileSync(new URL('../src/data/events.json', import.meta.url), 'utf8'));
@@ -117,4 +118,25 @@ test('every chain ends today and has a picture for each step', () => {
       for (const [, url] of step.sources) assert.match(url, /^https:\/\//);
     });
   }
+});
+
+test('the widgets have an event for each coming day, changing at midnight', () => {
+  const now = at(15, 30);
+  const days = daysAhead(now, events);
+  assert.equal(days.length, DAYS_AHEAD);
+  assert.equal(days[0].date, now);
+  assert.ok(days.every(({ date, event }) => event.date === dayKey(date)));
+  assert.ok(days.slice(1).every(({ date }) => date.getHours() === 0 && date.getMinutes() === 0));
+  const all = Object.values(events).flat();
+  assert.ok(all.every((e) => /^#[0-9a-f]{6}$/i.test(widgetDay(e).ground))); // the widget adds two more digits for see-through
+  assert.ok(all.every((e) => /^[\w.-]+\.jpg$/.test(pictureFile(e, '1.0.0'))));
+});
+
+test('every day has a trail, and an event on one says which step it is', () => {
+  for (const event of Object.values(events).flat()) {
+    const { chain, step } = trailFor(event, chains);
+    if (step) assert.equal(chain.steps[step - 1].event_id, event.id);
+    else assert.ok(chains.includes(chain) && !chain.steps.some((s) => s.event_id === event.id));
+  }
+  assert.notEqual(trailFor(events['03-01'][0], chains).chain, trailFor(events['03-02'][0], chains).chain);
 });

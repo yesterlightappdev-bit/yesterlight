@@ -7,6 +7,7 @@ import { FONT, INK, SOFT } from '../lib/theme';
 import { Button } from './Button';
 import { Drawing, Fade } from './Drawing';
 import { StoryBody } from './StoryBody';
+import { STRIP, TrailStrip } from './TrailStrip';
 
 /** Room under the headline for the line that says what comes next. */
 export const FOOT = 72;
@@ -117,7 +118,7 @@ export const EventCard = memo(function EventCard({ event, width, height, inset, 
           onPress={() => show(true)}
           disabled={open}
           label={`${headline} ${yearText(event.year)}, ${support ?? ''}. Open the story`}
-          style={{ minHeight: height - inset - FOOT, justifyContent: 'flex-end' }}>
+          style={{ minHeight: height - inset - FOOT - STRIP, justifyContent: 'flex-end' }}>
           <View onLayout={(e) => setTop(e.nativeEvent.layout.y)} style={styles.words}>
             <Fade color={scene.ground} style={{ top: -height * 0.14, height: height * 0.18 + 1 }} />
             <View style={{ position: 'absolute', left: 0, right: 0, top: height * 0.04, bottom: -height, backgroundColor: scene.ground }} />
@@ -130,6 +131,15 @@ export const EventCard = memo(function EventCard({ event, width, height, inset, 
             </Animated.View>
           </View>
         </Button>
+
+        {/* The day's trail gives way to the story, which slides up over it. */}
+        <Animated.View
+          pointerEvents={open ? 'none' : 'box-none'}
+          accessibilityElementsHidden={open}
+          importantForAccessibility={open ? 'no-hide-descendants' : 'auto'}
+          style={{ height: STRIP, marginBottom: -STRIP, paddingHorizontal: 16, justifyContent: 'flex-end', opacity: Animated.multiply(across.interpolate({ inputRange: near, outputRange: [0, 1, 0], extrapolate: 'clamp' }), pull.interpolate({ inputRange: [0, 60], outputRange: [1, 0], extrapolate: 'clamp' })) }}>
+          <TrailStrip event={event} />
+        </Animated.View>
 
         <Animated.View
           pointerEvents={open ? 'auto' : 'none'}
