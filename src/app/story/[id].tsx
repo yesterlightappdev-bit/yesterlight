@@ -65,7 +65,7 @@ export default function Story() {
               </View>
               <Text style={styles.photoCaption}>{photo.caption}</Text>
               <Text style={styles.credit}>
-                Photo: {photo.credit}{' '}
+                Picture: {photo.credit}{' '}
                 <Text style={styles.creditLink} accessibilityRole="link" onPress={() => Linking.openURL(photo.source).catch(() => {})}>Source</Text>
                 {'  '}
                 <Text style={styles.creditLink} accessibilityRole="link" onPress={() => Linking.openURL(photo.licenceUrl).catch(() => {})}>Licence</Text>

@@ -9,7 +9,7 @@ import io, json, pathlib, shutil, sys
 
 from PIL import Image, ImageCms, ImageOps
 
-WIDTH = 900  # sharp enough at the size a phone shows them
+WIDTH = 840  # sharp enough at the size a phone shows them
 MAX_HEIGHT = 1100
 
 root = pathlib.Path(__file__).resolve().parent.parent
@@ -40,8 +40,8 @@ for e in sorted(entries, key=lambda e: e["id"]):
         unknown.append(e["id"])
         continue
     image = shrink(source / e["file"])
-    image.save(out / f"{e['id']}.jpg", quality=68, optimize=True, progressive=True)
-    photo = {"width": image.width, "height": image.height, "caption": e["shows"], "credit": e["credit"], "source": e["source_page"],
+    image.save(out / f"{e['id']}.jpg", quality=62, optimize=True, progressive=True)
+    photo = {"width": image.width, "height": image.height, "caption": e["shows"].replace("'", "’"), "credit": e["credit"], "source": e["source_page"],
              "licence": e["licence"], "licenceUrl": e["licence_url"].replace("http://", "https://")}
     assert all(photo.values()), f"{e['id']}: something is missing"
     lines.append(f"  {json.dumps(e['id'])}: {{ image: require('../../assets/pictures/{e['id']}.jpg'), ...{json.dumps(photo, ensure_ascii=False)} }},\n")
