@@ -1,0 +1,40 @@
+name: iPhone simulator check
+# Builds the full iPhone app, widgets included, on a simulator. It needs no Apple membership.
+on:
+  push:
+    branches: [claude/simulator-check]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: mkdir -p out && xcodebuild -version && xcrun simctl list devices available | tee out/devices.txt
+      - run: npm ci
+      - run: npx expo prebuild -p ios --no-install
+      - run: cd ios && pod install
+      - name: Build
+        run: |
+          set -o pipefail
+          xcodebuild -workspace ios/Pastember.xcworkspace -scheme Pastember -configuration Release -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build ONLY_ACTIVE_ARCH=YES ARCHS=arm64 > out/build.log 2>&1 || (grep -E "error:|FAILED" out/build.log | head -50; exit 1)
+      - name: Run
+        run: |
+          UDID=$(xcrun simctl list devices available | grep -E "iPhone" | head -1 | grep -oE "[0-9A-F-]{36}")
+          xcrun simctl boot $UDID && xcrun simctl bootstatus $UDID
+          xcrun simctl install $UDID build/Build/Products/Release-iphonesimulator/Pastember.app
+          xcrun simctl launch $UDID com.pastember.app
+          sleep 25
+          xcrun simctl io $UDID screenshot out/today.png
+          GROUP=$(xcrun simctl get_app_container $UDID com.pastember.app group.com.pastember.app)
+          cp -R "$GROUP" out/group
+      - name: Keep the results
+        if: always()
+        run: |
+          tail -c 200000 out/build.log > out/build-end.log; rm -f out/build.log
+          grep -E "error:" out/build-end.log > out/errors.txt || true
+          git config user.name simulator && git config user.email simulator@localhost
+          git checkout -q --orphan simulator-results && git rm -rqf --cached . && git add -f out && git commit -qm "Simulator results" && git push -qf origin simulator-results
