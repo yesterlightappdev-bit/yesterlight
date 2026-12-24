@@ -1,6 +1,6 @@
 // Which event shows when. No React or Expo in here, so it can be tested on its own.
 
-export type Pace = 'one' | 'three' | 'hourly';
+export type Pace = 'one' | 'three';
 
 export type HistoryEvent = {
   id: string;
@@ -25,13 +25,11 @@ export type Slot = { at: Date; event: HistoryEvent };
 export const PACES: { id: Pace; name: string; note: string }[] = [
   { id: 'one', name: 'One a day', note: 'One event, there from morning to night' },
   { id: 'three', name: 'Three a day', note: 'Morning, lunchtime and evening' },
-  { id: 'hourly', name: 'Every hour', note: 'A new event each hour, from 8:00 to 22:00' },
 ];
 
 const HOURS: Record<Pace, number[]> = {
   one: [8],
   three: [8, 13, 18],
-  hourly: [8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22],
 };
 
 const two = (n: number) => String(n).padStart(2, '0');
@@ -39,7 +37,7 @@ export const dayKey = (d: Date) => `${two(d.getMonth() + 1)}-${two(d.getDate())}
 export const clock = (d: Date) => `${d.getHours()}:${two(d.getMinutes())}`;
 export const yearText = (year: number) => (year < 0 ? `${-year} BC` : year < 1000 ? `AD ${year}` : String(year));
 
-/** The day's slots in order. A day with fewer events than hours stops early instead of repeating. */
+/** The day's slots in order. A day with too few events stops early instead of repeating. */
 export function slotsFor(day: Date, pace: Pace, events: EventsByDay): Slot[] {
   const list = events[dayKey(day)] ?? [];
   return HOURS[pace].slice(0, list.length).map((hour, i) => ({

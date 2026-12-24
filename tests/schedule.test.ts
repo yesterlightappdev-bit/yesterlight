@@ -27,13 +27,17 @@ test('upcoming skips what has passed and carries on into the new year', () => {
   assert.ok(next.every((s) => s.event.date === dayKey(s.at)));
 });
 
-test('every day of a leap year has at least three different events at every pace', () => {
+test('every day of a leap year has three different events, each led by its link to today', () => {
   for (let n = 0; n < 366; n++) {
     const day = new Date(2028, 0, 1 + n);
-    assert.ok(slotsFor(day, 'hourly', events).length >= 3, dayKey(day));
-    const ids = slotsFor(day, 'hourly', events).map((s) => s.event.id);
-    assert.equal(new Set(ids).size, ids.length);
+    const list = slotsFor(day, 'three', events).map((s) => s.event);
+    assert.equal(new Set(list.map((e) => e.id)).size, 3, dayKey(day));
+    for (const event of list) assert.ok(event.title && event.lead, event.id);
   }
+});
+
+test('no unchecked text is in the app', () => {
+  for (const event of Object.values(events).flat()) assert.ok(!event.credit, event.id);
 });
 
 test('every event can be shown', () => {

@@ -8,6 +8,7 @@ import { PICTURES } from '../../data/pictures';
 import { EVENTS, findEvent } from '../../lib/events';
 import { sceneFor } from '../../lib/scenes';
 import { cardLines, slotsFor, whatHappened, yearText, type HistoryEvent } from '../../lib/schedule';
+import { SUPPORT_EMAIL } from '../../lib/support';
 import { useSettings } from '../../lib/settings';
 import { FONT, INK, SOFT } from '../../lib/theme';
 
@@ -20,6 +21,9 @@ const dateText = (event: HistoryEvent) => {
   const text = new Date(2024, month - 1, day).toLocaleDateString('en-GB', { day: 'numeric', month: 'long' });
   return `${text} ${yearText(event.year)}`;
 };
+
+const reportUrl = (event: HistoryEvent) =>
+  `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(`Pastember: ${dateText(event)}, ${whatHappened(event)}`)}`;
 
 export default function Story() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -98,6 +102,14 @@ export default function Story() {
               <Text style={styles.credit}>Text from Wikidata, free for any use (CC0).</Text>
             ) : null}
           </View>
+
+          {SUPPORT_EMAIL ? (
+            <View style={[styles.block, { paddingTop: 16 }]}>
+              <Button onPress={() => Linking.openURL(reportUrl(event)).catch(() => {})} style={{ justifyContent: 'center' }}>
+                <Text style={styles.link}>Report a problem with this story</Text>
+              </Button>
+            </View>
+          ) : null}
 
           {others.length ? (
             <View style={[styles.block, { paddingTop: 24, gap: 10 }]}>

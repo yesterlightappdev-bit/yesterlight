@@ -1,6 +1,6 @@
 """Builds src/data/events.json, the event list that ships inside the app.
 
-  python3 tools/build_events.py STARTER_EVENTS.json ARCHIVE_SHORTLIST.json
+  python3 tools/build_events.py STARTER_EVENTS.json [ARCHIVE_SHORTLIST.json]
 
 Order within a day decides what the app shows first:
   1. tools/featured.json   full stories with a figure and named sources
@@ -8,7 +8,9 @@ Order within a day decides what the app shows first:
   3. STARTER_EVENTS        short stories. Those whose link to today has a source come first and lead with it;
                            the rest show only what happened
   4. ARCHIVE_SHORTLIST     plain text from Wikipedia (CC BY-SA 4.0), Wikidata (CC0) and a list of football results (CC0),
-                           no link to today yet
+                           no link to today yet. LEFT OUT of the app since 24 December 2026, because nobody has read these
+                           entries one by one. To bring them back, name the file, and restore the "Every hour" pace that
+                           needed them (git history of src/lib/schedule.ts)
 
 tools/drawn.json says which STARTER_EVENTS have a drawing of their own (src/lib/drawings). Within a day those come first.
 """
@@ -17,7 +19,7 @@ import json, pathlib, re, sys
 import written
 
 root = pathlib.Path(__file__).resolve().parent.parent
-starter, archive = (json.load(open(p, encoding="utf-8")) for p in sys.argv[1:3])
+starter, archive = (json.load(open(p, encoding="utf-8")) if p else [] for p in (sys.argv[1], *sys.argv[2:3], None)[:2])
 events = json.load(open(root / "tools/featured.json", encoding="utf-8")) + written.events()
 taken = {(e["date"], e["year"]) for e in events}
 
