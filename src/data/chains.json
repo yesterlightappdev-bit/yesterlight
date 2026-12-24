@@ -162,7 +162,7 @@
    },
    {
     "when": "2000",
-    "event_id": "05-02_2000_america-stops-blurring-gps-for",
+    "event_id": null,
     "headline": "America stops blurring GPS for everyone else",
     "text": "The public signal had been made less accurate on purpose. Overnight, that ended.",
     "link": "People outside the military were using GPS too, but with a weaker version.",
@@ -175,7 +175,8 @@
       "Wikipedia: Global Positioning System",
       "https://en.wikipedia.org/wiki/Global_Positioning_System"
      ]
-    ]
+    ],
+    "scene": "05-02_2000"
    },
    {
     "when": "Today",
@@ -359,7 +360,7 @@
    },
    {
     "when": "1884",
-    "event_id": "10-13_1884_greenwich-is-chosen-as-the-pri",
+    "event_id": null,
     "headline": "Greenwich becomes the world’s starting line",
     "text": "A conference in Washington recommended it as the line that longitude is measured from.",
     "link": "One argument for Greenwich was that America’s time zones already used it.",
@@ -372,7 +373,8 @@
       "Wikipedia: International Meridian Conference",
       "https://en.wikipedia.org/wiki/International_Meridian_Conference"
      ]
-    ]
+    ],
+    "scene": "10-13_1884"
    },
    {
     "when": "1960s",
@@ -418,7 +420,7 @@
   "steps": [
    {
     "when": "1519",
-    "event_id": "11-08_1519_cortés-meets-the-aztec-ruler-m",
+    "event_id": null,
     "headline": "Cortés enters a city that eats tomatoes",
     "text": "The markets of the Aztec capital sold tomatoes of many kinds, and cooks made them into sauces.",
     "link": null,
@@ -431,11 +433,12 @@
       "Wikipedia: Tomato",
       "https://en.wikipedia.org/wiki/Tomato"
      ]
-    ]
+    ],
+    "scene": "11-08_1519"
    },
    {
     "when": "1521",
-    "event_id": "08-13_1521_the-aztec-capital-falls-to-spa",
+    "event_id": null,
     "headline": "Spain and its allies take the city",
     "text": "The conquest cost a huge number of lives. Afterwards, Spanish ships carried the region’s crops to Europe.",
     "link": "Cortés came back with an army and local allies.",
@@ -452,7 +455,8 @@
       "Wikipedia: Columbian exchange",
       "https://en.wikipedia.org/wiki/Columbian_exchange"
      ]
-    ]
+    ],
+    "scene": "08-13_1521"
    },
    {
     "when": "1692",
@@ -594,7 +598,7 @@
    },
    {
     "when": "1931",
-    "event_id": "11-23_1887_boris-karloff-is-born",
+    "event_id": null,
     "headline": "Boris Karloff plays the monster",
     "text": "The film gave him a flat head, scars and bolts in his neck. The book describes him quite differently.",
     "link": "Stage versions kept the story alive, and one from the 1920s led to the film.",
@@ -611,7 +615,8 @@
       "Wikipedia: Frankenstein's monster",
       "https://en.wikipedia.org/wiki/Frankenstein's_monster"
      ]
-    ]
+    ],
+    "scene": "11-23_1887"
    },
    {
     "when": "Today",
@@ -656,7 +661,7 @@
    },
    {
     "when": "1872",
-    "event_id": "11-30_1872_the-first-official-football-in",
+    "event_id": null,
     "headline": "Scotland and England play a 0–0 draw",
     "text": "It is recognised as the first official international football match.",
     "link": "The FA’s secretary publicly challenged Scotland to a match under its rules.",
@@ -665,11 +670,12 @@
       "Wikipedia: 1872 Scotland v England football match",
       "https://en.wikipedia.org/wiki/1872_Scotland_v_England_football_match"
      ]
-    ]
+    ],
+    "scene": "11-30_1872"
    },
    {
     "when": "1904",
-    "event_id": "05-21_1904_fifa-is-founded",
+    "event_id": null,
     "headline": "FIFA is founded in Paris",
     "text": "A handful of European countries set it up. It now has 211 member associations.",
     "link": "Matches between countries were catching on, and somebody had to oversee them.",
@@ -678,11 +684,12 @@
       "Wikipedia: FIFA",
       "https://en.wikipedia.org/wiki/FIFA"
      ]
-    ]
+    ],
+    "scene": "05-21_1904"
    },
    {
     "when": "1930",
-    "event_id": "07-13_1930_the-first-world-cup-kicks-off",
+    "event_id": null,
     "headline": "The first World Cup kicks off in Uruguay",
     "text": "Thirteen teams took part. FIFA had voted for it two years earlier.",
     "link": "FIFA’s president, Jules Rimet, wanted a contest open to professionals too.",
@@ -695,7 +702,8 @@
       "Wikipedia: 1930 FIFA World Cup",
       "https://en.wikipedia.org/wiki/1930_FIFA_World_Cup"
      ]
-    ]
+    ],
+    "scene": "07-13_1930"
    },
    {
     "when": "Today",
@@ -872,7 +880,7 @@
    },
    {
     "when": "1979",
-    "event_id": "03-08_1979_the-compact-disc-is-shown-to-t",
+    "event_id": null,
     "headline": "The compact disc is shown to the public",
     "text": "It was still a disc, but a laser read the music as numbers instead of a needle following a groove.",
     "link": "Recording had begun to go digital, and the disc followed.",
@@ -885,7 +893,8 @@
       "Wikipedia: Digital recording",
       "https://en.wikipedia.org/wiki/Digital_recording"
      ]
-    ]
+    ],
+    "scene": "03-08_1979"
    },
    {
     "when": "1990s",
@@ -911,7 +920,7 @@
    },
    {
     "when": "2001",
-    "event_id": "10-23_2001_apple-shows-off-the-ipod",
+    "event_id": null,
     "headline": "The iPod puts 1,000 songs in a pocket",
     "text": "It was not the first digital music player, but it was on sale for 20 years. Apple stopped making it in 2022.",
     "link": "Small files meant a whole music collection could fit on a small device.",
@@ -924,7 +933,8 @@
       "Wikipedia: MP3",
       "https://en.wikipedia.org/wiki/MP3"
      ]
-    ]
+    ],
+    "scene": "10-23_2001"
    },
    {
     "when": "Today",

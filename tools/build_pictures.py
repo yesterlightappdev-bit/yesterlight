@@ -52,4 +52,4 @@ for e in sorted(entries, key=lambda e: e["id"]):
     "export type Picture = {\n  image: ImageSourcePropType;\n  width: number;\n  height: number;\n  caption: string;\n"
     "  credit: string;\n  source: string;\n  licence: string;\n  licenceUrl: string;\n};\n\n"
     "export const PICTURES: Record<string, Picture | undefined> = {\n" + "".join(lines) + "};\n", encoding="utf-8")
-print(len(lines), "photos,", sum(p.stat().st_size for p in out.iterdir()) // 1024, "KB; not in the app:", unknown)
+print(len(lines), "photos,", sum(p.stat().st_size for p in out.iterdir()) // 1024, "KB;", len(unknown), "more are for events that aren't in the app")
