@@ -190,7 +190,7 @@ This section is a to-do list, not part of the four documents.
 ### Changes the app needs first
 
 - [ ] Add links to these four pages inside the app. It has none today, and Apple and Google both require the privacy policy there.
-- [ ] Finish checking the 45 headlines for 23 December to 6 January.
+- [x] Finish checking the 45 headlines for 23 December to 6 January.
 - [ ] Link the words “CC BY-SA 4.0” to the licence on story pages with Wikipedia text.
 - [ ] Label the 816 Wikidata entries as Wikidata. They are marked “Wikipedia” now.
 - [ ] Add the list of font and software licences.
