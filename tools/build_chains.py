@@ -29,20 +29,21 @@ drawn = json.loads((ROOT / 'tools/drawn.json').read_text()) | {e['id']: e['scene
 current = {c['id']: c for c in json.loads((ROOT / 'src/data/chains.json').read_text())}
 chains = [current[c['id']] if c['id'] in HELD else c for c in json.loads(Path(sys.argv[1]).read_text())]
 for chain in chains:
-    if chain['id'] in HELD:
-        continue
-    del chain['start_event']  # always the first step's event
+    held = chain['id'] in HELD
+    if not held:
+        del chain['start_event']  # always the first step's event
     for number, step in enumerate(chain['steps'], 1):
-        if f"'chain/{chain['id']}/{number}'" in drawings:
+        if not held and f"'chain/{chain['id']}/{number}'" in drawings:
             step['scene'] = f"chain/{chain['id']}/{number}"
-        step['event_id'] = SAME.get(step['event_id'], step['event_id'])
+        step['event_id'] = SAME.get(step.get('event_id'), step.get('event_id'))
         if step['event_id'] and step['event_id'] not in events:
             if not (scene := drawn.get(step['event_id'])):
                 sys.exit(f"{chain['id']}: {step['event_id']} has no drawing")
             step['event_id'], step['scene'] = None, scene
-        for key in ('when', 'headline', 'text', 'link'):
+        for key in () if held else ('when', 'headline', 'text', 'link'):
             if step.get(key):
                 step[key] = curly(step[key])
-    chain['title'] = curly(chain['title'])
+    if not held:
+        chain['title'] = curly(chain['title'])
 (ROOT / 'src/data/chains.json').write_text(json.dumps(chains, ensure_ascii=False, indent=1) + '\n')
 print(len(chains), 'chains,', sum(len(c['steps']) for c in chains), 'steps')

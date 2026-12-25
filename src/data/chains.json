@@ -57,7 +57,7 @@
    },
    {
     "when": "2007",
-    "event_id": "06-29_2007_the-first-iphone-goes-on-sale",
+    "event_id": null,
     "headline": "The first iPhone goes on sale",
     "text": "It put a small computer behind a touchscreen, and other phone makers soon followed the pattern.",
     "link": "Chips kept shrinking and improving until a capable computer could fit in a pocket.",
@@ -74,7 +74,8 @@
       "Wikipedia: IPhone (1st generation)",
       "https://en.wikipedia.org/wiki/IPhone_(1st_generation)"
      ]
-    ]
+    ],
+    "scene": "06-29_2007"
    },
    {
     "when": "Today",
@@ -677,7 +678,7 @@
    },
    {
     "when": "1930",
-    "event_id": null,
+    "event_id": "07-13_1930_the-first-world-cup-kicks-off",
     "headline": "The first World Cup kicks off in Uruguay",
     "text": "Thirteen teams took part. FIFA had voted for it two years earlier.",
     "link": "FIFA’s president, Jules Rimet, wanted a contest open to professionals too.",
@@ -690,8 +691,7 @@
       "Wikipedia: 1930 FIFA World Cup",
       "https://en.wikipedia.org/wiki/1930_FIFA_World_Cup"
      ]
-    ],
-    "scene": "07-13_1930"
+    ]
    },
    {
     "when": "Today",
