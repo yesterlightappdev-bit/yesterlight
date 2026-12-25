@@ -26,6 +26,10 @@ None of this is sent to us, and we can’t see it.
 
 Deleting the app removes it all from your phone. If you back up your phone, a copy may be in your own backup, which we can’t see.
 
+### Tilting your phone
+
+While a drawing or a “How we got here” trail is on screen, the app reads which way your phone is tilted, so that the picture can move with it. It uses this only at that moment, on your phone. It never saves it or sends it to anyone. To turn this off, switch on Reduce Motion in your phone’s settings (Android calls it Remove animations).
+
 ### Notifications
 
 If you turn on lock screen events, your phone asks you to allow notifications. Your phone schedules them itself, so we don’t know which ones you receive or open. You can turn them off in the app or in your phone’s settings at any time.
@@ -253,7 +257,7 @@ This section is a to-do list, not part of the five documents.
 - [x] Link the words “CC BY-SA 4.0” to the licence on story pages with Wikipedia text.
 - [x] Label the 816 Wikidata entries as Wikidata. They are marked “Wikipedia” now.
 - [x] Add the list of font and software licences.
-- [ ] Test the finished iPhone and Android apps to confirm they send nothing. The privacy policy is based on reading the code on 23 and 24 December 2026, not on a test.
+- [ ] Test the finished iPhone and Android apps to confirm they send nothing. The privacy policy is based on reading the code on 23 and 24 December 2026, not on a test. The part about tilting is based on the code on 25 December.
 
 * [ ] Take out the 4,023 unchecked extra events and the “Every hour” choice. These drafts describe the app without them.
 * [ ] Take out photos under Creative Commons “BY” and “BY-SA” licences. The credits page describes the app without them.

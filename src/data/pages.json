@@ -107,6 +107,22 @@
     "kind": "heading",
     "spans": [
      {
+      "text": "Tilting your phone"
+     }
+    ]
+   },
+   {
+    "kind": "text",
+    "spans": [
+     {
+      "text": "While a drawing or a “How we got here” trail is on screen, the app reads which way your phone is tilted, so that the picture can move with it. It uses this only at that moment, on your phone. It never saves it or sends it to anyone. To turn this off, switch on Reduce Motion in your phone’s settings (Android calls it Remove animations)."
+     }
+    ]
+   },
+   {
+    "kind": "heading",
+    "spans": [
+     {
       "text": "Notifications"
      }
     ]
