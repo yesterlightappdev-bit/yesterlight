@@ -12,7 +12,8 @@ CHECKS is the folder of fact checks, and holds back what nobody has checked:
   batch-NN.json       {"event id": result}, twelve dates each. Until a date is in one, it keeps its older event and wording:
                       a new pick waits, and so do new WORDING and TEXT
   long/*.json         {"changes": [{"id", "old", "new"}], "notes": {"event id": note}}. A longer story goes in only once it's
-                      in one and none of the wording the check replaced is left in it
+                      in one and none of the wording the check replaced is left in it. One of these counts for the pick and its
+                      short text too, by the same rule: those changes have "section" lead, short or today
 
 Order within a day decides what the app shows first:
   1. tools/featured.json   full stories with a figure and named sources
@@ -98,11 +99,32 @@ for e in archive:
     events.append(out)
 
 folder = pathlib.Path(args.checks) if args.checks else None
+text, wording = (json.load(open(p, encoding="utf-8")) if p else {} for p in (args.text, args.wording))
+checks = [json.loads(p.read_text(encoding="utf-8")) for p in sorted((folder / "long").glob("*.json"))] if folder else []
+checks = [c for c in checks if "notes" in c and "changes" in c]  # the folder also holds plain lists of facts
+checked = {id for c in checks for id in [*c["notes"], *(x["id"] for x in c["changes"])]}
+SHORT = ("lead", "short", "today")
+
+
+def left(id, words, short):
+    """Whether wording that a check replaced is still there. `old` may live on as a part of `new`."""
+    changes = [x for c in checks for x in c["changes"] if x["id"] == id and (x.get("section") in SHORT) == short]
+    return any(x["old"] in (words.replace(x["new"], "") if x["new"] else words) for x in changes)
+
+
+def passed(date, id):
+    if not folder or date in checked_days:
+        return True
+    now = text.get(id, {})
+    words = [now.get("title", ""), now.get("lead", ""), *now.get("story", []), now.get("today", ""), wording.get(id, "")]
+    return id in checked and not left(id, "\n".join(words), True)
+
+
 checked_days = {id.split("_")[0] for p in folder.glob("batch-*.json") if re.fullmatch(r"batch-\d+", p.stem) for id in json.loads(p.read_text(encoding="utf-8"))} if folder else None
 before = {date: day[0] for date, day in json.loads((root / "src/data/events.json").read_text(encoding="utf-8")).items()} if folder else {}
 if picks:
     if folder:
-        held = {date: before[date]["id"] for date, id in picks.items() if date not in checked_days and date in before and before[date]["id"] != id}
+        held = {date: before[date]["id"] for date, id in picks.items() if not passed(date, id) and date in before and before[date]["id"] != id}
         picks |= held
         print(len(checked_days), "dates checked; new picks waiting for their check:", sorted(held))
     known = {e["id"]: e for e in events}
@@ -111,16 +133,15 @@ if picks:
         assert known[id]["date"] == date, f"{id} is not on {date}"
     events = [known[id] for id in picks.values()]
 
-wording = json.load(open(args.wording, encoding="utf-8")) if args.wording else {}
+waits = {e["id"] for e in events if not passed(e["date"], e["id"])}
 for e in events:
     new = wording.pop(e["id"], None)
-    if folder and e["date"] not in checked_days and before.get(e["date"], {}).get("id") == e["id"]:
+    if e["id"] in waits and before.get(e["date"], {}).get("id") == e["id"]:
         e["lead"] = before[e["date"]].get("lead", e.get("lead"))
     elif new:
         e["lead"] = curly(new)
-text = json.load(open(args.text, encoding="utf-8")) if args.text else {}
 for e in events:
-    if folder and e["date"] not in checked_days:
+    if e["id"] in waits:
         continue
     for key, value in text.get(e["id"], {}).items():
         assert key in ("title", "lead", "story", "today", "place", "sources"), f"{e['id']}: {key}"
@@ -128,9 +149,6 @@ for e in events:
         if key == "today":
             e.pop("impact", None)  # the app shows this in place of `today` when there is one
 assert not args.long or args.checks, "--long needs --checks: unchecked stories stay out of the app"
-checks = [json.loads(p.read_text(encoding="utf-8")) for p in sorted((folder / "long").glob("*.json"))] if folder else []
-checks = [c for c in checks if "notes" in c and "changes" in c]  # the folder also holds plain lists of facts
-checked = {id for c in checks for id in [*c["notes"], *(x["id"] for x in c["changes"])]}
 long, waiting, unfixed = {}, [], []
 for id, extra in (json.load(open(args.long, encoding="utf-8")) if args.long else {}).items():
     if not (e := next((e for e in events if e["id"] == id), None)):
@@ -140,8 +158,7 @@ for id, extra in (json.load(open(args.long, encoding="utf-8")) if args.long else
     if id not in checked:
         waiting.append(id)
         continue
-    # `old` may still be there as a part of `new`
-    if any(x["old"] in (words.replace(x["new"], "") if x["new"] else words) for c in checks for x in c["changes"] if x["id"] == id):
+    if left(id, words, False):
         unfixed.append(id)
         continue
     long[id] = [{"h": curly(s["h"]), "p": [curly(t) for t in s["p"]]} for s in extra["sections"]]
