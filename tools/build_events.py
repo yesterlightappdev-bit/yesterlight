@@ -8,8 +8,11 @@ WORDING replaces headlines: {"event id": "headline"}. A story can be read on any
 TEXT holds the checked wording, {"event id": {"title", "lead", "story", "today", "place", "sources"}}. It wins over everything else.
 LONG holds the longer stories, {"event id": {"sections": [{"h": heading, "p": [paragraphs]}], "sources": [[name, url]]}}.
 They go to src/data/long.json, which the app reads only when a story needs it. The short story stays as the opening.
-CHECKS is the folder of fact checks, {"changes": [{"id", "old", "new"}], "notes": {"event id": note}}. A longer story goes in only once
-it has been checked and none of the wording the check replaced is left in it.
+CHECKS is the folder of fact checks, and holds back what nobody has checked:
+  batch-NN.json       {"event id": result}, twelve dates each. Until a date is in one, it keeps its older event and wording:
+                      a new pick waits, and so does its TEXT
+  long/*.json         {"changes": [{"id", "old", "new"}], "notes": {"event id": note}}. A longer story goes in only once it's
+                      in one and none of the wording the check replaced is left in it
 
 Order within a day decides what the app shows first:
   1. tools/featured.json   full stories with a figure and named sources
@@ -94,7 +97,14 @@ for e in archive:
         out["sources"] = [[e["source"], e["url"]]]
     events.append(out)
 
+folder = pathlib.Path(args.checks) if args.checks else None
+checked_days = {id.split("_")[0] for p in folder.glob("batch-*.json") if re.fullmatch(r"batch-\d+", p.stem) for id in json.loads(p.read_text(encoding="utf-8"))} if folder else None
 if picks:
+    if folder:
+        before = {date: day[0]["id"] for date, day in json.loads((root / "src/data/events.json").read_text(encoding="utf-8")).items()}
+        held = {date: before[date] for date, id in picks.items() if date not in checked_days and before.get(date, id) != id}
+        picks |= held
+        print(len(checked_days), "dates checked; new picks waiting for their check:", sorted(held))
     known = {e["id"]: e for e in events}
     for date, id in picks.items():
         assert id in known, f"{date}: {id} is not an event in the app"
@@ -107,13 +117,15 @@ for e in events:
         e["lead"] = curly(wording.pop(e["id"]))
 text = json.load(open(args.text, encoding="utf-8")) if args.text else {}
 for e in events:
+    if folder and e["date"] not in checked_days:
+        continue
     for key, value in text.get(e["id"], {}).items():
         assert key in ("title", "lead", "story", "today", "place", "sources"), f"{e['id']}: {key}"
         e[key] = [[curly(name), url] for name, url in value] if key == "sources" else [curly(t) for t in value] if key == "story" else curly(value)
         if key == "today":
             e.pop("impact", None)  # the app shows this in place of `today` when there is one
 assert not args.long or args.checks, "--long needs --checks: unchecked stories stay out of the app"
-checks = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(pathlib.Path(args.checks).glob("*.json"))] if args.checks else []
+checks = [json.loads(p.read_text(encoding="utf-8")) for p in sorted((folder / "long").glob("*.json"))] if folder else []
 checks = [c for c in checks if "notes" in c and "changes" in c]  # the folder also holds plain lists of facts
 checked = {id for c in checks for id in [*c["notes"], *(x["id"] for x in c["changes"])]}
 long, waiting, unfixed = {}, [], []
