@@ -9,6 +9,7 @@ import { Icon } from '../components/Icon';
 import { Mark } from '../components/Logo';
 import { openStory } from '../components/Tile';
 import { NATIVE, tick, useReducedMotion } from '../lib/feel';
+import { useMotion } from '../lib/motion';
 import { useOpenFromNotification } from '../lib/notifications';
 import { sceneFor } from '../lib/scenes';
 import { dayKey, lastDays } from '../lib/schedule';
@@ -32,6 +33,7 @@ export default function Today() {
   const pager = useRef<ComponentRef<typeof ScrollView>>(null);
   const cards = useRef<Record<string, CardHandle | null>>({});
 
+  const motion = useMotion();
   useOpenFromNotification(openStory);
 
   const listKey = dayKey(now);
@@ -106,6 +108,7 @@ export default function Today() {
               inset={insets.bottom}
               pull={pullOf(event.id)}
               across={across}
+              motion={motion}
               index={i}
               active={i === shown}
               onOpen={setReading}

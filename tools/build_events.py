@@ -1,6 +1,6 @@
 """Builds src/data/events.json, the event list that ships inside the app.
 
-  python3 tools/build_events.py STARTER_EVENTS.json [--picks PICKS.json] [--wording WORDING.json] [--text TEXT.json] [--long LONG.json] [--archive ARCHIVE_SHORTLIST.json]
+  python3 tools/build_events.py STARTER_EVENTS.json [--picks PICKS.json] [--wording WORDING.json] [--text TEXT.json] [--long LONG.json --checks FOLDER] [--archive ARCHIVE_SHORTLIST.json]
 
 The app shows one event a day. PICKS says which: {"MM-DD": "event id"}. The other events stay in the source files and
 out of the app. Without PICKS everything is built in, and the first event of each day is the one that shows.
@@ -8,6 +8,8 @@ WORDING replaces headlines: {"event id": "headline"}. A story can be read on any
 TEXT holds the checked wording, {"event id": {"title", "lead", "story", "today", "place", "sources"}}. It wins over everything else.
 LONG holds the longer stories, {"event id": {"sections": [{"h": heading, "p": [paragraphs]}], "sources": [[name, url]]}}.
 They go to src/data/long.json, which the app reads only when a story needs it. The short story stays as the opening.
+CHECKS is the folder of fact checks, {"changes": [{"id", "old", "new"}], "notes": {"event id": note}}. A longer story goes in only once
+it has been checked and none of the wording the check replaced is left in it.
 
 Order within a day decides what the app shows first:
   1. tools/featured.json   full stories with a figure and named sources
@@ -32,6 +34,7 @@ args.add_argument("--picks")
 args.add_argument("--wording")
 args.add_argument("--text")
 args.add_argument("--long")
+args.add_argument("--checks")
 args.add_argument("--archive")
 args = args.parse_args()
 starter, picks, archive = (json.load(open(p, encoding="utf-8")) if p else [] for p in (args.starter, args.picks, args.archive))
@@ -109,10 +112,22 @@ for e in events:
         e[key] = [[curly(name), url] for name, url in value] if key == "sources" else [curly(t) for t in value] if key == "story" else curly(value)
         if key == "today":
             e.pop("impact", None)  # the app shows this in place of `today` when there is one
-long = {}
+assert not args.long or args.checks, "--long needs --checks: unchecked stories stay out of the app"
+checks = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(pathlib.Path(args.checks).glob("*.json"))] if args.checks else []
+checks = [c for c in checks if "notes" in c and "changes" in c]  # the folder also holds plain lists of facts
+checked = {id for c in checks for id in [*c["notes"], *(x["id"] for x in c["changes"])]}
+long, waiting, unfixed = {}, [], []
 for id, extra in (json.load(open(args.long, encoding="utf-8")) if args.long else {}).items():
     if not (e := next((e for e in events if e["id"] == id), None)):
         print("longer story for an event that isn't in the app:", id)
+        continue
+    words = "\n".join(t for s in extra["sections"] for t in [s["h"], *s["p"]])
+    if id not in checked:
+        waiting.append(id)
+        continue
+    # `old` may still be there as a part of `new`
+    if any(x["old"] in (words.replace(x["new"], "") if x["new"] else words) for c in checks for x in c["changes"] if x["id"] == id):
+        unfixed.append(id)
         continue
     long[id] = [{"h": curly(s["h"]), "p": [curly(t) for t in s["p"]]} for s in extra["sections"]]
     e["sources"] = [[curly(name), url] for name, url in extra["sources"]] + e["sources"]
@@ -134,4 +149,4 @@ out.write_text(json.dumps(dict(sorted(days.items())), ensure_ascii=False, separa
 print(len(events), "events; fewest in a day:", min(map(len, days.values())), "; size", out.stat().st_size // 1024, "KB")
 if args.long:
     (root / "src/data/long.json").write_text(json.dumps(dict(sorted(long.items())), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    print(len(long), "of them have a longer story")
+    print(len(long), "of them have a longer story; not checked yet:", len(waiting), "; fixes from the check not in yet:", unfixed)

@@ -6,6 +6,8 @@ import { chains } from './drawings/chains.ts';
 import { februaryMarch } from './drawings/february-march.ts';
 import { january } from './drawings/january.ts';
 import { julySeptember } from './drawings/july-september.ts';
+import { standins1 } from './drawings/standins-1.ts';
+import { standins2 } from './drawings/standins-2.ts';
 import { trails } from './drawings/trails.ts';
 import { septemberDecember } from './drawings/september-december.ts';
 import type { HistoryEvent } from './schedule.ts';
@@ -46,6 +48,8 @@ export const SCENES: Record<string, Scene> = {
   ...februaryMarch,
   ...chains,
   ...trails,
+  ...standins1,
+  ...standins2,
   ...aprilJune,
   ...julySeptember,
   ...septemberDecember,

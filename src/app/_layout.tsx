@@ -8,6 +8,7 @@ import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 import { WidgetFeeder } from '../components/WidgetFeeder';
+import { TiltReader } from '../lib/motion';
 import { SettingsProvider } from '../lib/settings';
 import { ShelfProvider } from '../lib/shelf';
 
@@ -38,6 +39,7 @@ export default function Layout() {
           <Stack.Screen name="index" options={{ presentation: 'card' }} />
         </Stack>
         <WidgetFeeder />
+        <TiltReader />
       </ShelfProvider>
     </SettingsProvider>
   );

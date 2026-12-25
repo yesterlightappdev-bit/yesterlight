@@ -73,7 +73,7 @@ export function StoryBody({ event }: { event: HistoryEvent }) {
 
       {chainsWith(event.id).map((chain) => (
         <View key={chain.id} style={[styles.block, { paddingTop: 28 }]}>
-          <Button onPress={() => openTrail(chain.id)} style={[styles.chain, { backgroundColor: scene.chip }]}>
+          <Button onPress={() => openTrail(chain.id, event.id)} style={[styles.chain, { backgroundColor: scene.chip }]}>
             <View style={{ flex: 1, gap: 2 }}>
               <Text style={styles.chainKicker}>This story is on a trail</Text>
               <Text style={styles.chainTitle}>{chain.title}</Text>

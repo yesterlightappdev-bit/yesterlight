@@ -1,13 +1,15 @@
 import { memo, useEffect, useImperativeHandle, useMemo, useRef, useState, type ComponentRef, type Ref } from 'react';
 import { Animated, StyleSheet, Text, View, type ScrollView } from 'react-native';
 import { bump, NATIVE, useReducedMotion } from '../lib/feel';
+import type { Motion } from '../lib/motion';
 import { sceneFor } from '../lib/scenes';
-import { cardLines, yearText, type HistoryEvent } from '../lib/schedule';
+import { cardLines, isQuiet, yearText, type HistoryEvent } from '../lib/schedule';
 import { FONT, INK, SOFT } from '../lib/theme';
 import { Button } from './Button';
-import { Drawing, Fade } from './Drawing';
+import { Fade } from './Drawing';
+import { Living } from './Living';
 import { StoryBody } from './StoryBody';
-import { STRIP, TrailStrip } from './TrailStrip';
+import { stripFor, STRIP, TrailStrip } from './TrailStrip';
 
 /** Room under the headline for the line that says what comes next. */
 export const FOOT = 72;
@@ -29,6 +31,7 @@ type Props = {
   /** The sideways position of all the cards, and which one this is. */
   across: Animated.Value;
   index: number;
+  motion: Motion;
   active: boolean;
   onOpen: (open: boolean) => void;
   ref?: Ref<CardHandle>;
@@ -38,10 +41,12 @@ type Props = {
  * One event filling the screen, with its story waiting below the edge. The card and the story are a single scrolling
  * page, so the story follows the finger all the way up, and all the way back down again.
  */
-export const EventCard = memo(function EventCard({ event, width, height, inset, pull, across, index, active, onOpen, ref }: Props) {
+export const EventCard = memo(function EventCard({ event, width, height, inset, pull, across, index, motion, active, onOpen, ref }: Props) {
   const scene = sceneFor(event);
   const { headline, support } = cardLines(event);
   const small = height < 740;
+  const quiet = isQuiet(event);
+  const strip = stripFor(event) ? STRIP : 0;
   const still = useReducedMotion();
   const scroller = useRef<ComponentRef<typeof ScrollView>>(null);
   const [top, setTop] = useState(height * 0.68); // where the headline starts
@@ -100,7 +105,7 @@ export const EventCard = memo(function EventCard({ event, width, height, inset, 
 
   return (
     <View style={{ width, height, overflow: 'hidden', backgroundColor: scene.ground }}>
-      <Animated.View style={[StyleSheet.absoluteFill, picture]}><Drawing event={event} /></Animated.View>
+      <Animated.View style={[StyleSheet.absoluteFill, picture]}><Living event={event} width={width} height={height} motion={motion} active={active} calm={quiet} /></Animated.View>
       {/* Keeps the date readable over a pale sky. */}
       <Fade down color={scene.ground} style={{ top: 0, height: Math.max(170, height * 0.22) }} />
 
@@ -120,7 +125,7 @@ export const EventCard = memo(function EventCard({ event, width, height, inset, 
           onPress={() => show(true)}
           disabled={open}
           label={`${headline} ${yearText(event.year)}, ${support ?? ''}. Open the story`}
-          style={{ minHeight: height - inset - FOOT - STRIP, justifyContent: 'flex-end' }}>
+          style={{ minHeight: height - inset - FOOT - strip, justifyContent: 'flex-end' }}>
           <View onLayout={(e) => setTop(e.nativeEvent.layout.y)} style={styles.words}>
             <Fade color={scene.ground} style={{ top: -height * 0.14, height: height * 0.18 + 1 }} />
             <View style={{ position: 'absolute', left: 0, right: 0, top: height * 0.04, bottom: -height, backgroundColor: scene.ground }} />
@@ -135,13 +140,13 @@ export const EventCard = memo(function EventCard({ event, width, height, inset, 
         </Button>
 
         {/* The day's trail gives way to the story, which slides up over it. */}
-        <Animated.View
+        {strip ? <Animated.View
           pointerEvents={open ? 'none' : 'box-none'}
           accessibilityElementsHidden={open}
           importantForAccessibility={open ? 'no-hide-descendants' : 'auto'}
           style={{ height: STRIP, marginBottom: -STRIP, paddingHorizontal: 16, justifyContent: 'flex-end', opacity: Animated.multiply(across.interpolate({ inputRange: near, outputRange: [0, 1, 0], extrapolate: 'clamp' }), pull.interpolate({ inputRange: [0, 60], outputRange: [1, 0], extrapolate: 'clamp' })) }}>
           <TrailStrip event={event} />
-        </Animated.View>
+        </Animated.View> : null}
 
         <Animated.View
           pointerEvents={open ? 'auto' : 'none'}
