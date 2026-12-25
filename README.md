@@ -41,7 +41,7 @@ If the iPhone says "The request timed out", it can't reach the PC over the Wi-Fi
 
 | What | Change this | Then run |
 |---|---|---|
-| Events | the events file; `tools/featured.json` and `tools/written.py` for 23 December to 6 January; `tools/drawn.json` when an event gets its own drawing | `python3 tools/build_events.py STARTER_EVENTS.json --picks LAUNCH_PICKS.json --wording LAUNCH_PICKS_WORDING.json --text LAUNCH_TEXT.json --long LONG_STORIES.json --checks FACT_CHECKS_FOLDER`. A longer story stays out until it has been checked and the check's corrections are in |
+| Events | the events file; `tools/featured.json` and `tools/written.py` for 23 December to 6 January; `tools/drawn.json` when an event gets its own drawing | `python3 tools/build_events.py STARTER_EVENTS.json --picks LAUNCH_PICKS.json --wording LAUNCH_PICKS_WORDING.json --text LAUNCH_TEXT.json --long LONG_STORIES.json --checks FACT_CHECKS_FOLDER`. New picks, wording and longer stories stay out until they have been checked |
 | Trails ("How we got here", called chains in the code) | the chains file; `src/lib/drawings/chains.ts` and `trails.ts` for their drawings | `python3 tools/build_chains.py CHAINS.json`, after the events. `HELD` in that script lists trails whose new wording isn't approved yet: the app keeps the version it has |
 | Drawings | `src/lib/drawings`, `src/lib/draw.ts`, `src/lib/scenes.ts` | `npm i --no-save esbuild playwright`, then `node tools/build_layers.mjs`. It opens every drawing in a browser and splits it into layers by depth. A test fails if this is forgotten |
 | Photos | the pictures folder with `pictures.json` | `python3 tools/build_pictures.py PICTURES_DIR BAD_PHOTOS.json` (needs Pillow) |
