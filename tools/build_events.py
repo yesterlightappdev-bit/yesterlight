@@ -158,7 +158,7 @@ for id, extra in (json.load(open(args.long, encoding="utf-8")) if args.long else
     if id not in checked:
         waiting.append(id)
         continue
-    if left(id, words, False):
+    if left(id, words, False) or id in waits:
         unfixed.append(id)
         continue
     long[id] = [{"h": curly(s["h"]), "p": [curly(t) for t in s["p"]]} for s in extra["sections"]]
