@@ -10,7 +10,7 @@ LONG holds the longer stories, {"event id": {"sections": [{"h": heading, "p": [p
 They go to src/data/long.json, which the app reads only when a story needs it. The short story stays as the opening.
 CHECKS is the folder of fact checks, and holds back what nobody has checked:
   batch-NN.json       {"event id": result}, twelve dates each. Until a date is in one, it keeps its older event and wording:
-                      a new pick waits, and so does its TEXT
+                      a new pick waits, and so do new WORDING and TEXT
   long/*.json         {"changes": [{"id", "old", "new"}], "notes": {"event id": note}}. A longer story goes in only once it's
                       in one and none of the wording the check replaced is left in it
 
@@ -99,10 +99,10 @@ for e in archive:
 
 folder = pathlib.Path(args.checks) if args.checks else None
 checked_days = {id.split("_")[0] for p in folder.glob("batch-*.json") if re.fullmatch(r"batch-\d+", p.stem) for id in json.loads(p.read_text(encoding="utf-8"))} if folder else None
+before = {date: day[0] for date, day in json.loads((root / "src/data/events.json").read_text(encoding="utf-8")).items()} if folder else {}
 if picks:
     if folder:
-        before = {date: day[0]["id"] for date, day in json.loads((root / "src/data/events.json").read_text(encoding="utf-8")).items()}
-        held = {date: before[date] for date, id in picks.items() if date not in checked_days and before.get(date, id) != id}
+        held = {date: before[date]["id"] for date, id in picks.items() if date not in checked_days and date in before and before[date]["id"] != id}
         picks |= held
         print(len(checked_days), "dates checked; new picks waiting for their check:", sorted(held))
     known = {e["id"]: e for e in events}
@@ -113,8 +113,11 @@ if picks:
 
 wording = json.load(open(args.wording, encoding="utf-8")) if args.wording else {}
 for e in events:
-    if e["id"] in wording:
-        e["lead"] = curly(wording.pop(e["id"]))
+    new = wording.pop(e["id"], None)
+    if folder and e["date"] not in checked_days and before.get(e["date"], {}).get("id") == e["id"]:
+        e["lead"] = before[e["date"]].get("lead", e.get("lead"))
+    elif new:
+        e["lead"] = curly(new)
 text = json.load(open(args.text, encoding="utf-8")) if args.text else {}
 for e in events:
     if folder and e["date"] not in checked_days:
