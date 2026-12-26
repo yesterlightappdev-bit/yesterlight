@@ -946,7 +946,7 @@
   "steps": [
    {
     "when": "1928",
-    "event_id": "09-28_1928_alexander-fleming-spots-a-moul",
+    "event_id": null,
     "headline": "Alexander Fleming spots a mould that kills bacteria",
     "text": "It had got into a dish in his London lab by accident. He named the substance it made penicillin.",
     "link": null,
@@ -959,7 +959,8 @@
       "PBS News",
       "https://www.pbs.org/newshour/health/the-real-story-behind-the-worlds-first-antibiotic"
      ]
-    ]
+    ],
+    "scene": "09-28_1928"
    },
    {
     "when": "1939",
