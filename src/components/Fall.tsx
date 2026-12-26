@@ -21,7 +21,12 @@ import { openStory } from './Tile';
 
 const ZOOM = 7; // how much smaller the next picture is while it waits in the middle of this one
 const MID = 345; // the height of the subject in every drawing, where the next one opens
-const RASTER = 0.7; // pictures are laid out this much smaller, so a phone can hold several
+const OVER = 1.06; // a touch larger than the screen, which hides the edges while the phone tilts
+// A phone draws a picture once, at the size it's laid out, and then only stretches it. So it's laid out at the size it has
+// when you stop at it: any smaller and it looks soft there.
+const RASTER = OVER;
+const RIM = 21;
+const LINE = 6;
 const BEAD = 24;
 const RAYS = Array.from({ length: 16 }, (_, i) => ({ angle: i * 137.5, z: (i * 0.618) % 1, thick: 1.5 + (i % 3) }));
 
@@ -63,6 +68,7 @@ export function Fall({ chain, from, width, height, top, inset, onClose }: Props)
   const start = Math.max(0, from ? steps.findIndex((step) => step.event_id === from) : 0);
 
   const [at, setAt] = useState(start);
+  const [nearby, setNearby] = useState(start); // the step whose neighbours are drawn
   const [led, setLed] = useState(false); // the button is moving us
   const [rising, setRising] = useState(start > 0);
   const motion = useMotion();
@@ -91,6 +97,11 @@ export function Fall({ chain, from, width, height, top, inset, onClose }: Props)
   };
   useAnimatedReaction(() => Math.round(t.value), (now, before) => {
     if (before !== null && now !== before) scheduleOnRN(arrive, now);
+  });
+
+  // Drawing the next picture takes a moment, so it waits until the fall slows down at a step.
+  useAnimatedReaction(() => (Math.abs(t.value - Math.round(t.value)) < 0.12 ? Math.round(t.value) : -1), (now, before) => {
+    if (now >= 0 && now !== before) scheduleOnRN(setNearby, now);
   });
 
   useAnimatedReaction(() => mode.value !== 'free', (now, before) => {
@@ -173,11 +184,10 @@ export function Fall({ chain, from, width, height, top, inset, onClose }: Props)
   return (
     <Animated.View style={[{ flex: 1, overflow: 'hidden' }, ground]}>
       <View pointerEvents="none" style={StyleSheet.absoluteFill} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-        {/* A touch larger than the screen, which hides the edges while the phone tilts. */}
-        <View style={{ position: 'absolute', left: X, top: Y, width: 0, height: 0, transform: [{ scale: 1.06 }] }}>
+        <View style={{ position: 'absolute', left: X, top: Y, width: 0, height: 0, transform: [{ scale: OVER }] }}>
           {steps.map((step, i) =>
             // Only the steps nearby are drawn.
-            Math.abs(i - at) > 2 ? null : <Picture key={i} index={i} step={step} t={t} k={k} floor={(wordsTop - Y) / k + MID - 84} motion={motion} />,
+            Math.abs(i - nearby) > 2 ? null : <Picture key={i} index={i} step={step} t={t} k={k} floor={(wordsTop - Y) / k + MID - 84} motion={motion} />,
           )}
           {motion.still ? null : RAYS.map((ray, i) => <Ray key={i} {...ray} far={Math.hypot(width, height) * 0.62} color={looks[at].tint} speed={speed} drift={drift} />)}
         </View>
@@ -270,12 +280,12 @@ const Picture = memo(function Picture({ index, step, t, k, floor, motion }: { in
     return { opacity: seen ? 1 : 0, transform: [{ rotate: `${turn}rad` }, { scale: seen ? (Math.pow(ZOOM, u - 1) * (u < 1 ? smooth(u, 0.02, 0.2) : 1)) / RASTER : 0.001 }] };
   });
   const door = useAnimatedStyle(() => ({ borderRadius: still ? 0 : (1 - Math.pow(clamp(t.value - index + 1, 0, 1), 6)) * 195 * q }));
-  const ring = useAnimatedStyle(() => ({ borderRadius: (1 - Math.pow(clamp(t.value - index + 1, 0, 1), 6)) * 195 * q + 14, opacity: still ? 0 : 1 - smooth(t.value - index + 1, 0.75, 1) }));
+  const ring = useAnimatedStyle(() => ({ borderRadius: (1 - Math.pow(clamp(t.value - index + 1, 0, 1), 6)) * 195 * q + RIM, opacity: still ? 0 : 1 - smooth(t.value - index + 1, 0.75, 1) }));
   const below = useAnimatedStyle(() => ({ opacity: still ? 1 : clamp((1.6 - (t.value - index + 1)) / 0.5, 0, 1) }));
 
   return (
     <Animated.View style={[{ position: 'absolute', left: 0, top: 0, width: 0, height: 0 }, whole]}>
-      <Animated.View style={[box, { left: box.left - 14, top: box.top - 14, width: box.width + 28, height: box.height + 28, borderWidth: 14, borderColor: `${tint}55` }, ring]} />
+      <Animated.View style={[box, { left: box.left - RIM, top: box.top - RIM, width: box.width + 2 * RIM, height: box.height + 2 * RIM, borderWidth: RIM, borderColor: `${tint}55` }, ring]} />
       <Animated.View style={[box, { overflow: 'hidden', backgroundColor: ground }, door]}>
         {pictured ? <Sky colors={sceneFor(pictured).sky} /> : null}
         {layers.map(({ layer, xml }, i) => {
@@ -292,7 +302,7 @@ const Picture = memo(function Picture({ index, step, t, k, floor, motion }: { in
           <View style={{ position: 'absolute', left: 0, right: 0, top: (floor + 120) * q, bottom: -2, backgroundColor: ground }} />
         </Animated.View>
       </Animated.View>
-      <Animated.View style={[box, { borderWidth: 4, borderColor: tint }, ring, door]} />
+      <Animated.View style={[box, { borderWidth: LINE, borderColor: tint }, ring, door]} />
     </Animated.View>
   );
 });
