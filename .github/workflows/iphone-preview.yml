@@ -1,0 +1,46 @@
+# Puts the app in Expo Go on the owner's iPhone, without a PC: publishes it to their own Expo account.
+# Started by hand. Needs a repository secret called EXPO_TOKEN. Without one it only checks that the app bundles.
+name: iPhone preview
+on: workflow_dispatch
+permissions:
+  contents: read
+concurrency: iphone-preview
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      EXPO_NO_TELEMETRY: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Check that it bundles for iPhone
+        run: npx expo export --platform ios --output-dir /tmp/check
+      - name: Is the token there?
+        id: token
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+        run: if [ -n "$EXPO_TOKEN" ]; then echo "there=yes" >> "$GITHUB_OUTPUT"; else echo "::notice::No EXPO_TOKEN secret yet, so nothing was published."; fi
+      # expo-updates and its settings are added here only. The app itself never looks for updates, as its privacy policy says.
+      - name: Publish to Expo Go
+        if: steps.token.outputs.there == 'yes'
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+        run: |
+          npm install --no-save eas-cli@28.5.0
+          npx expo install expo-updates
+          npx eas init --force --non-interactive
+          node -e "
+            const fs = require('fs');
+            const app = JSON.parse(fs.readFileSync('app.json', 'utf8'));
+            const id = app.expo.extra.eas.projectId;
+            app.expo.updates = { url: 'https://u.expo.dev/' + id };
+            app.expo.runtimeVersion = { policy: 'sdkVersion' };
+            fs.writeFileSync('app.json', JSON.stringify(app, null, 2));
+            fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, 'Open in Expo Go: exp://u.expo.dev/' + id + '?channel-name=preview\n');
+          "
+          npx eas update --channel preview --platform ios --environment preview --message "$(git log -1 --format=%s)" --non-interactive

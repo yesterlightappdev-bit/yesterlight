@@ -11,6 +11,10 @@ A phone app that shows how the past shaped today: one event for the date, the li
 
 If the iPhone says "The request timed out", it can't reach the PC over the Wi-Fi. Close that window and use `start-on-iphone-any-network.bat` instead. It goes through an Expo tunnel, which gives the test app a public web address while it runs.
 
+## Open it on the owner's iPhone without a PC (free)
+
+`.github/workflows/iphone-preview.yml`, started by hand under Actions, publishes the app to the owner's Expo account. Expo Go opens it only for someone signed in to that account. It needs an Expo access token saved as the repository secret `EXPO_TOKEN`. The update service is added for that copy only: the real app never looks for updates.
+
 ## What works where
 
 | | iPhone, free (Expo Go) | iPhone, paid Apple membership | Android |
