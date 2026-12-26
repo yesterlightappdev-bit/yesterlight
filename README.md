@@ -57,6 +57,8 @@ If the iPhone says "The request timed out", it can't reach the PC over the Wi-Fi
 3. `python3 tools/check_events.py validate BATCH.json FINDINGS.json --sources SOURCES.json`, where SOURCES.json lists which websites we may cite
 4. `python3 tools/check_events.py page FINDINGS.json REVIEW.json` makes the short form for the page Andy reads
 
+Before opening any web page, the agent runs `python3 tools/check_events.py may-open SOURCES.json URL...` and opens only pages from sites we may cite. Give it one batch per run.
+
 It only reports. A person still reads every event and decides. It is not legal advice.
 
 ## Checks
