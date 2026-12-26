@@ -361,7 +361,7 @@
    },
    {
     "when": "1884",
-    "event_id": null,
+    "event_id": "10-13_1884_greenwich-is-chosen-as-the-pri",
     "headline": "Greenwich becomes the world’s starting line",
     "text": "A conference in Washington recommended it as the line that longitude is measured from.",
     "link": "One argument for Greenwich was that America’s time zones already used it.",
@@ -374,8 +374,7 @@
       "Wikipedia: International Meridian Conference",
       "https://en.wikipedia.org/wiki/International_Meridian_Conference"
      ]
-    ],
-    "scene": "10-13_1884"
+    ]
    },
    {
     "when": "1960s",
