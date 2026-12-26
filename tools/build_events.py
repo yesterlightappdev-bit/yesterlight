@@ -13,7 +13,7 @@ CHECKS is the folder of fact checks, and holds back what nobody has checked:
                       a new pick waits, and so do new WORDING and TEXT
   long/*.json         {"changes": [{"id", "old", "new"}], "notes": {"event id": note}}. A longer story goes in only once it's
                       in one and none of the wording the check replaced is left in it. One of these counts for the pick and its
-                      short text too, by the same rule: those changes have "section" lead, short or today
+                      short text too, by the same rule: those changes have "section" title, lead, short or today
 
 Order within a day decides what the app shows first:
   1. tools/featured.json   full stories with a figure and named sources
@@ -103,7 +103,7 @@ text, wording = (json.load(open(p, encoding="utf-8")) if p else {} for p in (arg
 checks = [json.loads(p.read_text(encoding="utf-8")) for p in sorted((folder / "long").glob("*.json"))] if folder else []
 checks = [c for c in checks if "notes" in c and "changes" in c]  # the folder also holds plain lists of facts
 checked = {id for c in checks for id in [*c["notes"], *(x["id"] for x in c["changes"])]}
-SHORT = ("lead", "short", "today")
+SHORT = ("title", "lead", "short", "today")
 
 
 def left(id, words, short):
