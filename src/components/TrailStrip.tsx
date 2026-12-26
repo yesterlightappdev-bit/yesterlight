@@ -2,7 +2,7 @@ import { router } from 'expo-router';
 import { StyleSheet, Text, View } from 'react-native';
 import { CHAINS, pictureOf } from '../lib/chains';
 import { sceneFor } from '../lib/scenes';
-import { trailFor, type HistoryEvent } from '../lib/schedule';
+import { isQuiet, trailFor, type HistoryEvent } from '../lib/schedule';
 import { FONT, INK, PAGE, SOFT } from '../lib/theme';
 import { Button } from './Button';
 import { Crop } from './Drawing';
@@ -12,15 +12,24 @@ import { Icon } from './Icon';
 export const STRIP = 90;
 const DOT = 46;
 
-export const openTrail = (id: string) => router.push({ pathname: '/chain/[id]', params: { id } });
+/** Opens a trail at today, or at one of its steps. */
+export const openTrail = (id: string, from?: string) => router.push({ pathname: '/chain/[id]', params: from ? { id, from } : { id } });
+
+/** The trail a day's card offers. A day about a loss offers only a trail it belongs to, never an unrelated one. */
+export function stripFor(event: HistoryEvent) {
+  const trail = trailFor(event, CHAINS);
+  return isQuiet(event) && !trail.step ? undefined : trail;
+}
 
 /** The day's trail at the foot of the front card: where it starts, where it ends, and the thread between. */
 export function TrailStrip({ event }: { event: HistoryEvent }) {
-  const { chain, step } = trailFor(event, CHAINS);
+  const trail = stripFor(event);
+  if (!trail) return null;
+  const { chain, step } = trail;
   const scene = sceneFor(event);
   const kicker = step ? `Step ${step} of ${chain.steps.length} on a trail` : 'Follow a trail';
   return (
-    <Button onPress={() => openTrail(chain.id)} label={`${kicker}: ${chain.title}`} style={[styles.strip, { backgroundColor: scene.chip }]}>
+    <Button onPress={() => openTrail(chain.id, step ? event.id : undefined)} label={`${kicker}: ${chain.title}`} style={[styles.strip, { backgroundColor: scene.chip }]}>
       <View style={styles.ends}>
         <View style={styles.thread} />
         {[chain.steps[0], chain.steps[chain.steps.length - 1]].map((end, i) => {

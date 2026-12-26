@@ -26,16 +26,17 @@ export function Crop({ event, width, height, from = 165 }: { event: Pictured; wi
   );
 }
 
-/** Fades from clear at the top to `color` at the bottom. */
-export function Fade({ color, style }: { color: string; style?: StyleProp<ViewStyle> }) {
+/** Fades from clear at the top to `color` at the bottom. `down` turns it over and keeps it light, for words above a picture. */
+export function Fade({ color, style, down }: { color: string; style?: StyleProp<ViewStyle>; down?: boolean }) {
   const uid = useId().replace(/\W/g, '');
   return (
     <View pointerEvents="none" style={[{ position: 'absolute', left: 0, right: 0 }, style]}>
       <Svg width="100%" height="100%">
         <Defs>
           <LinearGradient id={uid} x1="0" y1="0" x2="0" y2="1">
-            <Stop offset={0} stopColor={color} stopOpacity={0} />
-            <Stop offset={1} stopColor={color} stopOpacity={1} />
+            <Stop offset={0} stopColor={color} stopOpacity={down ? 0.62 : 0} />
+            <Stop offset={0.5} stopColor={color} stopOpacity={down ? 0.42 : 0.5} />
+            <Stop offset={1} stopColor={color} stopOpacity={down ? 0 : 1} />
           </LinearGradient>
         </Defs>
         <Rect width="100%" height="100%" fill={`url(#${uid})`} />

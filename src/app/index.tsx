@@ -9,6 +9,7 @@ import { Icon } from '../components/Icon';
 import { Mark } from '../components/Logo';
 import { openStory } from '../components/Tile';
 import { NATIVE, tick, useReducedMotion } from '../lib/feel';
+import { useMotion } from '../lib/motion';
 import { useOpenFromNotification } from '../lib/notifications';
 import { sceneFor } from '../lib/scenes';
 import { dayKey, lastDays } from '../lib/schedule';
@@ -32,6 +33,7 @@ export default function Today() {
   const pager = useRef<ComponentRef<typeof ScrollView>>(null);
   const cards = useRef<Record<string, CardHandle | null>>({});
 
+  const motion = useMotion();
   useOpenFromNotification(openStory);
 
   const listKey = dayKey(now);
@@ -56,6 +58,7 @@ export default function Today() {
   const status = ago === 0 ? 'More tomorrow' : ago === 1 ? 'Yesterday' : `${ago} days ago`;
   const own = dates.find((d) => d.date === dayKey(slot.at));
 
+  const goTo = (page: number) => pager.current?.scrollTo({ x: Math.max(0, Math.min(current, page)) * width, animated: true });
   const close = useCallback(() => cards.current[slot.event.id]?.close(), [slot.event.id]);
   useEffect(() => {
     if (!reading) return;
@@ -105,6 +108,7 @@ export default function Today() {
               inset={insets.bottom}
               pull={pullOf(event.id)}
               across={across}
+              motion={motion}
               index={i}
               active={i === shown}
               onOpen={setReading}
@@ -113,8 +117,15 @@ export default function Today() {
         )}
       </Animated.ScrollView>
 
-      <Animated.View pointerEvents={reading ? 'none' : 'box-none'} style={[styles.top, { top: insets.top + 12, opacity: around, transform: [{ translateY: pull.interpolate({ inputRange: [0, 110], outputRange: [0, -30], extrapolate: 'clamp' }) }] }]}>
-        <View style={styles.today}>
+      <Animated.View pointerEvents={reading ? 'none' : 'box-none'} accessibilityElementsHidden={reading} importantForAccessibility={reading ? 'no-hide-descendants' : 'auto'} style={[styles.top, { top: insets.top + 12, opacity: around, transform: [{ translateY: pull.interpolate({ inputRange: [0, 110], outputRange: [0, -30], extrapolate: 'clamp' }) }] }]}>
+        <View
+          style={styles.today}
+          accessible
+          accessibilityRole="adjustable"
+          accessibilityLabel={`${slot.at.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}${own ? `, ${own.name}` : ''}`}
+          accessibilityHint="Changes the day, up to a week back"
+          accessibilityActions={[{ name: 'increment', label: 'Next day' }, { name: 'decrement', label: 'Day before' }]}
+          onAccessibilityAction={(e) => goTo(shown + (e.nativeEvent.actionName === 'increment' ? 1 : -1))}>
           <Mark height={58} />
           <View style={{ flexShrink: 1 }}>
             <Text style={styles.weekday} maxFontSizeMultiplier={1.3}>{own ? own.name : slot.at.toLocaleDateString('en-GB', { weekday: 'long' })}</Text>
@@ -131,7 +142,7 @@ export default function Today() {
         </View>
       </Animated.View>
 
-      <Animated.View pointerEvents="none" style={[styles.foot, { bottom: insets.bottom + 14, opacity: pull.interpolate({ inputRange: [0, 50], outputRange: [1, 0], extrapolate: 'clamp' }) }]}>
+      <Animated.View pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={[styles.foot, { bottom: insets.bottom + 14, opacity: pull.interpolate({ inputRange: [0, 50], outputRange: [1, 0], extrapolate: 'clamp' }) }]}>
         <Text style={[styles.status, { flex: 1 }]} maxFontSizeMultiplier={1.3}>{status}</Text>
         <Nudge key={slot.event.id} />
         <View style={styles.dots}>
@@ -139,7 +150,7 @@ export default function Today() {
         </View>
       </Animated.View>
 
-      <Animated.View pointerEvents={reading ? 'box-none' : 'none'} style={{ position: 'absolute', left: 16, top: insets.top + 12, opacity: pull.interpolate({ inputRange: [90, 170], outputRange: [0, 1], extrapolate: 'clamp' }) }}>
+      <Animated.View pointerEvents={reading ? 'box-none' : 'none'} accessibilityElementsHidden={!reading} importantForAccessibility={reading ? 'auto' : 'no-hide-descendants'} style={{ position: 'absolute', left: 16, top: insets.top + 12, opacity: pull.interpolate({ inputRange: [90, 170], outputRange: [0, 1], extrapolate: 'clamp' }) }}>
         <Back onPress={close} label="Close the story" color={scene.chip} />
       </Animated.View>
     </View>

@@ -1,10 +1,11 @@
 import { router } from 'expo-router';
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import { Animated, Image, Linking, StyleSheet, Text, View } from 'react-native';
 import { PICTURES } from '../data/pictures';
 import { dateName } from '../lib/calendar';
 import { chainsWith } from '../lib/chains';
 import { bump, NATIVE } from '../lib/feel';
+import { longStory } from '../lib/long';
 import { sceneFor } from '../lib/scenes';
 import { whatHappened, yearText, type HistoryEvent } from '../lib/schedule';
 import { useShelf } from '../lib/shelf';
@@ -54,9 +55,16 @@ export function StoryBody({ event }: { event: HistoryEvent }) {
         </View>
       ) : null}
 
+      {longStory(event.id).map(({ h, p }) => (
+        <View key={h} style={[styles.block, styles.section]}>
+          <Text style={styles.heading} accessibilityRole="header">{h}</Text>
+          {p.map((text) => <Text key={text} style={styles.body}>{text}</Text>)}
+        </View>
+      ))}
+
       {event.figure || event.today ? (
         <View style={[styles.panel, { backgroundColor: scene.tint }]}>
-          <Text style={[styles.sectionTitle, { color: scene.ground }]}>How it shaped today</Text>
+          <Text style={[styles.sectionTitle, { color: scene.ground }]} accessibilityRole="header">How it shaped today</Text>
           {event.figure ? <Text style={[styles.figure, { color: scene.ground }]}>{event.figure}</Text> : null}
           {event.caption ? <Text style={[styles.caption, { color: scene.ground }]}>{event.caption}</Text> : null}
           <Text style={[styles.body, { color: scene.ground }]}>{event.impact ?? event.today}</Text>
@@ -65,7 +73,7 @@ export function StoryBody({ event }: { event: HistoryEvent }) {
 
       {chainsWith(event.id).map((chain) => (
         <View key={chain.id} style={[styles.block, { paddingTop: 28 }]}>
-          <Button onPress={() => openTrail(chain.id)} style={[styles.chain, { backgroundColor: scene.chip }]}>
+          <Button onPress={() => openTrail(chain.id, event.id)} style={[styles.chain, { backgroundColor: scene.chip }]}>
             <View style={{ flex: 1, gap: 2 }}>
               <Text style={styles.chainKicker}>This story is on a trail</Text>
               <Text style={styles.chainTitle}>{chain.title}</Text>
@@ -76,12 +84,7 @@ export function StoryBody({ event }: { event: HistoryEvent }) {
       ))}
 
       <View style={[styles.block, { paddingTop: 26 }]}>
-        <Text style={styles.sectionTitle}>{event.sources.length > 1 ? 'Sources' : 'Source'}</Text>
-        {event.sources.map(([name, url]) => (
-          <Button key={url} onPress={() => open(url)} style={{ justifyContent: 'center' }}>
-            <Text style={styles.link}>{name}</Text>
-          </Button>
-        ))}
+        <Sources list={event.sources} />
         {event.credit === 'Wikipedia' ? (
           <Text style={styles.credit}>
             Text from Wikipedia, shared under{' '}
@@ -97,6 +100,26 @@ export function StoryBody({ event }: { event: HistoryEvent }) {
         ) : null}
       </View>
     </View>
+  );
+}
+
+/** Where the story comes from. A long list starts folded. */
+function Sources({ list }: { list: HistoryEvent['sources'] }) {
+  const [all, setAll] = useState(list.length <= 4);
+  return (
+    <>
+      <Text style={styles.sectionTitle} accessibilityRole="header">{list.length > 1 ? 'Sources' : 'Source'}</Text>
+      {(all ? list : list.slice(0, 3)).map(([name, url]) => (
+        <Button key={url} onPress={() => open(url)} style={{ justifyContent: 'center' }}>
+          <Text style={styles.link}>{name}</Text>
+        </Button>
+      ))}
+      {all ? null : (
+        <Button onPress={() => setAll(true)} style={{ justifyContent: 'center' }}>
+          <Text style={styles.more}>Show all {list.length} sources</Text>
+        </Button>
+      )}
+    </>
   );
 }
 
@@ -130,11 +153,14 @@ const styles = StyleSheet.create({
   action: { flexDirection: 'row', alignItems: 'center', gap: 9, borderRadius: 24, paddingLeft: 17, paddingRight: 20 },
   actionText: { color: INK, fontFamily: FONT.medium, fontSize: 16 },
   body: { color: SOFT, fontFamily: FONT.body, fontSize: 17, lineHeight: 26 },
+  section: { paddingTop: 32, gap: 12 },
+  heading: { color: INK, fontFamily: FONT.display, fontSize: 26, lineHeight: 31 },
   panel: { marginTop: 30, paddingHorizontal: 24, paddingVertical: 28, gap: 8 },
   figure: { fontFamily: FONT.display, fontSize: 60, lineHeight: 68 },
   caption: { fontFamily: FONT.bold, fontSize: 16, lineHeight: 22 },
   sectionTitle: { color: INK, fontFamily: FONT.bold, fontSize: 17, lineHeight: 24 },
   link: { color: INK, fontFamily: FONT.body, fontSize: 16, textDecorationLine: 'underline' },
+  more: { color: INK, fontFamily: FONT.bold, fontSize: 16 },
   photo: { borderRadius: 14, overflow: 'hidden' },
   photoCaption: { color: INK, fontFamily: FONT.medium, fontSize: 15, lineHeight: 21, marginTop: 10, marginBottom: 4 },
   creditLink: { textDecorationLine: 'underline' },
