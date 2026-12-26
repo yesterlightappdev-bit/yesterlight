@@ -40,7 +40,6 @@ export const QUIET = new Set([
   '08-24_79', // Pompeii
   '08-27_1883', // Krakatoa
   '08-27_1896', // Zanzibar
-  '08-31_1997', // Diana
   '09-01_1939', // Second World War
   '09-07_1936', // last Tasmanian tiger
   '09-11_2001', // September 11
