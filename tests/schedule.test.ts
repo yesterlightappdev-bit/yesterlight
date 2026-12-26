@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
+import { LIVELY, QUIET } from '../src/lib/quiet.ts';
 import { SCENES, sceneSvg } from '../src/lib/scenes.ts';
 import { shapes } from '../src/lib/shapes.ts';
 import { daysIn, daysUntil, isDate, keyFor } from '../src/lib/calendar.ts';
@@ -148,4 +149,11 @@ test('the layers fit every drawing', () => {
     assert.ok(layers[name], `${name} has no layers: run tools/build_layers.mjs`);
     assert.equal(layers[name].reduce((sum, row) => sum + row[7], 0), shapes(art).list.length, `${name} has changed: run tools/build_layers.mjs`);
   }
+});
+
+test('someone has decided which days that sound like a loss are quiet', () => {
+  const LOSS = /\b(dies?|dead(ly)?|kill(ed|s)|massacre|attacks?|bomb|sinks|genocide|collide|explodes|erupts|bur(ies|ned)|assassinated|stabbed|executed|earthquake|tsunami|famine|plague|slavery|enslaved|hanged|war)\b/i;
+  const day = (event: { date: string; year: number }) => `${event.date}_${event.year}`;
+  const all = Object.values(events).flat();
+  assert.deepEqual(all.filter((e) => (e.category === 'Disasters' || LOSS.test(e.title ?? '')) && !QUIET.has(day(e)) && !LIVELY.has(day(e))).map((e) => `${day(e)} ${e.title}`), []);
 });

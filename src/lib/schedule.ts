@@ -1,5 +1,7 @@
 // Which event shows when: one a day, at eight in the morning. No React or Expo in here, so it can be tested on its own.
 
+import { QUIET } from './quiet.ts';
+
 export type HistoryEvent = {
   id: string;
   date: string; // MM-DD
@@ -43,10 +45,8 @@ export function upcoming(now: Date, events: EventsByDay, count: number): Slot[] 
   return Array.from({ length: count }, (_, i) => slotFor(daysFrom(now, first + i), events));
 }
 
-const LOSS = /\b(dies?|dead|deadly|killed|kills|massacre|attacks?|atomic bomb|sinks|genocide|collide|explodes|assassinated|stabbed|executed|earthquake|tsunami|famine|plague|slavery|enslaved|auschwitz|smog|melts down|stonewall|cavalry|hanged|heresy|war begins|declares war|world war)\b/i;
-const NOT_LOSS = new Set(['09-28_1928_alexander-fleming-spots-a-moul']);
 /** Days about a loss. Their picture stays calm and they offer no unrelated trail. */
-export const isQuiet = (event: HistoryEvent) => !NOT_LOSS.has(event.id) && (event.category === 'Disasters' || LOSS.test(event.title ?? ''));
+export const isQuiet = (event: HistoryEvent) => QUIET.has(`${event.date}_${event.year}`);
 
 type HasSteps = { steps: { event_id: string | null }[] };
 /** The trail on an event's card: one the event is a step of, or else each day in turn gets the next one. */
